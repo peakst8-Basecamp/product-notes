@@ -300,6 +300,47 @@
         "Training plans built in peakst8 (still in Yoska)",
         "Old Puma-only code removed"
       ]
+    },
+    {
+      "id": "custom-emails",
+      "title": "peakst8 Custom Emails",
+      "folder": "custom-emails/",
+      "status": "In build",
+      "next": "First club live on a custom OTP and Ticket Confirmation",
+      "owner": "Jithin",
+      "updated": "2026-11-30",
+      "summary": "A club sets up its own email system (sender name, sender address and custom HTML) and its athletes' emails go out from the club, in the club's design. The registration OTP and confirmation work today; in the end every email about a club or one of its events moves across.",
+      "links": {
+        "Product note": "custom-emails/"
+      },
+      "milestones": [
+        {
+          "name": "V1 merged: sender, OTP and Ticket Confirmation",
+          "date": "2026-11-24",
+          "status": "done"
+        },
+        {
+          "name": "Club mail moved to ps8.in",
+          "date": "",
+          "status": "todo"
+        },
+        {
+          "name": "First club live on custom emails",
+          "date": "",
+          "status": "todo"
+        }
+      ],
+      "kind": "Product feature",
+      "have": [
+        "Emails tab in club settings: sender name and address",
+        "Custom subject and HTML for the registration OTP and Ticket Confirmation",
+        "Preview, required variables checked on save, reset to default"
+      ],
+      "notYet": [
+        "Club mail on its own domain, ps8.in",
+        "The other registration emails (requests, reminders, waiver, invoice)",
+        "Every other email about a club or event; opt-in and opt-out"
+      ]
     }
   ],
   "_kinds": "kind is \"Product feature\" or \"Design partner\". have / notYet are short plain lists of what exists today and what does not; release.ps8.in shows them."

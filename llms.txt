@@ -53,3 +53,9 @@
 
 - [Product note](https://peakst8-basecamp.github.io/product-notes/multi-organisation-onboarding/): what it is, what it solves, how an athlete joins, features, how it's built, rules, known gaps, journeys, metrics, risks, open questions
 - [Technical spec](https://github.com/peakst8-Basecamp/product-notes/blob/main/multi-organisation-onboarding/TECH-SPEC.md): domain model, flows, mobile routes, API contract, caching, release gate
+
+## peakst8 Custom Emails
+
+> A club sets up its own email system in its settings: a sender name, a sender address (moving to ps8.in, peakst8's separate domain for club mail) and its own HTML and subject for each email. Emails its athletes get then go out from the club, in the club's design; anything not customised stays in the peakst8 design. The registration OTP and Ticket Confirmation work today (merged 23 to 24 Nov 2026). The end state is every email about a club or one of its events; emails to hosts and peakst8's own campaigns stay peakst8.
+
+- [Product note](https://peakst8-basecamp.github.io/product-notes/custom-emails/): problem, what ships, emails and variables, where it's going, how it works, rules, sending domain, consent and opt-out, journeys, checklist, risks, decisions

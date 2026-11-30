@@ -1,8 +1,10 @@
 # peakst8 Custom Emails
 
-**A peakst8 product feature.** A club sends its registration emails under its own name and in its own design. The club picks a sender name and a sender address on `ps8.in`, peakst8's separate domain for club mail, and replaces the wording and design of each email its athletes receive while they register. An email the club has not customised keeps going out in the peakst8 design.
+**A peakst8 product feature.** A club sets up its own email system once (a sender name, a sender address, and its own HTML for each email) and from then on the emails its athletes get go out from the club, in the club's design. It starts with the emails sent during registration: the **login code (OTP)** and the **registration confirmation** work today. Over time every email that is about a club or one of its events moves onto the club's email system. An email the club has not customised keeps going out in the peakst8 design.
 
-[Product note](https://peakst8-basecamp.github.io/product-notes/custom-emails/) · Status: In build · Owner: Jithin · updated 24 Nov 2026
+[Product note](https://peakst8-basecamp.github.io/product-notes/custom-emails/) · Status: In build · Owner: Jithin · updated 30 Nov 2026
+
+**Where it stands (30 Nov 2026).** V1 is merged in `peakst8-backend` and `peakst8-frontend` (23 and 24 Nov). A host can set the sender name and address and paste custom HTML and a subject for the **Event Registration OTP** and the **Ticket Confirmation**. No club has used it on a live event yet. Club mail still goes out on `peakst8.club`; the move to `ps8.in` is not built.
 
 ## 1. The problem
 
@@ -58,6 +60,34 @@ Every email an athlete can get during a registration, and where each one stands:
 | **Invoice** | They paid and their tax invoice is ready | To be defined | **Incomplete** |
 
 **Incomplete** means the club cannot customise it yet: it still goes out in the peakst8 design, from the peakst8 sender. The order they are built in is not decided (see section 8).
+
+### Where this is going: every email about a club or its events
+
+Registration is where we start, not where we stop. The rule for the end state:
+
+> **If an email is about a club or one of its events, it goes out from the club's email system.** If it is about peakst8 itself, or it is peakst8 writing to the host, it stays peakst8.
+
+Beyond the registration emails above, these athlete emails describe a club or an event and join the list later:
+
+| Email | When the athlete gets it | Status |
+| --- | --- | --- |
+| **Payment Failed** | Their payment for an event did not go through | Later |
+| **Squad Member Invite** | A squad captain adds them to a team entry and they need to complete their details and waiver | Later |
+| **Event Photos Ready** | The event's photos are up and they can find theirs | Later |
+| **Training Programme Invite** | A club invites them into its training programme in the peakst8 app (see [Multi-Organisation Onboarding](../multi-organisation-onboarding/)) | Later |
+| **Club announcements** | The club writes to its athletes about an event or the club | Later, and only after the opt-in and opt-out below are built |
+| Any new email about a club or event | — | Built on the club's email system from day one, not added to the list afterwards |
+
+These stay peakst8 and are **not** part of this feature:
+
+| Email | Why it stays peakst8 |
+| --- | --- |
+| Emails to hosts (new registration, new approval request, waitlist alerts) | peakst8 is writing to the club, not the club to its athletes |
+| Club payout reports and platform-fee invoices | Between peakst8 and the club |
+| A login code outside any event (signing in to the app directly) | Not about a club |
+| peakst8's own campaigns (founders peak, Project 3, the peakst8 festival) | peakst8 is the organiser, so it is already the right sender |
+
+**What has to be true before every email can move across.** Each email needs its own entry in the list, a peakst8 default design, and a set of variables with the required ones named, the same as the OTP and Ticket Confirmation have today. Building new emails directly on the club's email system, rather than as one-offs, is what keeps the list from falling behind.
 
 ### Planned improvement: a separate domain for club mail
 
@@ -125,7 +155,7 @@ Which emails count as essential is our proposal and is one of the things to conf
 - **Sending from the club's own domain.** The address is always on `ps8.in`.
 - **A drag-and-drop email builder.** Hosts paste HTML they made elsewhere.
 - **Different designs per event.** A club's design applies to all of its events.
-- **Marketing emails.** This covers the emails sent automatically during registration, not campaigns or announcements.
+- **Marketing emails, for now.** V1 and V2 cover the emails sent automatically around a registration. Club announcements are part of the end state but wait for the opt-in and opt-out.
 - **Campaign-specific emails** that peakst8 runs for particular events (for example founders peak and Project 3) keep their own designs.
 
 ## 6. How we'll know it worked
@@ -159,6 +189,7 @@ The targets are guesses; we set real ones after the first two clubs have used it
 | V2 | The emails marked Incomplete in section 4: request received, request approved, request declined, incomplete-registration reminder, abandoned cart, waiver copy, invoice | Order decided from what the first clubs ask for |
 | Before the first club goes live | Club mail moves to `ps8.in`; default mail stays on `peakst8.club` | `ps8.in` is approved for sending and test mail lands in the inbox, not spam |
 | Compliance (before 13 May 2027) | Opt-in checkbox on the registration form; opt-out button in optional emails; opt-outs respected at send time; a record of each consent | A lawyer has confirmed the approach |
+| V3: every club and event email | The emails in "Where this is going": payment failed, squad member invite, event photos ready, training programme invite; then club announcements | Each one has a default, variables and required variables; announcements wait for the compliance phase |
 | Later / not planned | Sending from the club's own domain; a visual email builder; per-event designs; sending a test email to yourself | |
 
 ## 9. Risks
@@ -185,6 +216,8 @@ The targets are guesses; we set real ones after the first two clubs have used it
 | Should the preview fill in sample values, or show variables as written? | Jithin | 24 Nov 2026 | **Decided:** shown as written, the same for every email |
 | Should the QR code be in the default Ticket Confirmation? It is available to custom designs but not in the default today. | Jithin | Before launch | Open |
 | In what order are the seven incomplete emails built? | Jithin | After V1 | Open |
+| Which emails are in the club's email system in the end? | Jithin | 30 Nov 2026 | **Decided:** every email about a club or one of its events. Emails to hosts, between peakst8 and the club, and peakst8's own campaigns stay peakst8 |
+| Is any email we have not listed about a club or an event? | Jithin | Before V3 | Open: review the full list of emails peakst8 sends |
 | Where does club mail go out from? | Jithin | 24 Nov 2026 | **Decided:** `ps8.in` for custom emails, `peakst8.club` for default emails |
 | A club that set its own sender but kept the peakst8 design: does it send from `ps8.in` or `peakst8.club`? | Jithin | Before the domain move | Open. Proposed: `ps8.in`, since the sender is the club |
 | Does a lawyer agree with our reading of the DPDP Act, and with which emails are essential? | Jithin | Before the compliance build | Open |

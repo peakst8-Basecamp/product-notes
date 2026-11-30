@@ -84,16 +84,16 @@ svg text{font-family:Figtree,system-ui,sans-serif}
 </head>
 <body>
 <div class="pg">
-<header class="top"><a class="wm" href="../">peakst8</a><span class="lbl">Product note · 24 Nov 2026</span></header>
+<header class="top"><a class="wm" href="../">peakst8</a><span class="lbl">Product note · 30 Nov 2026</span></header>
 
 <main>
 <section class="hero">
   <span class="lbl">peakst8 Custom Emails</span>
   <h1>The club's name on every email.</h1>
-  <p>A club sends its registration emails under its own sender name and address on <b>ps8.in</b>, peakst8's separate domain for club mail, and replaces the subject and design of each email its athletes receive while they register. An email the club has not customised keeps going out in the peakst8 design.</p>
+  <p>A club sets up its own email system once: a sender name, a sender address on <b>ps8.in</b> (peakst8's separate domain for club mail), and its own HTML for each email. From then on its athletes hear from the club, in the club's design. The login code and the registration confirmation work today; in the end every email about a club or one of its events goes out this way. An email the club has not customised keeps going out in the peakst8 design.</p>
   <div class="facts"><span>Owner: Jithin</span><span>Club settings · Emails tab</span><span>2 emails available · 7 incomplete</span><span>Default stays peakst8</span></div>
-  <div class="status" id="status" aria-live="polite"><span>Status</span><b>In build</b><span>Next: add Ticket Confirmation to the list and settle the open questions</span></div>
-  <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#what">What ships</a><a href="#emails">Emails and variables</a><a href="#how">How it works</a><a href="#rules">Rules</a><a href="#domain">Sending domain</a><a href="#consent">Consent and opt-out</a><a href="#journeys">Journeys</a><a href="#design">Design brief</a><a href="#checklist">Checklist</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a></nav>
+  <div class="status" id="status" aria-live="polite"><span>Status</span><b>In build</b><span>Next: first club live on a custom OTP and Ticket Confirmation, then settle the open questions</span></div>
+  <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#what">What ships</a><a href="#emails">Emails and variables</a><a href="#roadmap">Where it's going</a><a href="#how">How it works</a><a href="#rules">Rules</a><a href="#domain">Sending domain</a><a href="#consent">Consent and opt-out</a><a href="#journeys">Journeys</a><a href="#design">Design brief</a><a href="#checklist">Checklist</a><a href="#risks">Risks</a><a href="#decisions">Decisions</a></nav>
 </section>
 
 <article class="pr">
@@ -119,7 +119,8 @@ svg text{font-family:Figtree,system-ui,sans-serif}
   <div><span class="lbl">4 · Custom HTML</span><b>Subject and design</b><p>The host pastes their own HTML and, if they want, their own subject line.</p></div>
   <div><span class="lbl">5 · Preview and reset</span><b>See it, undo it</b><p>A preview of the design, and one click back to the peakst8 default.</p></div>
 </div>
-<p><b>Not in this version:</b> sending from the club's own domain, a drag-and-drop builder, a different design per event, marketing emails, and sending a test email to yourself.</p>
+<p><b>Where it stands (30 Nov 2026):</b> V1 is merged in <code>peakst8-backend</code> and <code>peakst8-frontend</code> (23 and 24 Nov), with the OTP and Ticket Confirmation. No club has used it on a live event yet, and club mail still goes out on <code>peakst8.club</code> until the move to <code>ps8.in</code> ships.</p>
+<p><b>Not in this version:</b> sending from the club's own domain, a drag-and-drop builder, a different design per event, club announcements (they wait for opt-in and opt-out), and sending a test email to yourself.</p>
 
 <h2 id="emails">3. Emails and variables</h2>
 <p class="answer">Two emails are available in V1 and seven are incomplete. Each available email has a set of variables the host places in the HTML, and peakst8 fills them in for each athlete.</p>
@@ -145,6 +146,31 @@ svg text{font-family:Figtree,system-ui,sans-serif}
     <tr><td>Invoice</td><td>They paid and their tax invoice is ready</td><td>Incomplete</td></tr>
   </tbody>
 </table></div>
+<h3 id="roadmap">Where this is going: every email about a club or its events</h3>
+<p class="answer">Registration is where we start, not where we stop. If an email is about a club or one of its events, it goes out from the club's email system. If it is about peakst8 itself, or it is peakst8 writing to the host, it stays peakst8.</p>
+<p>Beyond the registration emails above, these athlete emails describe a club or an event and join the list later:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Email</th><th>When the athlete gets it</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Payment Failed</td><td>Their payment for an event did not go through</td><td>Later</td></tr>
+    <tr><td>Squad Member Invite</td><td>A squad captain adds them to a team entry and they need to complete their details and waiver</td><td>Later</td></tr>
+    <tr><td>Event Photos Ready</td><td>The event's photos are up and they can find theirs</td><td>Later</td></tr>
+    <tr><td>Training Programme Invite</td><td>A club invites them into its training programme in the peakst8 app (see <a href="../multi-organisation-onboarding/">Multi-Organisation Onboarding</a>)</td><td>Later</td></tr>
+    <tr><td>Club announcements</td><td>The club writes to its athletes about an event or the club</td><td>Later, after opt-in and opt-out (section 7)</td></tr>
+    <tr><td>Any new email about a club or event</td><td>&mdash;</td><td>Built on the club's email system from day one</td></tr>
+  </tbody>
+</table></div>
+<p>These stay peakst8 and are not part of this feature:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Email</th><th>Why it stays peakst8</th></tr></thead>
+  <tbody>
+    <tr><td>Emails to hosts (new registration, new approval request, waitlist alerts)</td><td>peakst8 is writing to the club, not the club to its athletes</td></tr>
+    <tr><td>Club payout reports and platform-fee invoices</td><td>Between peakst8 and the club</td></tr>
+    <tr><td>A login code outside any event</td><td>Not about a club</td></tr>
+    <tr><td>peakst8's own campaigns (founders peak, Project 3, the peakst8 festival)</td><td>peakst8 is the organiser, so it is already the right sender</td></tr>
+  </tbody>
+</table></div>
+<p><b>What each email needs before it moves across:</b> its own entry in the list, a peakst8 default design, and its variables with the required ones named, as the OTP and Ticket Confirmation have today. New emails are built on the club's email system from the start rather than as one-offs, so the list never falls behind.</p>
 <h3>Variables for the available emails</h3>
 <div class="tbl"><table>
   <thead><tr><th>Email</th><th>Variable</th><th>What it becomes</th></tr></thead>
@@ -362,6 +388,8 @@ svg text{font-family:Figtree,system-ui,sans-serif}
     <tr><td>Preview shows variables as written, not sample values</td><td>Jithin</td><td class="decided">Decided, 24 Nov 2026</td></tr>
     <tr><td>Custom emails go out from ps8.in; default emails stay on peakst8.club</td><td>Jithin</td><td class="decided">Decided, 24 Nov 2026</td></tr>
     <tr><td>A club that customises nothing keeps the peakst8 design</td><td>Jithin</td><td class="decided">Decided</td></tr>
+    <tr><td>In the end, every email about a club or one of its events goes out from the club's email system. Emails to hosts, between peakst8 and the club, and peakst8's own campaigns stay peakst8.</td><td>Jithin</td><td class="decided">Decided, 30 Nov 2026</td></tr>
+    <tr><td>Is any email we have not listed about a club or an event? Review the full list of emails peakst8 sends before V3.</td><td>Jithin</td><td>Open</td></tr>
   </tbody>
 </table></div>
 
