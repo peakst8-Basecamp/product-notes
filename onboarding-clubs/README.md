@@ -2,7 +2,7 @@
 
 **A peakst8 product feature.** An athlete books a HYROX race on peakst8 and, in the same moment, gets a training plan and a club near them to train with. Clubs (HYROX Training Clubs, run clubs, strength gyms) list their weekly sessions and memberships on peakst8; athletes book them, follow the plan, and arrive at the start line ready. peakst8 owns the 8 to 16 weeks between booking the race and racing it.
 
-[Product note](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/) · [Prototype: Training tab](https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7) · [Tech spec (Shoumik)](https://claude.ai/artifact/NyYUbp9fRHPM9yWNBe7uzt) · [Memo (Arvind)](https://claude.ai/artifact/X94okaXab5KP2pjErztato) · Status: In design · Owner: Shoumik · updated 1 Dec 2026
+[Product note](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/) · [**Every screen***](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/) · [Prototype: Training tab](https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7) · [Tech spec (Shoumik)](https://claude.ai/artifact/NyYUbp9fRHPM9yWNBe7uzt) · [Memo (Arvind)](https://claude.ai/artifact/X94okaXab5KP2pjErztato) · Status: In design · Owner: Shoumik · updated 1 Dec 2026
 
 ## In one minute
 
@@ -84,7 +84,7 @@ Checklist (Shoumik):
 
 ## 5. What we build
 
-Written from the athlete's and the club's side. **V1** is what founding clubs need in December; **V2** joins up the race journey.
+Every item below has a wireframe with what it must show, its states, what it reuses and when it's done: **[every screen*](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/)** (screen IDs A1–A16, C1–C8, P1 are listed in [section 9](#9-screens)). Written from the athlete's and the club's side. **V1** is what founding clubs need in December; **V2** joins up the race journey.
 
 ### V1: clubs live and bookable
 
@@ -187,6 +187,186 @@ Shoumik keeps onboarding clubs in parallel: 10 founding HYROX gyms and two run c
 | HYROX registrants who start a plan | **Assumption:** 30% | Race registrations vs programme enrolments |
 | Athletes who book 4+ club sessions before their race | **Assumption:** 25% of those on a plan | Registrations |
 | **Guardrail:** race checkout completion | No drop after adding "Train for this race" | PostHog |
+
+## Detail for the build
+
+Everything below is for Shoumik and Hansel: screens, plan structure, rules, the backend mapping, notifications, the club playbook, go-live gates, risks and analytics.
+
+## 9. Screens
+
+Wireframes for all of these, with must-show, states, reuse and done criteria: **[every screen*](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/)**. Low-fi on purpose: they fix content and order; Hansel rebuilds them in the peakst8 design system.
+
+| ID | Screen | Stage | Who | Status |
+| --- | --- | --- | --- | --- |
+| A1 | Race ticket → Train for this race | 1–2 | Athlete | V2 |
+| A2 | Pick a plan | 2 | Athlete | V2 |
+| A3 | Clubs for your race | 3 | Athlete | V2 |
+| A4 | Training tab | 3 | Athlete | Fix (exists in the prototype) |
+| A5 | Programme page | 3 | Athlete | New, V1 |
+| A6 | Booking: review and pay | 3 | Athlete | Reuse checkout |
+| A7 | My sessions | 4 | Athlete | New, V1 |
+| A8 | Club page | 3 | Athlete | New, V1 |
+| A9 | Membership plans | 3 | Athlete | New, V1 |
+| A10 | Join a plan (UPI AutoPay) | 3 | Athlete | New, V1 |
+| A11 | My plans | 4 | Athlete | New, V1 |
+| A12 | Training calendar: plan + club sessions | 4 | Athlete | V2 |
+| A13 | Sim day: log a result | 5 | Athlete, coach | V2 |
+| A14 | Progress: sim vs sim | 5 | Athlete | V2 |
+| A15 | Race week | 6 | Athlete | V2 |
+| A16 | Race result and what's next | 7–8 | Athlete | V2 |
+| C1 | Club setup | 3 | Club | New, V1 |
+| C2 | Create a programme | 3 | Club | New, V1 |
+| C3 | Preview dates before saving | 3 | Club | New, V1 |
+| C4 | Manage a programme | 4 | Club | New, V1 |
+| C5 | Cancel a date | 4 | Club | New, V1 |
+| C6 | Membership plans: set up and holders | 3 | Club | New, V1 |
+| C7 | Check-in and sim results | 5 | Coach | New (check-in reused) |
+| C8 | Weekly view | 4 | Club, Shoumik | New, V1 |
+| P1 | Club pipeline and go-live | 3 | peakst8 (Shoumik) | New, V1 |
+
+## 10. Who it's for
+
+| | Who | What they're trying to do | What they need from us |
+| --- | --- | --- | --- |
+| **Primary** | **First-time HYROX racer** (Open division), books 12–16 weeks out | Finish without getting hurt or embarrassed | A plan that tells them what to do each day, and a club to learn the stations |
+| **Primary** | **Returning racer chasing a time** (Open, Pro, Doubles) | Beat their last time | Sims to measure progress, station-by-station focus, a club with sleds and SkiErgs |
+| **Primary** | **HYROX Training Club owner** | Fill classes and sim days, keep members between races | Bookings, memberships, payouts, members sent to them from our races |
+| **Secondary** | **Run club** (run crews already on peakst8) | Weekly runs, free or paid, and race-day groups | Recurring sessions and a programme page |
+| **Secondary** | **Coach** | Run the session, record sims | Check-in and quick sim entry on a phone |
+| **Not for (yet)** | Coaches selling their own plans; gyms outside India; non-HYROX race plans | – | Later |
+
+## 11. How a race plan is structured
+
+**Proposed; the plan author (decision 8) confirms.** The calendar is built **back from race day**, so the athlete always sees weeks to go.
+
+**HYROX format** (the same for every race): 8 × 1 km run, each followed by one station in this order: SkiErg 1,000 m · sled push 50 m · sled pull 50 m · burpee broad jumps 80 m · row 1,000 m · farmers carry 200 m · sandbag lunges 100 m · wall balls 100 reps. Divisions: Open, Pro, Doubles, Relay. Sims and logging use this order.
+
+| Plan length | Base | Build | HYROX-specific | Taper | Race week | Sims in weeks |
+| --- | --- | --- | --- | --- | --- | --- |
+| 16 weeks | 1–4 | 5–9 | 10–13 | 14–15 | 16 | 4, 8, 12 |
+| 12 weeks | 1–3 | 4–7 | 8–10 | 11 | 12 | 4, 8 (half sim), 10 |
+| 8 weeks | – | 1–3 | 4–6 | 7 | 8 | 3, 6 (half sim) |
+
+- **A week (4 days):** an easy run, an interval or compromised run (runs with stations in between), a strength and station session, and **one club session** (class or sim). On 3 days, drop the easy run; on 5, add one.
+- **Sims** are bookable sessions at a club (a sim day), so the plan sends athletes to clubs every 3–4 weeks.
+- **Starting late:** an athlete who starts with fewer weeks than the plan enters mid-block. Under 8 weeks: a shortened plan with a warning. Under 4: race-week guidance only.
+- **After the race:** one recovery week, then a maintenance plan until the next race is booked.
+
+## 12. Rules
+
+| Area | Rule |
+| --- | --- |
+| **Dates** | All schedules in IST. A weekly rule creates every date up to the end date (bookable window: decision 2). Saving twice never creates duplicates. |
+| **Seats** | Each date has its own seats. A seat is held while the athlete pays, then released. |
+| **Booking several dates** | One booking and one payment per date, through today's checkout, until combined checkout exists. The UI says so. |
+| **Registration close** | Decision 3. Until decided: closes at session start. |
+| **Edits** | "Edit all upcoming dates" changes future dates only. Existing bookings keep their price; athletes are told about time or venue changes. |
+| **Club cancels a date** | Full automatic refund to every paid booking; member sessions go back to the plan; email and push to each athlete (decision 6). |
+| **Athlete cancels** | The club's cancellation policy, shown before paying. Default: free up to 12 hours before; no refund after. |
+| **Memberships** | The plan applies at checkout when the session is covered and sessions are left. If not, the athlete sees why. Reminder 3 days before every charge. A failed renewal gets a 3-day grace period, then member price stops. |
+| **Plans** | Enrolment from a race booking needs no invite code. An athlete keeps any existing programme (PUMA, Cubbon) unless step 0 shows that can't work. |
+| **Verification** | The "HYROX Training Club" badge only after peakst8 checks the club on the official finder. |
+| **Payouts and GST** | Same as events today: weekly payout per club; GST at the club's rate. ERP project per programme (decision 4). |
+
+## 13. How it maps to the backend (proposed, confirm in step 0)
+
+| Thing | Today | Proposed |
+| --- | --- | --- |
+| Session date | An `Event` of type `TRAINING` with ticket categories | Unchanged: each date stays an event |
+| Programme | – | `EventSeries` (Shoumik's tech spec): the weekly rule, shared details, and the dates it created |
+| Club | `Club`, hosts, payouts | Add: verified HYROX Training Club flag, venues |
+| Membership | `memberships/code` (not merged) | Merge as written; the plan applies per session booking |
+| Race plan | `TrainingProgramme` linked to one category, joined by invite code; content from Yoska | Link a programme to a race category so booking the race offers it; enrol without a code |
+| Athlete in a plan | `UserTrainingProgramme`, one active per athlete | Decide in step 0: allow a race plan alongside another programme, or separate "race plan" from "club programme" |
+| Club session in the plan calendar | – | Read the athlete's booked series dates into the calendar |
+| Sim result | – | New: athlete, session, division, run splits, station times, total, entered by (coach or athlete) |
+| Race result | `Race`, `RaceResult` (admin-reviewed) | Show on A16 and the club page |
+
+## 14. Notifications along the journey
+
+| When | Message | Channel |
+| --- | --- | --- |
+| Race booked | "You have N weeks. Start your plan" | Email + ticket |
+| Plan started | Week 1 and the first club session to book | Push + email |
+| Every Sunday | This week's plan and club sessions; book the club session if missing | Push |
+| 24 hours before a club session | Time, venue, what to bring, QR | Push + email (WhatsApp once templates are approved) |
+| Club cancels a date | Reason, refund, next date | Push + email |
+| 3 days before a sim | Sim day, what to expect | Push |
+| Sim logged | What improved, what to work on | Push |
+| 3 days before a membership charge | Amount and date, how to cancel | Email (+ WhatsApp) |
+| Renewal failed | Fix the payment | Push + email |
+| 7 days before the race | Race-week checklist, Passport link | Push + email |
+| Result published | Result card, recovery week, next race | Push + email |
+
+## 15. Onboarding a club (playbook)
+
+A club counts as **onboarded** when it has at least one weekly programme live and its first paid bookings on peakst8.
+
+1. **Shortlist.** 10 founding HYROX gyms (Bengaluru, Mumbai, Delhi NCR first; they have most HYROX gyms) and two run clubs for the membership pilot.
+2. **Call.** Shoumik walks the owner through the programme page, payouts and the race-to-club flow. Share this note's [screens](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/).
+3. **Set up (C1–C3).** Profile, venues, payout and GST, HYROX finder link, first programme with its weekly rule. Until recurring sessions ship, each date is its own training event, named so it joins a programme later.
+4. **First bookings.** The club shares its club page link with members; peakst8 lists it on the Training tab.
+5. **Membership.** Pilot clubs set up plans once memberships are live.
+6. **Weekly check-in (C8).** Shoumik reviews bookings, members and payout with each club and fixes what got in the way.
+
+**Founding-club deal (decision 9, proposed):** free listing, booking fee only, featured after our HYROX races.
+
+## 16. Go-live gates
+
+V1 doesn't go live for a club until all of these pass on staging:
+
+- [ ] A weekly rule creates the right dates in IST; saving twice creates no duplicates
+- [ ] The Training tab shows one card per programme; each sport and city count matches the list
+- [ ] An edit to all dates reaches every upcoming date and leaves existing bookings untouched
+- [ ] Cancelling a date refunds every paid booking and notifies every athlete
+- [ ] Booking two dates gives two tickets; on-screen totals equal Razorpay charges
+- [ ] A test membership in Razorpay test mode: joins, renews, sends its reminder, applies at checkout, shows in the weekly payout
+- [ ] Razorpay confirms subscriptions with a later start date and UPI AutoPay limits
+- [ ] A club's weekly payout includes series bookings correctly
+
+V2 adds:
+
+- [ ] Booking a race offers the plan; enrolling needs no invite
+- [ ] A booked club session appears on the right day of the plan calendar
+- [ ] A coach-entered sim shows on the athlete's progress within a minute
+
+## 17. Risks
+
+| Risk | Likelihood | Impact | What we'll do |
+| --- | --- | --- | --- |
+| Clubs already sell through their own app or WhatsApp, and won't move | High | High | Start with what they don't have: athletes from our races, and sim days. Free listing for founding clubs. |
+| HYROX sees it as competing with HYROX 365 | Medium | High | Position as the booking layer for affiliated clubs; verify via their finder; take it to HYROX with the memo |
+| Plans depend on Yoska (content, limits, cost) | High | Medium | Step 0 answers whether we can author HYROX plans ourselves |
+| Strava API limit (3,000 calls a day, shared through Yoska) | High | Medium | Already hit by PUMA P3. Don't make Strava required for V1; plan for our own Strava app |
+| One active programme per athlete blocks race plan + other programme | Medium | Medium | Step 0; change the constraint if needed |
+| Low fill on new programmes looks bad on the page | Medium | Medium | Hide seat counts above 5; feature programmes with bookings |
+| Membership renewals fail (UPI mandate limits) | Medium | Medium | Razorpay confirmation before launch; grace period; fix-payment screen |
+| The iOS app is still on TestFlight (100-user cap) | High | High for V2 | V1 is on the web. V2's calendar needs the app on the store. |
+
+## 18. What we measure (analytics events)
+
+Same PostHog naming as the event funnel, so the two can be read together.
+
+| Event | When |
+| --- | --- |
+| `train_offer_viewed` / `train_offer_clicked` | A1 shown / Start my plan tapped |
+| `plan_started` | A2 confirmed (race, level, days) |
+| `training_tab_viewed`, `programme_card_clicked` | A4 |
+| `programme_viewed`, `programme_dates_picked`, `programme_book_clicked` | A5 |
+| `series_booking_completed` | Each date paid (with programme and club) |
+| `membership_plans_viewed`, `membership_joined`, `membership_renewed`, `membership_failed`, `membership_cancelled` | A9–A11 |
+| `club_session_in_plan_booked` | A booking that fills a plan's club day |
+| `sim_logged` | A13 (by coach or athlete) |
+| `race_week_viewed`, `result_viewed`, `next_race_clicked` | A15–A16 |
+
+## Appendix: what `TRAINING-MAP.md` should contain (step 0 output)
+
+1. **One diagram** of the training stack: app screens → peakst8 backend routes → Yoska calls → database tables.
+2. **How an athlete enters a programme today**, step by step (invite code → `UserTrainingProgramme`), and what would change to enrol from a race booking.
+3. **A table of every training screen in the app:** what it shows, which route feeds it, whether the data is Yoska or peakst8, and whether it's PUMA-only or hard-coded.
+4. **Answers to the five questions** in section 4.
+5. **HYROX365 and Sweatpals teardown:** club finder, club page, session booking, membership, each step with a screenshot and what we copy, skip or do better.
+6. **Your build plan and estimate** for V1 and V2 against section 7.
 
 ## Sources
 

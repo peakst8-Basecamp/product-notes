@@ -213,6 +213,7 @@
       "summary": "From booking a HYROX race to the finish line: the athlete gets a training plan and a club near them; clubs list weekly sessions and memberships. Benchmarked against the HYROX 365 Training Club affiliation. Owned by Shoumik.",
       "links": {
         "Product note": "onboarding-clubs/",
+        "Every screen": "onboarding-clubs/prototype/",
         "Arvind's memo": "https://claude.ai/artifact/X94okaXab5KP2pjErztato",
         "App prototype": "https://claude.ai/artifact/JsuvSreB1iYxb4kXRXM2y6",
         "Tech spec (Shoumik)": "https://claude.ai/artifact/NyYUbp9fRHPM9yWNBe7uzt",
