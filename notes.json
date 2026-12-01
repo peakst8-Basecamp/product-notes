@@ -207,10 +207,10 @@
       "title": "peakst8 Onboarding Clubs",
       "folder": "onboarding-clubs/",
       "status": "In build",
-      "next": "Ship V1 by Tue 8 Dec; three pilot HTCs onboarded that day",
+      "next": "Research on Wed 2 Dec; Train near me live before Tue 8 Dec",
       "owner": "Shoumik",
       "updated": "2026-12-01",
-      "summary": "Get ready for your start line: an athlete who has entered HYROX or Ironman elsewhere finds places and communities, sims and events, and (V2) training plans for their race. Clubs list sessions, sims and memberships. Benchmarked against HYROX 365; owned by Shoumik.",
+      "summary": "One screen first: athletes who have entered HYROX find the affiliated gyms and venues nearest to them, with distance, equipment, directions and contact. All 153 Indian HTCs listed. Sessions, sims and memberships come after.",
       "links": {
         "Product note": "onboarding-clubs/",
         "Every screen": "onboarding-clubs/prototype/",
@@ -221,28 +221,23 @@
       },
       "milestones": [
         {
-          "name": "Foundations and APIs on staging",
+          "name": "Research and 153-HTC sheet",
+          "date": "2026-12-02",
+          "status": "todo"
+        },
+        {
+          "name": "Designs",
           "date": "2026-12-03",
           "status": "todo"
         },
         {
-          "name": "Athlete discovery and booking on staging",
+          "name": "Built on staging",
           "date": "2026-12-05",
           "status": "todo"
         },
         {
-          "name": "V1 live; three pilot HTCs onboarded",
+          "name": "Train near me live",
           "date": "2026-12-08",
-          "status": "todo"
-        },
-        {
-          "name": "Memberships and self-serve setup; 10 HTCs live",
-          "date": "2026-12-15",
-          "status": "todo"
-        },
-        {
-          "name": "Training plans (V2)",
-          "date": "2027-01-31",
           "status": "todo"
         }
       ],
