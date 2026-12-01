@@ -13,7 +13,7 @@
   2. **Sims and events** before race day: HYROX sims, open-water swims, brick sessions, group rides and runs, race-prep workshops.
   3. **Training plans** built back from race day. Released in **V2**.
 - **The benchmark.** HYROX 365 gives clubs a listing, programming and a brand ([section 3](#3-benchmark-hyrox-365-training-club-affiliation)). It doesn't sell sessions or sims, doesn't organise discovery around the athlete's race, and doesn't bring results back to the club. That's the part we build.
-- **The deadline.** **Built in one week: ready to start onboarding every HTC on Tue 8 Dec 2026** ([section 7](#7-plan-and-checklist-one-week-shoumik-and-hansel)). 10 HTCs live by 15 Dec. Training plans (V2) in January; the full journey before HYROX Bengaluru in May 2027.
+- **The deadline.** **Go-live Tue 8 Dec 2026**: feature-complete on staging Sat 5 Dec, in production Mon 7 Dec ([section 7](#7-plan-and-checklist-ship-before-8-dec)). 10 HTCs live by 15 Dec. Training plans (V2) in January; the full journey before HYROX Bengaluru in May 2027.
 
 ## 1. What's wrong with the current note and prototype
 
@@ -96,7 +96,7 @@ Checklist (Shoumik):
 
 ## 5. What we build
 
-Every item has a wireframe with what it must show, its states, what it reuses and when it's done: **[every screen*](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/)** (IDs in [section 9](#9-screens)). **V1** ships in one week, by Tue 8 Dec; [section 7](#7-plan-and-checklist-one-week-shoumik-and-hansel) lists what moves to week 2 (memberships, self-serve club setup, map view, weekly view, pipeline screen). **V2** adds training plans and the race-week loop.
+Every item has a wireframe with what it must show, its states, what it reuses and when it's done: **[every screen*](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/)** (IDs in [section 9](#9-screens)). **V1 ships on 8 Dec with 8 screens**; everything else below is week 2 (9–15 Dec). The exact cut, with stopgaps, is in [section 7](#7-plan-and-checklist-ship-before-8-dec). **V2** adds training plans and the race-week loop.
 
 ### V1: get ready for your start line
 
@@ -195,187 +195,75 @@ Every item has a wireframe with what it must show, its states, what it reuses an
 | 11 | Ironman in V1 discovery, or HYROX only? | Arvind | Both in discovery; the onboarding push in December is HTCs |
 | 12 | Is "Join community" free and open, or approved by the club? | Arvind | Free and open; the club can remove someone |
 
-## 7. Plan and checklist: one week, Shoumik and Hansel
+## 7. Plan and checklist: ship before 8 Dec
 
-**Ship by Tue 8 Dec 2026.** Seven days, Wed 2 – Tue 8 Dec, with Sunday as a buffer. **Shoumik** (full-stack) and **Hansel** (design) work in parallel, not in sequence: Hansel designs a screen in the morning, Shoumik builds it that afternoon. Tick boxes here on GitHub as you go.
+**Go-live: Tue 8 Dec 2026** (Shoumik's date). Everything is built and tested **before** it: feature-complete on staging **Sat 5 Dec**, in production **Mon 7 Dec**, pilot clubs onboarded **Tue 8 Dec**.
 
-**Goal:** on Tue 8 Dec the peakst8 web app is ready for us to start onboarding every HYROX Training Club (HTC) in India: about 153 gyms in about 40 cities.
+**Scope rule:** if a screen isn't on the "ships" list, it doesn't get built this week. No exceptions without Arvind.
 
-- **Clubs:** a club lists weekly sessions, sims and events, and gets paid.
-- **Athletes:** an athlete adds a start line, discovers places, communities, sims and events, joins, books and pays.
+### Ships by 8 Dec (8 screens)
 
-### How a one-week build works
-
-1. **The spec is already written.** The [screens](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/) fix content, states and done criteria. Nobody re-decides them; questions go to Arvind and get answered within 2 hours.
-2. **Hansel designs components, not every screen.** He designs the new pieces once (start line picker, hub section, place card, sim card, programme card, date picker, admin repeat form). Screens are assembled from them plus the existing event page, checkout and host panel.
-3. **Backend first, on day 1–2.** Everything after depends on four things: start line, `EventSeries`, event kind, and community.
-4. **Staging every evening.** Hansel reviews staging every morning and posts fixes one per line.
-5. **Anything at risk by noon is cut**, not delayed. The cut list is below.
-6. **Daily post in the thread by 8 PM:** done, next, blocked. Blocked for more than 2 hours goes to Arvind with a "Shout:".
-
-### What ships in the week, and what moves to week 2
-
-| Ships by Tue 8 Dec | Moves to week 2 (9–15 Dec) | Stopgap for week 1 |
+| ID | Screen | Built from |
 | --- | --- | --- |
-| A1 Start line | Map view in Places | List only |
-| A2 Get ready hub | Membership plans (A10–A12, C7) | Club sells a "Monthly pass" as a ticket type on the programme |
-| A3 Sims and events | C1 Club setup, self-serve | Shoumik sets the club up in the admin panel on the call |
-| A4 Places and communities (list) | C9 Weekly view | Existing weekly payout report |
-| A5 Programme page | P1 Club pipeline screen | A shared Google Sheet of all 153 HTCs |
-| A6 Sim or event page | Full training-stack map (step 0) | Not needed until V2 plans |
-| A7 Booking (existing checkout) | WhatsApp reminders | Email reminders |
-| A8 My sessions | Station clinics, Ironman kinds beyond swim, brick and ride | – |
-| A9 Club and community page, with Join community | | |
-| C2 Create a weekly programme, C3 Preview dates | | |
-| C4 Create a sim or event | | |
-| C5 Manage a programme, C6 Cancel a date | | |
+| A1 | Add your start line | New (picks from `Race`) |
+| A2 | Get ready hub | Shoumik's Training tab, fixed |
+| A3 | Sims and events (list) | Events list + event kind filter |
+| A4 | Places and communities (list) | Club list + sport and city filter |
+| A5 | Programme page with date picker | Event page + `EventSeries` |
+| A6 | Sim or event page | Existing event page + format block |
+| A9 | Club page with free Join community | Club page + follow |
+| C2–C3 | Create weekly programme, preview dates | Event creation + repeat rule |
 
-### Who does what
+Booking (A7) is today's checkout, unchanged. A sim or event (C4) is today's event creation with a **kind** field (sim, half sim, open-water swim, brick, ride, run).
 
-| | Shoumik (full-stack) | Hansel (design) | Arvind |
+### Moves to week 2 (9–15 Dec)
+
+| Moved | Stopgap on 8 Dec |
+| --- | --- |
+| Memberships (A10–A12, C7) | "Monthly pass" ticket type on the programme |
+| Edit all upcoming dates, cancel one date (C5–C6) | Edit or cancel each date in the host panel; existing refunds |
+| My sessions (A8) | Existing My registrations |
+| Self-serve club setup (C1) | Shoumik sets the club up in the admin panel on the call |
+| Map view, weekly view (C9), pipeline screen (P1) | List only; payout report; Google Sheet of 153 HTCs |
+| WhatsApp reminders; training-stack map | Email; not needed until V2 |
+
+### Day by day
+
+| Day | Shoumik (full-stack) | Hansel (design) | Done when |
 | --- | --- | --- | --- |
-| Owns | Backend, web, staging, production, pilot club setup | Components, screens, design review, club kit | Decisions today, pilot clubs, answers within 2 hours, sign-off |
+| **Tue 1** | Read note and screens | Read note and screens | Arvind answers decisions 1–12; 3 pilot clubs booked for 8 Dec |
+| **Wed 2** | Schema and APIs: start line, `EventSeries` (dates in IST, no duplicates), event kind, community follow, club sport and city. Seed Bengaluru test data | Components (start line picker, hub section, place card, sim card, programme card, date picker). **A1–A4 frames by 6 PM** | APIs on staging with test data |
+| **Thu 3** | Build A1–A4 | **A5, A6, A9, C2–C3 frames by 1 PM**; review A1–A4 on staging | Athlete adds HYROX Bengaluru and sees clubs, programmes and sims |
+| **Fri 4** | Build A5, A6, A9, C2–C3, event kind on C4 | Review on staging; post fixes one per line | Athlete books 2 dates and a sim wave, joins a community; club creates a programme and a sim |
+| **Sat 5** | **Feature-complete.** Run every gate below on staging; fix | Full design review; club kit (pitch one-pager, setup guide, cover templates, badge) | All gates pass on staging |
+| **Sun 6** | Fixes only | Fixes only | No open bugs that block a booking |
+| **Mon 7** | **Production deploy by noon; code freeze.** Dry run with one pilot club | Check production; finalise the kit with real screenshots | Dry run done in production |
+| **Tue 8** | **Go live.** Onboard 3 pilot clubs (each creates its own programme and next sim); first paid bookings | Sit in on one call; note confusing screens | Arvind signs off at 6 PM |
 
-### Day 0 · Tue 1 Dec (today) · Arvind
+Daily by 8 PM in the thread: done · next · blocked. Blocked for more than 2 hours: "Shout:" to Arvind. At risk by noon: cut, don't slip.
 
-- [ ] Answer decisions 1–12 ([section 6](#6-decisions-needed)); the proposed answers stand unless changed
-- [ ] Confirm the three pilot clubs (two HTCs in Bengaluru, one run club) and book their onboarding calls for Tue 8 Dec
-- [ ] Send Shoumik and Hansel this note and the screens
+### Go-live gates (Sat 5 on staging, Mon 7 in production)
 
-### Day 1 · Wed 2 Dec · Foundations
+- [ ] An athlete adds a HYROX start line and sees only places, sims and events for that sport and city, dated before the race
+- [ ] A weekly rule creates the right dates in IST; saving twice creates no duplicates
+- [ ] A sim with waves is created and shows in Sims and events
+- [ ] Booking two programme dates gives two tickets; totals equal Razorpay charges
+- [ ] Joining a community is free; the club sees the member
+- [ ] The weekly payout includes programme and sim bookings correctly
+- [ ] Every screen works on a phone browser, signed in and signed out
 
-**Shoumik**
+### Sign-off (Tue 8 Dec, 6 PM)
 
-- [ ] Read the note and every screen (1 hour)
-- [ ] Check the `Race` calendar: HYROX and Ironman races for 2027 in India and nearby; add the missing ones
-- [ ] Schema and migrations:
-  - start line (athlete, race, division, city, goal time)
-  - `EventSeries` (weekly rule, shared details, dates created)
-  - event kind (sim, half sim, open-water swim, brick, ride, run, workshop) and sport
-  - community membership (athlete follows club, free)
-  - club sports, venues, verified HTC flag
-- [ ] Series generation: every date in IST up to the end date; skip dates; no duplicates on a second save
-- [ ] End of day: migrations on staging; series generation tested
+- [ ] Three pilot clubs live, each with a programme, a sim and a paid booking
+- [ ] A club creates a weekly programme and a sim itself in under 15 minutes
+- [ ] Club kit ready
+- [ ] All 153 HTCs in the pipeline sheet with an owner and a next step
 
-**Hansel**
+### Week 2 · 9–15 Dec
 
-- [ ] Read the note and every screen (1 hour)
-- [ ] Components, by 6 PM:
-  - start line picker and countdown
-  - hub section header with "See all"
-  - place card
-  - sim or event card
-  - programme card
-  - date picker with seat states
-  - admin repeat form and date preview grid
-- [ ] Post the components in the thread
-
-### Day 2 · Thu 3 Dec · Backend done; athlete screens designed
-
-**Shoumik**
-
-- [ ] Discovery APIs:
-  - places by sport and city, verified HTCs first
-  - sims and events by sport, city and before the race date
-  - one card per programme
-- [ ] Edit all upcoming dates (future only; existing bookings keep their price); cancel one date with automatic refund and email
-- [ ] Join and leave community; club member list
-- [ ] Start line add, change, remove
-- [ ] End of day: every API on staging with test data for Bengaluru (3 clubs, 2 programmes, 3 sims)
-
-**Hansel**
-
-- [ ] **By 1 PM:** A1 Start line, A2 Get ready hub
-- [ ] **By 6 PM:** A3 Sims and events, A4 Places and communities
-- [ ] Mobile web first; empty and loading states; real copy
-
-### Day 3 · Fri 4 Dec · Athlete discovery built
-
-**Shoumik**
-
-- [ ] Build A1, A2, A3, A4 from Hansel's frames
-- [ ] End of day: on staging, an athlete adds HYROX Bengaluru and sees the test clubs, programmes and sims
-
-**Hansel**
-
-- [ ] Review A1–A4 on staging in the morning; post fixes
-- [ ] **By 1 PM:** A5 Programme page, A6 Sim or event page
-- [ ] **By 6 PM:** A9 Club and community page, A8 My sessions
-
-### Day 4 · Sat 5 Dec · Booking built; admin designed
-
-**Shoumik**
-
-- [ ] Build A5 (date picker, member box hidden until memberships), A6, A8, A9
-- [ ] Booking several dates through the existing checkout, with the honest copy
-- [ ] End of day: on staging, an athlete books two programme dates and a sim wave, sees them in My sessions, and joins a community
-
-**Hansel**
-
-- [ ] Review A5–A9 on staging; post fixes
-- [ ] **By 1 PM:** C2 Create a weekly programme, C3 Preview dates, C4 Create a sim or event
-- [ ] **By 6 PM:** C5 Manage a programme, C6 Cancel a date
-
-### Sun 6 Dec · Buffer
-
-Catch up on anything that slipped. No new scope.
-
-### Day 5 · Mon 7 Dec · Club admin built; everything tested
-
-**Shoumik**
-
-- [ ] Build C2–C6
-- [ ] Run every V1 go-live gate in [section 16](#16-go-live-gates) on staging (not the membership gates); post the results
-- [ ] Fix Hansel's review lists
-- [ ] Analytics events for A1–A9 ([section 18](#18-what-we-measure-analytics-events))
-
-**Hansel**
-
-- [ ] Full design review of staging: every screen, every state; one list, by 1 PM
-- [ ] **Club kit by 6 PM:**
-  - a one-page "peakst8 for HYROX Training Clubs" pitch
-  - a setup guide with screenshots of C2–C4
-  - programme and sim cover templates
-  - the verified club badge
-
-### Day 6 · Tue 8 Dec · Live and pilot clubs onboarded
-
-**Shoumik**
-
-- [ ] Ship to production by 11 AM
-- [ ] Onboard the three pilot clubs on a call each:
-  - set the club up in the admin panel
-  - the club creates its own programme (C2–C3) and next sim (C4)
-  - note where they got stuck
-- [ ] First paid booking and first community members for each pilot club
-- [ ] Put all 153 HTCs (name, city, contact, finder link) in the shared pipeline sheet
-
-**Hansel**
-
-- [ ] Sit in on one pilot call; list what confused the club
-- [ ] Finalise the club kit with production screenshots
-
-**Arvind**
-
-- [ ] **6 PM: sign-off.** Ready to start onboarding all HTCs.
-
-### Sign-off checklist (Tue 8 Dec)
-
-- [ ] An athlete adds a HYROX start line and finds every live club, sim and event for it in their city
-- [ ] An athlete joins a community, books programme dates and a sim, and pays
-- [ ] A club creates a weekly programme and a sim itself, in under 15 minutes, on the call
-- [ ] Every V1 go-live gate passes in production (membership gates move to week 2)
-- [ ] Three pilot clubs live, each with a paid booking and community members
-- [ ] Club kit ready: pitch, setup guide, cover templates, badge
-- [ ] All 153 HTCs in the pipeline sheet, with an owner and a next step
-
-### Week 2 · 9–15 Dec · Finish V1 and start rollout
-
-- [ ] Memberships (A10–A12, C7): merge, Razorpay test mode, launch with two pilot clubs
-- [ ] C1 self-serve club setup; C9 weekly view; P1 pipeline screen
-- [ ] Map view in Places; WhatsApp reminders
-- [ ] Onboard HTCs by city: Delhi NCR (38), Mumbai (25), Bengaluru (18), then the rest. Target: 10 live by 15 Dec.
-- [ ] Full training-stack map (step 0) for V2 training plans in January
+- [ ] Memberships; edit all and cancel one date; My sessions; self-serve club setup
+- [ ] Map view; weekly view; pipeline screen; WhatsApp reminders
+- [ ] Onboard HTCs city by city: Delhi NCR (38), Mumbai (25), Bengaluru (18). Target: 10 live by 15 Dec
 
 ## 8. How we'll know it worked
 
@@ -530,6 +418,8 @@ A club counts as **onboarded** when it has at least one weekly programme, sim or
 **Founding-club deal (decision 9, proposed):** free listing, booking fee only, featured to athletes with a matching start line.
 
 ## 16. Go-live gates
+
+**For 8 Dec, use the shorter list in [section 7](#7-plan-and-checklist-ship-before-8-dec).** The full list below applies once week 2 ships.
 
 V1 doesn't go live until all of these pass on staging. Gates and parts marked * are about memberships and move to week 2.
 
