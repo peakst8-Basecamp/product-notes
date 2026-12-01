@@ -207,10 +207,10 @@
       "title": "peakst8 Onboarding Clubs",
       "folder": "onboarding-clubs/",
       "status": "In design",
-      "next": "Shoumik maps the training stack (/reverse-engineer-anything) and confirms the plan by 5 Dec",
+      "next": "Shoumik maps the training stack and the race calendar; Hansel the new components; by 5 Dec",
       "owner": "Shoumik",
       "updated": "2026-12-01",
-      "summary": "From booking a HYROX race to the finish line: the athlete gets a training plan and a club near them; clubs list weekly sessions and memberships. Benchmarked against the HYROX 365 Training Club affiliation. Owned by Shoumik.",
+      "summary": "Get ready for your start line: an athlete who has entered HYROX or Ironman elsewhere finds places and communities, sims and events, and (V2) training plans for their race. Clubs list sessions, sims and memberships. Benchmarked against HYROX 365; owned by Shoumik.",
       "links": {
         "Product note": "onboarding-clubs/",
         "Every screen": "onboarding-clubs/prototype/",
@@ -250,11 +250,11 @@
         "Membership backend code (checked, not merged)"
       ],
       "notYet": [
-        "Map of the existing training stack",
-        "Programme page, club page and club admin",
+        "Start lines and the Get ready hub",
+        "Places and communities, sims and events",
+        "Programme, sim and club pages; club admin",
         "Memberships live for any club",
-        "Race booking linked to a plan and a club",
-        "Sim days, race week and results back to the club"
+        "Training plans from a start line (V2)"
       ]
     },
     {
