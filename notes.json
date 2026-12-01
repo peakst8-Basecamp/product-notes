@@ -206,8 +206,8 @@
       "id": "onboarding-clubs",
       "title": "peakst8 Onboarding Clubs",
       "folder": "onboarding-clubs/",
-      "status": "In design",
-      "next": "Shoumik maps the training stack and the race calendar; Hansel the new components; by 5 Dec",
+      "status": "In build",
+      "next": "Ship V1 by Tue 8 Dec; three pilot HTCs onboarded that day",
       "owner": "Shoumik",
       "updated": "2026-12-01",
       "summary": "Get ready for your start line: an athlete who has entered HYROX or Ironman elsewhere finds places and communities, sims and events, and (V2) training plans for their race. Clubs list sessions, sims and memberships. Benchmarked against HYROX 365; owned by Shoumik.",
@@ -221,22 +221,27 @@
       },
       "milestones": [
         {
-          "name": "Step 0: training map, benchmark, decisions",
+          "name": "Foundations and APIs on staging",
+          "date": "2026-12-03",
+          "status": "todo"
+        },
+        {
+          "name": "Athlete discovery and booking on staging",
           "date": "2026-12-05",
           "status": "todo"
         },
         {
-          "name": "Recurring sessions, programme page, first three clubs live",
-          "date": "2026-12-12",
+          "name": "V1 live; three pilot HTCs onboarded",
+          "date": "2026-12-08",
           "status": "todo"
         },
         {
-          "name": "Club page and membership pilot with two clubs",
-          "date": "2026-12-19",
+          "name": "Memberships and self-serve setup; 10 HTCs live",
+          "date": "2026-12-15",
           "status": "todo"
         },
         {
-          "name": "Race to plan to club journey (V2)",
+          "name": "Training plans (V2)",
           "date": "2027-01-31",
           "status": "todo"
         }
