@@ -197,7 +197,7 @@ Every item has a wireframe with what it must show, its states, what it reuses an
 
 ## 7. Plan and checklist: ship before 8 Dec
 
-**Go-live: Tue 8 Dec 2026** (Shoumik's date). Everything is built and tested **before** it: feature-complete on staging **Sat 5 Dec**, in production **Mon 7 Dec**, pilot clubs onboarded **Tue 8 Dec**.
+**Go-live: Tue 8 Dec 2026** (Shoumik's date). Everything is built and tested **before** it: feature-complete on staging **Sat 5 Dec**, in production **Mon 7 Dec**, pilot clubs onboarded **Tue 8 Dec**. **How to build each piece, step by step, is in [section 7a](#7a-build-guide-how-shoumik-builds-it-step-by-step).**
 
 **Scope rule:** if a screen isn't on the "ships" list, it doesn't get built this week. No exceptions without Arvind.
 
@@ -264,6 +264,238 @@ Daily by 8 PM in the thread: done · next · blocked. Blocked for more than 2 ho
 - [ ] Memberships; edit all and cancel one date; My sessions; self-serve club setup
 - [ ] Map view; weekly view; pipeline screen; WhatsApp reminders
 - [ ] Onboard HTCs city by city: Delhi NCR (38), Mumbai (25), Bengaluru (18). Target: 10 live by 15 Dec
+
+## 7a. Build guide: how Shoumik builds it, step by step
+
+This is the "how". Follow the steps in order; each one is a PR you can ship and check on staging the same day. Paths are from `peakst8-backend` and `peakst8-frontend` on `main` as of 1 Dec 2026. Where this guide and the code disagree, the code wins: post the difference in the thread.
+
+### Step 0 · Before you write code (Wed morning, 1 hour)
+
+- [ ] Backend: read `AGENTS.md`, then `ai-context/AI.md` and the files it lists. The layering is `routes → controllers (+ dto) → services (+ helpers) → repositories → Prisma`. Services never call `prisma` directly.
+- [ ] Frontend: read `CLAUDE.md`. API calls go in `requests/*.requests.ts`; payload types in `interfaces/`; enums only in `enums/`; page components sit next to their `page.tsx`.
+- [ ] Run `bun run check` in both repos; both must pass before you start.
+- [ ] Branches: `feat/get-ready-<step>`, one PR per step below. Every PR: `bun run check` passes, deployed to staging, one screenshot in the thread, box ticked here.
+
+### Copy the Passport pattern
+
+Passport is the closest feature we already shipped: a flag on `Event`, a side table, its own routes, and its own tab on `/events`. Build Get ready the same way.
+
+| Passport has | Get ready gets |
+| --- | --- |
+| `Event.isPeakst8Passport` and the `Peakst8Passport` table | `Event.seriesId`, `Event.kind`, `Event.prepSport`, and the `EventSeries` table |
+| `src/routes/passport.routes.ts` → `passport.controller` → `passport.service` → `passport.repository` | `getReady.routes.ts`, `series.routes.ts`, `startLine.routes.ts` with the same layers |
+| Passports kept out of normal listings (`isPeakst8Passport: false` filters in `event.repository.ts`) | Series dates kept out of normal listings (`seriesId: null` filters, same places) |
+| `DISCOVER_TAB.PACKAGES` in `enums/passport.enum.ts`, `components/events/DiscoverNav.tsx`, `DiscoverPackagesTab.tsx` | `DISCOVER_TAB.GET_READY = 'get-ready'`, a third `DiscoverNav` item, `components/getReady/GetReadyTab.tsx` |
+| `app/(routes)/(public)/passport/[id]` | `app/(routes)/(public)/programme/[seriesId]` |
+
+### Step 1 · Schema (Wed)
+
+Add to `prisma/schema.prisma` in the backend, then `bun run migrate:db` locally. The frontend reads its own copy of the schema: copy the new models across and run `bunx prisma generate` there.
+
+```prisma
+enum PREP_SPORT {
+  HYROX
+  IRONMAN
+}
+
+/// What a session or one-off date is. Null for ordinary events.
+enum EVENT_KIND {
+  CLASS
+  OPEN_GYM
+  COMMUNITY_RUN
+  SIM
+  HALF_SIM
+  STATION_CLINIC
+  OPEN_WATER_SWIM
+  BRICK
+  GROUP_RIDE
+  LONG_RUN
+  WORKSHOP
+}
+
+/// The race an athlete is getting ready for. Entry is booked on the race's own site.
+model StartLine {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String    @db.Uuid
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  raceId       String    @db.Uuid
+  race         Race      @relation(fields: [raceId], references: [id])
+  division     String
+  trainingCity String
+  goalSeconds  Int?
+  removedAt    DateTime?
+  updatedAt    DateTime  @updatedAt
+  createdAt    DateTime  @default(now())
+
+  @@index([userId])
+  @@map("start_line")
+}
+
+/// A weekly programme: one rule that creates one ordinary Event per date.
+model EventSeries {
+  id              String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  clubId          String     @db.Uuid
+  club            Club       @relation(fields: [clubId], references: [id])
+  name            String
+  kind            EVENT_KIND
+  prepSport       PREP_SPORT?
+  locationId      Int?
+  location        Location?  @relation(fields: [locationId], references: [id])
+  /// 1 = Monday … 7 = Sunday (ISO weekday)
+  weekdays        Int[]
+  /// "06:30", IST
+  startTime       String
+  durationMinutes Int
+  startDate       DateTime   @db.Date
+  endDate         DateTime   @db.Date
+  skippedDates    DateTime[] @db.Date
+  /// The event payload every date is created from: description, images, categories, forms, waiver.
+  template        Json
+  isPaused        Boolean    @default(false)
+  events          Event[]
+  updatedAt       DateTime   @updatedAt
+  createdAt       DateTime   @default(now())
+
+  @@index([clubId])
+  @@map("event_series")
+}
+
+/// Free "Join community". Separate from paid memberships.
+model ClubCommunityMember {
+  clubId   String    @db.Uuid
+  club     Club      @relation(fields: [clubId], references: [id])
+  userId   String    @db.Uuid
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  joinedAt DateTime  @default(now())
+  leftAt   DateTime?
+
+  @@id([clubId, userId])
+  @@map("club_community_member")
+}
+```
+
+Add to existing models:
+
+```prisma
+// Event
+seriesId   String?      @db.Uuid
+series     EventSeries? @relation(fields: [seriesId], references: [id])
+seriesDate DateTime?    @db.Date
+kind       EVENT_KIND?
+prepSport  PREP_SPORT?
+@@unique([seriesId, seriesDate]) // a second save can't create a duplicate date
+@@index([prepSport, kind, startDate])
+
+// Club
+prepSports      PREP_SPORT[]
+isVerifiedHtc   Boolean      @default(false)
+hyroxFinderUrl  String?
+```
+
+- [ ] Migration applied on staging
+- [ ] Ironman races use the existing `RACE_TYPE.TRIATHLON`; HYROX uses `RACE_TYPE.HYROX`. No new race type.
+
+### Step 2 · Races and test data (Wed)
+
+- [ ] `scripts/seed-races.ts` has marathons only. Add the HYROX and Ironman races for 2027 that Indian athletes enter (India and nearby), with date and city. Run `bun run seed:races` on staging.
+- [ ] New `scripts/seed-get-ready.ts`, staging only:
+  - 3 Bengaluru clubs: 2 HTCs (`isVerifiedHtc`), 1 run club
+  - 2 weekly programmes
+  - 3 sims (full, half, clinic) before 16 May 2027
+- [ ] The race list for A1 can reuse `GET /medal/races` if it returns type, date and city; otherwise add `GET /race?type=&from=` in the same layers.
+
+### Step 3 · Weekly programme generation (Wed–Thu)
+
+`src/services/series.service.ts`, with the Prisma work in `series.repository.ts`:
+
+```text
+previewDates(rule)                  → list of IST dates
+  for each day from startDate to endDate (IST, use IST_TIME_ZONE from src/lib/constants.ts):
+    if ISO weekday in rule.weekdays and day not in skippedDates → keep
+
+publish(seriesId)                   → one transaction
+  for each date in previewDates:
+    upsert Event where (seriesId, seriesDate) = (id, date)
+      startDate = date + startTime (IST), endDate = startDate + durationMinutes
+      registrationCloseDate = startDate − 2 h (decision 3)
+      categories, forms, waiver, images, description = copied from template
+      kind, prepSport, clubId, locationId = from the series; isPublic = true
+```
+
+- [ ] `POST /series/preview` (HOST): returns the dates, saves nothing. Feeds C3.
+- [ ] `POST /series` (HOST): saves the series and publishes the dates. Calling it twice changes nothing (the unique key).
+- [ ] `GET /series/:id` (public): series details plus upcoming dates, each with seats left (category capacity minus held and confirmed registrations, the way the event page already counts), sold out or cancelled.
+- [ ] **ERP gotcha:** `eventService.createEvent` calls `erpSyncService.scheduleEventProvisioning` for every event. Thirty dates would make thirty ERP projects. Provision once per series (decision 4: per programme); skip it for each generated date.
+- [ ] **Listing gotcha:** add `seriesId: null` wherever `isPeakst8Passport: false` filters normal listings in `event.repository.ts` (all events, by activity, by club, featured, sport counts, the club's public list). Otherwise every date shows up as its own card.
+- [ ] Payouts need no change: each date is an ordinary event, so the weekly payout report picks it up.
+
+### Step 4 · Sims and events (Thu)
+
+- [ ] Add optional `kind` and `prepSport` to the event create and update DTOs and to `POST /event` and `PATCH /event/:id`. Nothing else changes: a sim is an ordinary event.
+- [ ] Waves are ticket categories ("7:00 wave", "7:30 wave"), each with its own capacity. No new model.
+- [ ] In the create flow (`app/(routes)/(public)/new-event`, `ExperienceTypeStep.tsx`), add two types: **Weekly programme** (opens the repeat form, C2–C3) and **Sim or event** (the normal form plus kind and sport).
+
+### Step 5 · Start line and discovery APIs (Thu)
+
+| Method and path | Who | Returns |
+| --- | --- | --- |
+| `GET /start-line/me` | signed in | Active start lines with race, date, division, weeks to go |
+| `POST /start-line` | signed in | Create (raceId, division, trainingCity, goalSeconds?) |
+| `PATCH /start-line/:id`, `DELETE /start-line/:id` | owner | Change; delete sets `removedAt` |
+| `GET /get-ready/places?sport&city` | public | Clubs with that sport in that city: verified HTCs first, then by name. Each with what it runs, next date, member count, from-price, `isMember` if signed in. |
+| `GET /get-ready/sims-events?sport&city&before&kind` | public | One-off events (`seriesId` null, `kind` not null) in that city and sport, from today to `before` (race date), nearest first |
+| `GET /get-ready/programmes?sport&city` | public | One row per series, with next date and from-price |
+| `POST /club/:clubId/community`, `DELETE /club/:clubId/community` | signed in | Join, leave (sets `leftAt`) |
+| `GET /club/:clubId/community` | HOST of the club | Members, with their start lines |
+
+- [ ] Signed-out athletes: the frontend keeps the start line in local storage and saves it with `POST /start-line` right after sign-in.
+
+### Step 6 · Athlete screens (Thu–Fri)
+
+| Screen | Where | Notes |
+| --- | --- | --- |
+| Tab | `enums/passport.enum.ts` (`GET_READY`), `components/events/DiscoverNav.tsx`, `EventsPage.tsx` | Third tab, after Packages. Behind `NEXT_PUBLIC_GET_READY_ENABLED` (step 9). |
+| A1 Start line | `components/getReady/StartLineSheet.tsx` | Bottom sheet: sport → race → division → city |
+| A2 Hub | `components/getReady/GetReadyTab.tsx` | Start line header, then three `HubSection`s: places, sims and events, plans (waitlist only) |
+| A3 Sims and events | `app/(routes)/(public)/get-ready/sims-events/page.tsx` | "See all"; month groups; kind filter |
+| A4 Places | `app/(routes)/(public)/get-ready/places/page.tsx` | List only for 8 Dec |
+| A5 Programme page | `app/(routes)/(public)/programme/[seriesId]/page.tsx` | Date picker from `GET /series/:id`. Booking a date goes to that date's event checkout. |
+| A6 Sim or event page | existing `event/[id]` | Add a format block when `kind` is a sim; add "N weeks before your race" when there's a start line |
+| A9 Club page | existing `club/[clubId]/ClubPage.tsx` | Add Join community, verified badge, sections for weekly, sims and events |
+
+- [ ] Shared pieces in `components/getReady/`: `PlaceCard`, `SimEventCard`, `ProgrammeCard`, `DatePicker`, `HubSection`, from Hansel's components
+- [ ] Requests in `requests/getReady.requests.ts`, `requests/series.requests.ts`, `requests/startLine.requests.ts`; types in `interfaces/`; kinds and sports in `enums/getReady.enum.ts`
+- [ ] **Booking several dates, simplest version for 8 Dec:** one date per checkout, through the existing `POST /registration/:categoryId/register`. After paying, the programme page offers "Book another date". No combined cart.
+
+### Step 7 · Club admin screens (Fri)
+
+- [ ] C2–C3: the repeat form (weekdays, time, duration, end date, seats, price), then the dates preview from `POST /series/preview` with skip toggles, then Publish
+- [ ] C4: the existing event form with kind and sport added (step 4)
+- [ ] Hosts edit or cancel a single date in today's host panel (week-1 stopgap). Edit-all and cancel-one with automatic refunds come in week 2.
+
+### Step 8 · Analytics (Fri)
+
+- [ ] PostHog events from [section 18](#18-what-we-measure-analytics-events) for A1–A6 and A9, named like the event funnel
+
+### Step 9 · Ship it (Sat–Tue)
+
+- [ ] **Sat 5:** run the go-live gates in section 7 on staging; post pass or fail for each
+- [ ] **Mon 7, production, in this order:**
+  1. Back up the database
+  2. Backend: `bunx prisma migrate deploy` (not `migrate:db`, which runs `migrate dev`)
+  3. Deploy the backend
+  4. Seed the races
+  5. Deploy the frontend with `NEXT_PUBLIC_GET_READY_ENABLED=false`, so the tab is hidden
+- [ ] **Mon 7:** dry run in production with the flag on for your account only (or on a preview deploy); set up one pilot club for real
+- [ ] **Tue 8:** set the flag to `true`; onboard the three pilot clubs
+- [ ] **Rollback:** set the flag to `false`. Nothing else is user-visible, and the new tables and columns are additive.
+
+### Definition of done for every step
+
+- `bun run check` passes in the repo you changed
+- Deployed to staging, and the step's line in the day table in section 7 works there
+- One screenshot or short screen recording in the thread
+- The box ticked here
 
 ## 8. How we'll know it worked
 
