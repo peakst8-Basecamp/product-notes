@@ -206,46 +206,54 @@
       "id": "onboarding-clubs",
       "title": "peakst8 Onboarding Clubs",
       "folder": "onboarding-clubs/",
-      "status": "Scoping",
-      "next": "Shoumik confirms the estimate; first 10 founding gyms shortlisted",
+      "status": "In design",
+      "next": "Shoumik maps the training stack (/reverse-engineer-anything) and confirms the plan by 5 Dec",
       "owner": "Shoumik",
-      "updated": "2026-11-18",
-      "summary": "Onboarding HYROX Training Clubs (HTC), run clubs and training clubs: weekly sessions as one programme, plus monthly memberships. Built on what peakst8 already runs: about 60–65 hours over two weeks, owned end to end by Shoumik.",
+      "updated": "2026-12-01",
+      "summary": "From booking a HYROX race to the finish line: the athlete gets a training plan and a club near them; clubs list weekly sessions and memberships. Benchmarked against the HYROX 365 Training Club affiliation. Owned by Shoumik.",
       "links": {
         "Product note": "onboarding-clubs/",
         "Arvind's memo": "https://claude.ai/artifact/X94okaXab5KP2pjErztato",
         "App prototype": "https://claude.ai/artifact/JsuvSreB1iYxb4kXRXM2y6",
-        "Tech spec (Shoumik)": "https://claude.ai/artifact/NyYUbp9fRHPM9yWNBe7uzt"
+        "Tech spec (Shoumik)": "https://claude.ai/artifact/NyYUbp9fRHPM9yWNBe7uzt",
+        "Prototype: Training tab": "https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7"
       },
       "milestones": [
         {
-          "name": "Scope and estimate confirmed",
-          "date": "2026-11-19",
+          "name": "Step 0: training map, benchmark, decisions",
+          "date": "2026-12-05",
           "status": "todo"
         },
         {
-          "name": "Recurring sessions live; first five clubs onboarded",
-          "date": "2026-11-25",
+          "name": "Recurring sessions, programme page, first three clubs live",
+          "date": "2026-12-12",
           "status": "todo"
         },
         {
-          "name": "Membership pilot live with two clubs",
-          "date": "2026-12-02",
+          "name": "Club page and membership pilot with two clubs",
+          "date": "2026-12-19",
+          "status": "todo"
+        },
+        {
+          "name": "Race to plan to club journey (V2)",
+          "date": "2027-01-31",
           "status": "todo"
         }
       ],
       "kind": "Product feature",
       "have": [
         "Opportunity memo and app prototype (Arvind)",
-        "Event Series tech spec (Shoumik)",
+        "Event Series tech spec and Training tab prototype (Shoumik)",
         "Booking, checkout, tickets, payouts and leaderboards live",
+        "Training programmes in the app (Yoska plans, invite only)",
         "Membership backend code (checked, not merged)"
       ],
       "notYet": [
-        "Recurring sessions and programme pages",
+        "Map of the existing training stack",
+        "Programme page, club page and club admin",
         "Memberships live for any club",
-        "Founding gyms onboarded",
-        "Gym map and HYROX training plans"
+        "Race booking linked to a plan and a club",
+        "Sim days, race week and results back to the club"
       ]
     },
     {
