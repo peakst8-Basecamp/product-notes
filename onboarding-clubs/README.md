@@ -165,17 +165,150 @@ Every item below has a wireframe with what it must show, its states, what it reu
 | 8 | Who writes the HYROX plans: Yoska templates, a partner coach, or the club? | Arvind | Open |
 | 9 | What clubs pay: free listing plus a booking fee, or a monthly fee? | Arvind | Free listing plus a booking fee for founding clubs |
 
-## 7. Plan (reset 1 Dec 2026, to be confirmed by Shoumik)
+## 7. Plan and checklist: Shoumik and Hansel
+
+Reset 1 Dec 2026. **Shoumik** (full-stack) and **Hansel** (design) follow this week by week. Tick boxes here on GitHub as you go.
 
 | When | What ships | Gate |
 | --- | --- | --- |
-| By 5 Dec | Step 0 done: training map, benchmark notes, decisions 1–9 answered, estimate | Map posted in the thread |
-| 8–12 Dec | Recurring sessions, programme page, fixed Training tab, admin repeat setup | First three clubs live with real programmes |
-| 15–19 Dec | Club page, memberships pilot with two clubs, My sessions | First paid bookings and first members |
-| January | V2: race → plan → club, one calendar, sim days | 50 race registrants start a plan |
+| 1–5 Dec | Step 0: training map, teardown, decisions 1–9, components, estimate | Posted in the thread |
+| 8–12 Dec | Club setup, programmes, Training tab, programme page, cancel and edit | Staging demo, Fri 12 Dec |
+| 15–19 Dec | Memberships, club page, weekly view, club kit | All go-live gates pass on staging |
+| 22–24 Dec | Production, three pilot clubs, HTC list imported | **Ready to onboard all HTCs**, 24 Dec |
+| January | National rollout by city; V2 race → plan → club, one calendar, sims | 50 race registrants start a plan |
 | Before May 2027 | Race week, results, after the race | Full journey live for HYROX Bengaluru |
 
-Shoumik keeps onboarding clubs in parallel: 10 founding HYROX gyms and two run clubs, one weekly check-in each.
+**Goal:** by **24 Dec 2026** the peakst8 web app is ready for us to onboard every HYROX Training Club (HTC) in India: about 153 gyms in about 40 cities. A club can set itself up, list its weekly sessions, sell memberships and get paid. Athletes can find, book and pay.
+
+**Ready to onboard all HTCs means:**
+
+1. A club can go from signed up to live **without an engineer** (screens C1–C3).
+2. Athletes can find a programme, book dates and pay (A4–A7).
+3. Clubs can sell monthly plans (A9–A11, C6).
+4. Every go-live gate in the [note, section 16](#16-go-live-gates) passes.
+5. Three pilot clubs have been live for a week with paid bookings.
+
+Read first: this note and [every screen](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/). Screen IDs below (A1, C2…) refer to that page.
+
+**V1 is web only.** The iOS app is still on TestFlight, so the race-journey screens (A1–A3, A12–A16) come in January (V2).
+
+### Who does what
+
+| | Shoumik (full-stack) | Hansel (design) | Arvind |
+| --- | --- | --- | --- |
+| Owns | Backend, web, staging tests, go-live, club setup | Every V1 screen in the peakst8 design system, the club kit | Decisions, pilot clubs, sign-off |
+| Hands over | Working staging links to Hansel for review | Figma frames to Shoumik, **before** he builds each screen's frontend | Answers within 24 hours |
+
+**How we work:** post progress in the thread every day. Tick boxes in this file on GitHub as you go. Anything blocked for more than a day goes to Arvind with a "Shout:".
+
+### Week 1 · 1–5 Dec · Understand and decide
+
+#### Shoumik
+
+- [ ] Read the note and every screen end to end
+- [ ] Run `/reverse-engineer-anything` on the training stack and write `onboarding-clubs/code/TRAINING-MAP.md` (contents: [note appendix](#appendix-what-training-mapmd-should-contain-step-0-output))
+- [ ] Teardown of HYROX365 and Sweatpals public flows (club finder, club page, session booking, membership): screenshots plus "copy / skip / do better"
+- [ ] Read the membership code in [`memberships/code`](../memberships/code/); list what's needed to merge it
+- [ ] Re-check the Event Series tech spec against the note's rules ([section 12](#12-rules)); update it if they differ
+- [ ] Write the V1 build plan with an estimate per screen; flag anything that won't fit by 24 Dec
+- [ ] Ask Razorpay to confirm: subscriptions with a later start date, UPI AutoPay limits, international cards not needed for V1
+- [ ] Submit WhatsApp templates: session reminder, date cancelled, membership charge reminder, renewal failed
+- [ ] **Fri 5 Dec:** post the map, the teardown, the plan and the estimate in the thread
+
+#### Hansel
+
+- [ ] Read the note and every screen end to end
+- [ ] Review Shoumik's Training tab prototype against A4; list what changes
+- [ ] Check which components already exist in the peakst8 design system (event page, ticket, checkout, host panel) and which are new: date picker, programme card, plan card, admin repeat setup, date preview grid
+- [ ] Design the new components first, so both of you work from them
+- [ ] **Fri 5 Dec:** post the component list and the first new components
+
+#### Arvind
+
+- [ ] Answer decisions 1–9 ([note, section 6](#6-decisions-needed)) by Wed 3 Dec
+- [ ] Pick the three pilot clubs (two HTCs, one run club) and the two membership-pilot clubs with prices
+- [ ] Confirm the founding-club deal: free listing plus a booking fee
+
+### Week 2 · 8–12 Dec · Club setup and programmes
+
+#### Hansel: design first, in this order
+
+- [ ] **Mon 8 Dec:** C1 Club setup, C2 Create a programme, C3 Preview dates
+- [ ] **Tue 9 Dec:** A4 Training tab (fixed), A5 Programme page, including every state on the screens page
+- [ ] **Thu 11 Dec:** C4 Manage a programme, C5 Cancel a date, A7 My sessions
+- [ ] Each frame covers mobile web first, then desktop; empty, loading and error states; the copy written out (no lorem ipsum)
+- [ ] Hand each frame to Shoumik as soon as it's done; don't batch them
+
+#### Shoumik: backend first, then screens as designs land
+
+- [ ] `EventSeries`: weekly rule, shared details, creates every date in IST up to the end date; saving twice creates no duplicates
+- [ ] Skip individual dates in the preview (holidays)
+- [ ] Edit all upcoming dates: future dates only; existing bookings keep their price; athletes told about time or venue changes
+- [ ] Cancel one date: full refund for every paid booking, notify every athlete
+- [ ] Discovery: one card per programme; city filter only for cities with live programmes
+- [ ] Club: verified HYROX Training Club flag and venues
+- [ ] Build C1–C3, then A4, A5, then C4, C5 and A7, from Hansel's frames
+- [ ] Staging test of each go-live gate for sessions (gates 1–5 and 8)
+- [ ] **Fri 12 Dec:** demo on staging: a club creates a programme, an athlete books two dates, the club cancels one, the refund goes out
+
+### Week 3 · 15–19 Dec · Memberships, club page, polish
+
+#### Hansel
+
+- [ ] **Mon 15 Dec:** A8 Club page, A9 Membership plans, A10 Join a plan, A11 My plans, C6 Plans and holders
+- [ ] **Wed 17 Dec:** C8 Weekly view, P1 Club pipeline
+- [ ] Design review of everything Shoumik built in week 2 on staging; post fixes as a list, one per line, with screenshots
+- [ ] **The club kit:**
+  - a one-page "peakst8 for HYROX Training Clubs" pitch
+  - a setup guide (with screenshots of C1–C3)
+  - programme cover image templates
+  - the verified club badge
+
+#### Shoumik
+
+- [ ] Merge the membership code: schema, routes, reminder job, Razorpay webhooks, checkout
+- [ ] Razorpay test mode on staging: join, renew, reminder, failed renewal, grace period, cancel
+- [ ] The plan applies at checkout; when it doesn't, the athlete sees why
+- [ ] Build A8, A9–A11, C6, C8, P1
+- [ ] Weekly payout includes series bookings and membership income correctly
+- [ ] Analytics events from [section 18](#18-what-we-measure-analytics-events)
+- [ ] Fix Hansel's design review list
+- [ ] **Fri 19 Dec:** every go-live gate in [section 16](#16-go-live-gates) passes on staging; post the results
+
+### Week 4 · 22–24 Dec · Pilot and ready
+
+#### Shoumik
+
+- [ ] Ship to production
+- [ ] Onboard the three pilot clubs on a call each, using only C1–C3 (note anything they got stuck on)
+- [ ] First paid bookings and first members for each pilot club
+- [ ] Bulk-import the HTC list (153 gyms: name, city, contact, finder link) into P1 as "shortlisted"
+- [ ] Fix whatever got in the pilot clubs' way
+
+#### Hansel
+
+- [ ] Sit in on one pilot onboarding call; fix confusing screens
+- [ ] Finalise the club kit with real screenshots from production
+
+#### Arvind
+
+- [ ] **Wed 24 Dec: sign-off**, ready to onboard all HTCs. Every box below ticked.
+
+### Ready-to-onboard sign-off
+
+- [ ] A new club goes live through C1–C3 alone, in under 30 minutes, with no engineer
+- [ ] Every go-live gate passes in production
+- [ ] Three pilot clubs live, with paid bookings, and one with members on a plan
+- [ ] The club kit is ready: pitch, setup guide, cover templates, badge
+- [ ] All 153 HTCs are in the pipeline (P1) with an owner and a next step
+- [ ] The weekly view (C8) works for every live club
+- [ ] Support path agreed: where clubs ask for help, and who answers within 24 hours
+
+### Then: national rollout (January)
+
+- Onboard by city, in order: Delhi NCR (38), Mumbai (25), Bengaluru (18), then the rest
+- Weekly target and a weekly review in the thread: clubs called, set up, live, bookings
+- V2 build starts: race → plan → club (A1–A3), one calendar (A12), sims (A13–A14), race week and results (A15–A16)
 
 ## 8. How we'll know it worked
 
