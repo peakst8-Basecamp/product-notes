@@ -2,7 +2,7 @@
 
 **Get race ready:** an athlete finds HYROX gyms and IRONMAN race venues near them, and sees how the two connect.
 
-Start from: [Shoumik's Training tab prototype](https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7) · [Tweak screens](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/) · Build: Shoumik · Design: Hansel · Decisions: Arvind · Live: **Tue 8 Dec 2026**
+Start from: [Discover prototype (Arvind)](https://claude.ai/artifact/JsuvSreB1iYxb4kXRXM2y6) and [Training tab prototype (Shoumik)](https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7) · [Tweak screens](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/) · Build: Shoumik · Design: Hansel · Decisions: Arvind · Live: **Tue 8 Dec 2026**
 
 ## Why
 
@@ -39,7 +39,7 @@ Hansel and Shoumik do this together.
 - A week strip of dates for what's on (sims, group sessions)
 - Bottom tabs: Calendar, Map, Explore, Search
 
-1. Open Shoumik's Training tab next to IRL. For each part, note what we copy from IRL, change or skip.
+1. Put both prototypes next to IRL. For each screen: what we copy from IRL, what we keep from each prototype, what we drop. Output: one merged flow.
 2. Use the [HYROX club finder](https://hyrox.co.in/find-a-hyrox-training-club/) as an athlete. Note what's missing.
 3. Put all 153 gyms in one sheet: name, address, latitude and longitude, Instagram or phone, finder link. Add a second tab of HYROX and IRONMAN venues in India.
 4. Ask 5 HYROX athletes how they chose where to train.
