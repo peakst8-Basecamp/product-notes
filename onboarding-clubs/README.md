@@ -132,6 +132,7 @@ Not now: equipment, opening hours, which races they train for.
 - **Hansel (design):** design the discover page, gym and venue pages, the profile wizard and the onboarding flow (section 8)
 - **Shoumik (build):** build it (section 9), and join the pitch with Mahiyar
 - **Mahiyar (outreach):** pitch gyms, pools, tracks and clubs; send invite codes; track who has joined
+- **Mahiyar and Shoumik:** build the list of clubs and communities to go after beyond the HYROX training centres and IRONMAN clubs
 - **Raghav and Megha (Yoska):** collate the list of HYROX gyms and venues; open doors with HYROX training centres; join the pitch
 
 Scope is decided together, as a team.
@@ -179,6 +180,7 @@ Scope is decided together, as a team.
 - [ ] All 153 HYROX gyms and the IRONMAN venues listed, with location
 - [ ] Invite codes ready to send
 - [ ] Pitch and invite list ready (Mahiyar, Raghav, Megha)
+- [ ] List of clubs and communities beyond HTCs and IRONMAN clubs (Mahiyar, Shoumik)
 - [ ] A gym, club or third space can onboard with a code and get its page, with no call
 - [ ] They can enrich their page and see their members
 - [ ] We can see every new partner as it joins
