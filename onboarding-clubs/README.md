@@ -2,9 +2,7 @@
 
 ## 1. Objective
 
-**One place for every hybrid sport**, where gyms, clubs and venues run their training and events, and athletes find them, book, train together and track it.
-
-HYROX has two partners, and each does one piece. We do both pieces together, for every hybrid sport, not just HYROX. India first, then other markets.
+HYROX built two separate partnerships: **Sweatpals** for find, book and pay, and **Strava** for community and tracking. **peakst8 builds both, together, in one platform**, for every hybrid sport. India first, then other markets.
 
 - Full pitch: **[HYROX 365 × peakst8](https://claude.ai/artifact/X94okaXab5KP2pjErztato)**
 - Why us: we already work with HYROX India through Yoska
@@ -27,10 +25,17 @@ HYROX has two partners, and each does one piece. We do both pieces together, for
 
 ## 3. Our path
 
+**The Sweatpals piece: find, book, pay**
+
 1. **Now: onboard partners.** Gyms, clubs and third spaces list themselves on peakst8, starting with every HYROX gym in India. Athletes find places and events near them.
 2. **Next: booking and payments.** Athletes book and pay for sessions and sims (one-time payments).
 3. **Then: memberships.** Gyms sell memberships on peakst8 (recurring payments).
-4. **Then: other markets.**
+
+**The Strava piece: community and tracking**
+
+4. Athletes train together, log workouts, join challenges and climb leaderboards, across gyms and races (Athlete OS).
+
+**Then: other markets.**
 
 This note covers step 1.
 
