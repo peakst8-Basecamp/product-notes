@@ -21,6 +21,8 @@ India has 153 HYROX-affiliated gyms in about 40 cities ([HYROX club finder](http
 
 ## Research first (Wed 2 Dec)
 
+Hansel and Shoumik do this together.
+
 1. Use the [HYROX club finder](https://hyrox.co.in/find-a-hyrox-training-club/) as an athlete. Note what's missing.
 2. Look at Google Maps, ClassPass and Strava clubs: card fields, list vs map, filters.
 3. Put all 153 gyms in one sheet: name, address, latitude and longitude, Instagram or phone, finder link.
@@ -31,14 +33,14 @@ Post findings in the thread by 6 PM. If they change the screen, update this note
 
 ## Hansel
 
-- [ ] Wed: research 1–2
+- [ ] Wed: research with Shoumik
 - [ ] Thu 1 PM: list, map, card, filters, city picker
 - [ ] Thu 6 PM: gym page, both versions (on peakst8, not yet)
 - [ ] Sat: review staging
 
 ## Shoumik
 
-- [ ] Wed: research 1, 3, 4, 5; the 153-gym sheet
+- [ ] Wed: research with Hansel
 - [ ] Thu: load gyms as clubs with a `Location`; add `isVerifiedHtc`, `equipment`, `dropInPrice`, `instagram`, `whatsapp`, `hyroxFinderUrl`
 - [ ] Thu: `GET /near-me/gyms?lat=&lng=&city=` returns gyms nearest first, with distance
 - [ ] Fri: "Near me" tab in `components/events/DiscoverNav.tsx`, the list, map, filters and gym page
