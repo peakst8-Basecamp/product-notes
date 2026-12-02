@@ -16,6 +16,8 @@ HYROX built two separate partnerships: **Sweatpals** for find, book and pay, and
 | **For athletes** | Find and book in the HYROX Training Finder | Log training, join challenges; hybrid racing is now a sport type on Strava |
 | **Missing** | Community, tracking | Booking, payments, venues |
 
+Strava × HYROX deal notes (team login needed): [Mattermost post](https://mattermost.ps8.in/peakst8/pl/rqy3wq3shp88xyu1onjuzz6hxe)
+
 **Where we do better:**
 
 - **Both pieces in one place:** find, book and pay, plus community, tracking and leaderboards
