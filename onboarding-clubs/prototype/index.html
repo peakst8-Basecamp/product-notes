@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Train near me · Screens</title>
-<meta name="description" content="peakst8 Train near me: find HYROX-affiliated gyms near you. Screens in the peakst8 app design language.">
+<title>Get race ready · Screens</title>
+<meta name="description" content="peakst8 Train near me: HYROX gyms and IRONMAN venues near you, linked. Screens in the peakst8 app design language.">
 <link rel="canonical" href="https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -119,70 +119,143 @@ p.s{margin:4px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
 .cities span{display:flex;justify-content:space-between;padding:11px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
 .cities span small{color:var(--ink-2);font-size:12px}
 .cities span.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+
+/* gyms ↔ venues */
+.seg3{grid-template-columns:1fr 1fr}
+.conn{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 3px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--ink-2)}
+.conn .lk{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-weight:600;font-size:11.5px}
+.conn .lk.im{background:rgba(4,105,212,.2);color:#7DB6F5}
+.pill.im i{background:#4A9BF0}
+.vc .img{height:112px}
+.vc .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 3px}
+.vc .stat div{padding:7px 8px;border-radius:10px;background:rgba(255,255,255,.05);font-size:11px;color:var(--ink-2)}
+.vc .stat b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.pin.v span{background:#4A9BF0;color:#fff}
+.pin.v i{background:#4A9BF0}
+.lrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px}
+.lrow:first-child{border-top:0}
+.lrow .th{width:40px;height:40px;border-radius:10px;flex:none;background:linear-gradient(135deg,hsl(var(--h),28%,26%),#15181F)}
+.lrow .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.lrow .tx span{font-size:12px;color:var(--ink-2)}
+.lrow .d{font-weight:600;font-size:13px}
 footer{margin-top:64px;color:var(--ink-3);font-size:13px;font-family:"Inter",sans-serif}
 footer a{color:var(--ink-2)}
 </style>
 </head>
 <body>
 <div class="pg">
-<div class="top"><a href="../">← Product note</a><span>Screens · 2 Dec 2026 · sample gym names</span></div>
+<div class="top"><a href="../">← Product note</a><span>Screens · 2 Dec 2026 · sample gym names and race details</span></div>
 
 <section class="intro">
-  <h1>Train near me</h1>
-  <p>HYROX-affiliated gyms closest to you, with distance, equipment, directions and contact. Built in the peakst8 app style from Hansel's design system. Hansel refines these in Figma; Shoumik builds from his frames.</p>
+  <h1>Get race ready</h1>
+  <p>HYROX gyms and IRONMAN venues near you, linked both ways: a gym shows the races it trains for, a venue shows the gyms near you that train for it. Built in the peakst8 app style from Hansel's design system. Hansel refines these in Figma; Shoumik builds from his frames.</p>
 </section>
 
 <div class="rail">
 
-<!-- 1 · list -->
+<!-- 1 · gyms -->
 <figure>
 <div class="ph"><div class="scroll">
   <div class="hd">
     <img src="logo-mark-white.svg" alt="peakst8">
     <div class="nav">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>Experiences</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/></svg>Experiences</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="11" r="3.5"/><path d="M9 17h6"/></svg>Packages</span>
       <span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Near me</span>
     </div>
     <div class="av">S</div>
   </div>
   <div class="bd">
-    <div><h2 class="t">Train near me</h2><p class="s">HYROX-affiliated gyms closest to you.</p></div>
+    <div><h2 class="t">Get race ready</h2><p class="s">HYROX gyms and IRONMAN venues near you.</p></div>
     <div class="loc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><b>Indiranagar, Bengaluru</b><a>Change</a></div>
-    <div class="seg"><span class="on">List</span><span>Map</span></div>
-    <div class="chips"><span class="chip on">Affiliated</span><span class="chip">Has sims</span><span class="chip">Open gym</span><span class="chip">Under 5 km</span></div>
-    <div class="meta"><b>6 gyms</b><span>Nearest first</span></div>
+    <div class="seg"><span class="on">Gyms</span><span>Race venues</span></div>
+    <div class="chips"><span class="chip on">All</span><span class="chip">HYROX</span><span class="chip">IRONMAN</span><span class="chip">Under 5 km</span><span class="chip">Map</span></div>
+    <div class="meta"><b>18 gyms</b><span>Nearest first</span></div>
     <div class="gc">
       <div class="img" style="--h:210"><span class="pill tl"><i></i>HYROX Training Club</span><span class="pill dist tr">1.2 km</span></div>
-      <div class="nm"><b>Forge Athletics</b><span>Indiranagar · <span class="open">Open now</span> · till 10 PM</span></div>
-      <div class="eq"><span>Sleds</span><span>SkiErg</span><span>Rower</span><span>Wall balls</span></div>
-      <div class="ft"><span>Drop-in ₹600 · Sims monthly</span></div>
+      <div class="nm"><b>Forge Athletics</b><span>Indiranagar · <span class="open">Open now</span> · Drop-in ₹600</span></div>
+      <div class="eq"><span>Sleds</span><span>SkiErg</span><span>Rower</span><span>Swim coach</span></div>
+      <div class="conn">Trains for <span class="lk">HYROX Bengaluru</span><span class="lk im">IRONMAN 70.3 Goa</span></div>
       <div class="ft"><span class="tag on">On peakst8</span><div class="acts"><span>Directions</span><span>Contact</span></div></div>
     </div>
     <div class="gc">
       <div class="img" style="--h:20"><span class="pill tl"><i></i>HYROX Training Club</span><span class="pill dist tr">2.4 km</span></div>
-      <div class="nm"><b>Stationworks</b><span>Domlur · <span class="open">Open now</span></span></div>
     </div>
   </div>
 </div></div>
-<figcaption><b>1 · List, nearest first</b><ul><li>Location from the phone; "Change" opens the city sheet.</li><li>Card: badge, distance, open now, equipment, drop-in, Directions, Contact.</li><li>"On peakst8" or "Not on peakst8 yet".</li></ul></figcaption>
+<figcaption><b>1 · Gyms near me</b><ul><li>Gyms nearest first. Filter by HYROX or IRONMAN.</li><li>Each card says which races it trains for. Tap a race to open its venue.</li></ul></figcaption>
 </figure>
 
-<!-- 2 · map -->
+<!-- 2 · venues -->
 <figure>
 <div class="ph"><div class="scroll">
   <div class="hd">
     <img src="logo-mark-white.svg" alt="peakst8">
     <div class="nav">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/></svg>Experiences</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="11" r="3.5"/></svg>Packages</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/></svg>Experiences</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="11" r="3.5"/><path d="M9 17h6"/></svg>Packages</span>
+      <span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Near me</span>
+    </div>
+    <div class="av">S</div>
+  </div>
+  <div class="bd">
+    <div><h2 class="t">Get race ready</h2><p class="s">HYROX gyms and IRONMAN venues near you.</p></div>
+    <div class="seg"><span>Gyms</span><span class="on">Race venues</span></div>
+    <div class="chips"><span class="chip on">All</span><span class="chip">HYROX</span><span class="chip">IRONMAN</span><span class="chip">I've entered</span></div>
+    <div class="gc vc">
+      <div class="img" style="--h:200"><span class="pill im tl"><i></i>IRONMAN 70.3</span><span class="pill tr">Entered</span></div>
+      <div class="nm"><b>IRONMAN 70.3 Goa</b><span>Miramar Beach, Panaji · 560 km away</span></div>
+      <div class="stat"><div><b>1.9 km</b>Swim</div><div><b>90 km</b>Bike</div><div><b>21.1 km</b>Run</div></div>
+      <div class="conn"><span class="lk">6 gyms near you</span> train for this race</div>
+    </div>
+    <div class="gc vc">
+      <div class="img" style="--h:40"><span class="pill tl"><i></i>HYROX</span></div>
+      <div class="nm"><b>HYROX Bengaluru</b><span>Race venue · 9 km away</span></div>
+      <div class="conn"><span class="lk">18 gyms near you</span> train for this race</div>
+    </div>
+  </div>
+</div></div>
+<figcaption><b>2 · Race venues</b><ul><li>HYROX and IRONMAN venues. Races you've entered come first.</li><li>Each venue shows how many gyms near you train for it.</li></ul></figcaption>
+</figure>
+
+<!-- 3 · venue page -->
+<figure>
+<div class="ph"><div class="scroll">
+  <div class="hero" style="--h:200;height:210px">
+    <div class="bar"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></span><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></span></div>
+    <div class="bl"><span class="pill im"><i></i>IRONMAN 70.3</span><span class="pill">Entered</span></div>
+  </div>
+  <div class="gp">
+    <div><h2>IRONMAN 70.3 Goa</h2><div class="sub">Miramar Beach, Panaji</div></div>
+    <div class="vc"><div class="stat" style="padding:0"><div><b>1.9 km</b>Sea swim</div><div><b>90 km</b>Bike</div><div><b>21.1 km</b>Run</div></div></div>
+    <div><p class="sec-h">Train for this race near you</p>
+      <div class="rows">
+        <div class="lrow"><span class="th" style="--h:210"></span><span class="tx">Forge Athletics<span>Strength · swim coach · <span class="tag on" style="padding:1px 6px">On peakst8</span></span></span><span class="d">1.2 km</span></div>
+        <div class="lrow"><span class="th" style="--h:150"></span><span class="tx">Tri club, Ulsoor<span>Open-water swims · Sunday rides</span></span><span class="d">3.0 km</span></div>
+        <div class="lrow"><span class="th" style="--h:20"></span><span class="tx">Stationworks<span>Strength · <span class="tag off" style="padding:1px 6px">Not on peakst8 yet</span></span></span><span class="d">2.4 km</span></div>
+      </div>
+    </div>
+    <div class="btn pri">See all 6 on the map</div>
+  </div>
+</div></div>
+<figcaption><b>3 · Venue page</b><ul><li>The race at a glance, then the gyms and clubs near you that train for it.</li><li>This is the link: venue → gyms.</li></ul></figcaption>
+</figure>
+
+<!-- 4 · map -->
+<figure>
+<div class="ph"><div class="scroll">
+  <div class="hd">
+    <img src="logo-mark-white.svg" alt="peakst8">
+    <div class="nav">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/></svg>Experiences</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="11" r="3.5"/><path d="M9 17h6"/></svg>Packages</span>
       <span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Near me</span>
     </div>
     <div class="av">S</div>
   </div>
   <div class="bd" style="gap:14px">
-    <div class="seg"><span>List</span><span class="on">Map</span></div>
-    <div class="chips"><span class="chip on">Affiliated</span><span class="chip">Has sims</span><span class="chip">Open gym</span><span class="chip">Under 5 km</span></div>
+    <div class="seg"><span class="on">Gyms</span><span>Race venues</span></div>
+    <div class="chips"><span class="chip on">All</span><span class="chip">HYROX</span><span class="chip">IRONMAN</span><span class="chip on">Map</span></div>
     <div class="map">
       <div class="road" style="left:-10%;top:42%;width:120%;height:10px;transform:rotate(-8deg)"></div>
       <div class="road" style="left:38%;top:-10%;width:9px;height:120%;transform:rotate(12deg)"></div>
@@ -191,51 +264,23 @@ footer a{color:var(--ink-2)}
       <div class="pin sel" style="left:62%;top:36%"><span>1.2 km</span><i></i></div>
       <div class="pin" style="left:24%;top:30%"><span>2.4 km</span><i></i></div>
       <div class="pin" style="left:76%;top:64%"><span>3.1 km</span><i></i></div>
-      <div class="pin" style="left:30%;top:70%"><span>4.8 km</span><i></i></div>
-      <div class="pin" style="left:86%;top:20%"><span>6.0 km</span><i></i></div>
+      <div class="pin v" style="left:28%;top:68%"><span>HYROX venue · 9 km</span><i></i></div>
       <div class="sheet">
         <div class="gc" style="background:#1B1D25">
-          <div class="nm"><b>Forge Athletics · 1.2 km</b><span>HYROX Training Club · Indiranagar · <span class="open">Open now</span></span></div>
-          <div class="ft"><span class="tag on">On peakst8</span><div class="acts"><span>Directions</span><span>View</span></div></div>
+          <div class="nm"><b>Forge Athletics · 1.2 km</b><span>HYROX Training Club · <span class="open">Open now</span></span></div>
+          <div class="conn">Trains for <span class="lk">HYROX Bengaluru</span><span class="lk im">IRONMAN 70.3 Goa</span></div>
         </div>
       </div>
     </div>
   </div>
 </div></div>
-<figcaption><b>2 · Map</b><ul><li>You (blue dot) and a pin per gym, labelled by distance.</li><li>Tap a pin: the gym's card slides up.</li><li>Same filters as the list.</li></ul></figcaption>
+<figcaption><b>4 · Map</b><ul><li>Gyms in white, race venues in blue, you as the dot.</li><li>Tap a pin: its card, with the races it links to.</li></ul></figcaption>
 </figure>
 
-<!-- 3 · location off -->
+<!-- 5 · gym page, on peakst8 -->
 <figure>
 <div class="ph"><div class="scroll">
-  <div class="hd"><img src="logo-mark-white.svg" alt="peakst8"><div class="av">S</div></div>
-  <div class="bd"><div><h2 class="t">Train near me</h2><p class="s">HYROX-affiliated gyms closest to you.</p></div>
-    <div class="gc"><div class="img" style="--h:260"></div></div>
-  </div>
-  <div class="dim"></div>
-  <div class="bs">
-    <div class="grab"></div>
-    <h3>Where do you train?</h3>
-    <p class="s" style="margin:0">Turn on location to see the nearest gyms, or pick a city.</p>
-    <div class="btn pri">Use my location</div>
-    <div class="cities">
-      <span class="on">Bengaluru <small>18</small></span>
-      <span>Mumbai <small>25</small></span>
-      <span>Delhi NCR <small>38</small></span>
-      <span>Pune</span>
-      <span>Hyderabad</span>
-      <span>Chennai</span>
-    </div>
-    <p class="s" style="margin:0;text-align:center">See all 40 cities</p>
-  </div>
-</div></div>
-<figcaption><b>3 · Location off: pick a city</b><ul><li>One button for location, or a city with its gym count.</li><li>Remember the choice next time.</li></ul></figcaption>
-</figure>
-
-<!-- 4 · gym page, on peakst8 -->
-<figure>
-<div class="ph"><div class="scroll">
-  <div class="hero" style="--h:210">
+  <div class="hero" style="--h:210;height:210px">
     <div class="bar"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></span><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></span></div>
     <div class="bl"><span class="pill"><i></i>HYROX Training Club</span><span class="pill dist">1.2 km</span></div>
   </div>
@@ -243,16 +288,19 @@ footer a{color:var(--ink-2)}
     <div><h2>Forge Athletics</h2><div class="sub">100 Feet Road, Indiranagar · <span class="open">Open now</span> · 6 AM–10 PM</div></div>
     <div class="btns"><div class="btn pri">Directions</div><div class="btn sec">WhatsApp</div></div>
     <div class="btn gold">Join community · free</div>
-    <div><p class="sec-h">Equipment</p><div class="eq" style="padding:0"><span>Sleds</span><span>SkiErg</span><span>Rower</span><span>Wall balls</span><span>Sandbags</span><span>Farmers handles</span></div></div>
-    <div><p class="sec-h">What you can do</p>
-      <div class="rows"><div><span>HYROX class</span><span>Mon Wed Fri · 6:30 AM</span></div><div><span>Open gym</span><span>Drop-in ₹600</span></div><div><span>Sims</span><span>First Sat of the month</span></div></div>
+    <div><p class="sec-h">Trains for</p>
+      <div class="rows">
+        <div class="lrow"><span class="th" style="--h:40"></span><span class="tx">HYROX Bengaluru<span>HYROX class · Mon Wed Fri</span></span><span class="d" style="color:var(--gold)">›</span></div>
+        <div class="lrow"><span class="th" style="--h:200"></span><span class="tx">IRONMAN 70.3 Goa<span>Strength block · swim coach</span></span><span class="d" style="color:var(--gold)">›</span></div>
+      </div>
     </div>
+    <div><p class="sec-h">Equipment</p><div class="eq" style="padding:0"><span>Sleds</span><span>SkiErg</span><span>Rower</span><span>Wall balls</span></div></div>
   </div>
 </div></div>
-<figcaption><b>4 · Gym page (on peakst8)</b><ul><li>Directions and WhatsApp first; Join community below.</li><li>Equipment, then classes, open gym and sims.</li></ul></figcaption>
+<figcaption><b>5 · Gym page</b><ul><li>Directions and WhatsApp first; Join community below.</li><li>"Trains for" links back to each race venue: gym → venue.</li></ul></figcaption>
 </figure>
 
-<!-- 5 · gym page, not on peakst8 -->
+<!-- 6 · gym page, not on peakst8 -->
 <figure>
 <div class="ph"><div class="scroll">
   <div class="hero" style="--h:20">
@@ -262,12 +310,37 @@ footer a{color:var(--ink-2)}
   <div class="gp">
     <div><h2>Stationworks</h2><div class="sub">Old Airport Road, Domlur · <span class="open">Open now</span></div></div>
     <div class="btns"><div class="btn pri">Directions</div><div class="btn sec">Instagram</div></div>
-    <div class="note"><b>Not on peakst8 yet.</b> Details from the official HYROX club finder. Sessions and booking appear here once the gym joins.</div>
-    <div><p class="sec-h">Equipment</p><div class="eq" style="padding:0"><span>Sleds</span><span>SkiErg</span><span>Rower</span></div></div>
-    <div><p class="sec-h">Listed on</p><div class="rows"><div><span>HYROX club finder</span><span style="color:var(--gold)">Open ↗</span></div></div></div>
+    <div class="note"><b>Not on peakst8 yet.</b> Details from the official HYROX club finder. Sessions appear once the gym joins.</div>
+    <div><p class="sec-h">Trains for</p><div class="rows"><div class="lrow"><span class="th" style="--h:40"></span><span class="tx">HYROX Bengaluru<span>Affiliated HYROX gym</span></span><span class="d" style="color:var(--gold)">›</span></div></div></div>
   </div>
 </div></div>
-<figcaption><b>5 · Gym page (not on peakst8 yet)</b><ul><li>Same layout with public details only.</li><li>Empty sections are hidden.</li></ul></figcaption>
+<figcaption><b>6 · Gym not on peakst8 yet</b><ul><li>Public details only. HYROX gyms link to HYROX venues by default.</li><li>Empty sections are hidden.</li></ul></figcaption>
+</figure>
+
+<!-- 7 · location off -->
+<figure>
+<div class="ph"><div class="scroll">
+  <div class="hd"><img src="logo-mark-white.svg" alt="peakst8"><div class="av">S</div></div>
+  <div class="bd"><div><h2 class="t">Get race ready</h2><p class="s">HYROX gyms and IRONMAN venues near you.</p></div>
+    <div class="gc"><div class="img" style="--h:260"></div></div>
+  </div>
+  <div class="dim"></div>
+  <div class="bs">
+    <div class="grab"></div>
+    <h3>Where do you train?</h3>
+    <p class="s" style="margin:0">Turn on location to see what's nearest, or pick a city.</p>
+    <div class="btn pri">Use my location</div>
+    <div class="cities">
+      <span class="on">Bengaluru <small>18</small></span>
+      <span>Mumbai <small>25</small></span>
+      <span>Delhi NCR <small>38</small></span>
+      <span>Pune</span>
+      <span>Hyderabad</span>
+      <span>Goa</span>
+    </div>
+  </div>
+</div></div>
+<figcaption><b>7 · Location off: pick a city</b><ul><li>One button for location, or a city with its gym count.</li></ul></figcaption>
 </figure>
 
 </div>

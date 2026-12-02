@@ -207,10 +207,10 @@
       "title": "peakst8 Onboarding Clubs",
       "folder": "onboarding-clubs/",
       "status": "In build",
-      "next": "Research on Wed 2 Dec; Train near me live before Tue 8 Dec",
+      "next": "Research on Wed 2 Dec; Get race ready live before Tue 8 Dec",
       "owner": "Shoumik",
       "updated": "2026-12-01",
-      "summary": "One screen first: athletes who have entered HYROX find the affiliated gyms and venues nearest to them, with distance, equipment, directions and contact. All 153 Indian HTCs listed. Sessions, sims and memberships come after.",
+      "summary": "One screen first: athletes find HYROX gyms and IRONMAN race venues near them, linked both ways (a gym shows the races it trains for; a venue shows nearby gyms that train for it). All 153 Indian HTCs listed. Sessions, sims and memberships come after.",
       "links": {
         "Product note": "onboarding-clubs/",
         "Every screen": "onboarding-clubs/prototype/",
@@ -236,7 +236,7 @@
           "status": "todo"
         },
         {
-          "name": "Train near me live",
+          "name": "Get race ready live",
           "date": "2026-12-08",
           "status": "todo"
         }
