@@ -127,9 +127,20 @@ Not now: equipment, opening hours, which races they train for.
 
 ## 7. Plan
 
-- **Owners:** Design: Hansel · Build: Shoumik · Gym and venue list: Yoska (Megha, Raghav) · Decisions: Arvind
+**Who does what**
+
+- **Arvind:** decide scope, unblock the team, sign off on staging
+- **Hansel (design):** design the discover page, gym and venue pages, the profile wizard and the onboarding flow (section 8)
+- **Shoumik (build):** build it (section 9), and join the pitch with Mahiyar
+- **Mahiyar (outreach):** pitch gyms, pools, tracks and clubs; send invite codes; track who has joined
+- **Raghav and Megha (Yoska):** collate the list of HYROX gyms and venues; open doors with HYROX training centres; join the pitch
+
+**Inputs**
+
 - **Start from:** [Discover prototype (Arvind)](https://claude.ai/artifact/JsuvSreB1iYxb4kXRXM2y6) and [Training tab prototype (Shoumik)](https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7)
 - **Reference:** [IRL from Meta](https://irl.meta.com/)
+
+**Dates**
 
 1. **Wed 2 Dec · Research:** IRL next to both prototypes. What we copy, keep, drop. Findings in the thread by 6 PM.
 2. **Thu–Fri · Design and build**
@@ -166,6 +177,7 @@ Not now: equipment, opening hours, which races they train for.
 
 - [ ] All 153 HYROX gyms and the IRONMAN venues listed, with location
 - [ ] Invite codes ready to send
+- [ ] Pitch and invite list ready (Mahiyar, Raghav, Megha)
 - [ ] A gym, club or third space can onboard with a code and get its page, with no call
 - [ ] They can enrich their page and see their members
 - [ ] We can see every new partner as it joins
