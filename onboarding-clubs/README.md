@@ -2,7 +2,7 @@
 
 **Get race ready:** an athlete finds HYROX gyms and IRONMAN race venues near them, and sees how the two connect.
 
-[Screens](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/) · Build: Shoumik · Design: Hansel · Decisions: Arvind · Live: **Tue 8 Dec 2026**
+Start from: [Shoumik's Training tab prototype](https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7) · [Tweak screens](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/prototype/) · Build: Shoumik · Design: Hansel · Decisions: Arvind · Live: **Tue 8 Dec 2026**
 
 ## Why
 
@@ -10,14 +10,19 @@ India has 153 HYROX-affiliated gyms in about 40 cities ([HYROX club finder](http
 
 ## The screen
 
-Two tabs, **Gyms** and **Race venues**, with filters for HYROX and IRONMAN.
+We don't start over. Shoumik's **Training tab** ("Train between races") already has weekly programmes, a club map grouped by city, training plans (coming soon) and Strava. Keep it, and make these changes:
 
-- **Gyms:** nearest first, with distance, HYROX badge, equipment, open now, drop-in price, Directions and Contact
-- **Race venues:** HYROX and IRONMAN venues; races the athlete has entered come first
-- **The connection:** a gym shows the races it trains for, and a venue shows the gyms near you that train for it. Tap either to jump across.
-- Map shows both: gyms in white, venues in blue
-- Location off: pick a city
-- Gyms not on peakst8 yet still show, from finder data. HYROX gyms link to HYROX venues by default.
+| Today | Change to |
+|---|---|
+| City dropdown | "Nearby · Indiranagar" from location; pick a city if location is off |
+| Map with pins grouped by city | Nearest-first list with distance, plus a map toggle |
+| Clubs only | Two tabs: **Gyms** (all 153 HYROX gyms) and **Race venues** (HYROX and IRONMAN) |
+| Club row: name and city | Compact row: photo, name, "open now · distance · drop-in", friends who train there |
+| No link to races | **For your race** section at the top: the race you entered, and the gyms near you that train for it. Gym pages show "Trains for"; venue pages show nearby gyms |
+| Weekly programmes as big cards | Keep, with a week strip of dates for sessions and sims |
+| Training plans, Strava | Keep as they are, lower down |
+
+Gyms not on peakst8 yet still show, from finder data. HYROX gyms link to HYROX venues by default.
 
 **Done when:** an athlete in Indiranagar who has entered IRONMAN 70.3 Goa opens the venue and sees the nearest gyms that train for it, in under 5 seconds.
 
@@ -34,7 +39,7 @@ Hansel and Shoumik do this together.
 - A week strip of dates for what's on (sims, group sessions)
 - Bottom tabs: Calendar, Map, Explore, Search
 
-1. Go through IRL's screens and list what we copy, what we change and what we skip.
+1. Open Shoumik's Training tab next to IRL. For each part, note what we copy from IRL, change or skip.
 2. Use the [HYROX club finder](https://hyrox.co.in/find-a-hyrox-training-club/) as an athlete. Note what's missing.
 3. Put all 153 gyms in one sheet: name, address, latitude and longitude, Instagram or phone, finder link. Add a second tab of HYROX and IRONMAN venues in India.
 4. Ask 5 HYROX athletes how they chose where to train.
@@ -45,7 +50,7 @@ Post findings in the thread by 6 PM. If they change the screen, update this note
 ## Hansel
 
 - [ ] Wed: research with Shoumik, starting from IRL
-- [ ] Thu 1 PM: Gyms and Race venues tabs, map, cards, filters, city picker
+- [ ] Thu 1 PM: the changes above, made in the Training tab prototype (phone first)
 - [ ] Thu 6 PM: venue page and gym page (on peakst8, not yet), with the links between them
 - [ ] Sat: review staging
 
@@ -55,7 +60,7 @@ Post findings in the thread by 6 PM. If they change the screen, update this note
 - [ ] Thu: load gyms as clubs with a `Location`; add `isVerifiedHtc`, `equipment`, `dropInPrice`, `instagram`, `whatsapp`, `hyroxFinderUrl`
 - [ ] Thu: venues as `Race` records with a `Location` (HYROX and TRIATHLON types); a `ClubRace` table links a gym to the races it trains for (HYROX gyms get HYROX races by default)
 - [ ] Thu: `GET /near-me/gyms?lat=&lng=&city=&sport=` and `GET /near-me/venues?...`, nearest first, each item with its linked races or gyms
-- [ ] Fri: "Near me" tab in `components/events/DiscoverNav.tsx`: Gyms and Race venues tabs, map, filters, gym page, venue page
+- [ ] Fri: build the changes into the existing Training tab: Gyms and Race venues, For your race, map, gym page, venue page
 - [ ] Sat: test on a phone in Bengaluru, Mumbai and Delhi
 - [ ] Mon: production with the tab hidden behind a switch
 - [ ] Tue: switch it on
@@ -64,6 +69,7 @@ Post findings in the thread by 6 PM. If they change the screen, update this note
 
 - List all 153 gyms before they join? **Proposed: yes**, tagged "Not on peakst8 yet"
 - Affiliated gyms only for now? **Proposed: yes**
+- Shoumik is on leave 8–10 Dec. Switch on Mon 7 Dec, or who switches it on Tue? **Proposed:** Mon 7 Dec
 - Who sets a gym's IRONMAN link? **Proposed:** the gym owner on joining; we seed it for the first ones
 
 ## After this
