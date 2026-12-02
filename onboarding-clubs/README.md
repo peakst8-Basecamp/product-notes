@@ -23,21 +23,31 @@ HYROX built two separate partnerships: **Sweatpals** for find, book and pay, and
 - **Every kind of host:** gyms, clubs and third spaces, not only affiliated gyms
 - **Built for India first,** with local payments and the HYROX India relationship
 
-## 3. Our path
+## 3. Phases
 
-**The Sweatpals piece: find, book, pay**
+### Phase 1 · Get places and clubs onboarded (this note)
 
-1. **Now: onboard partners.** Gyms, clubs and third spaces list themselves on peakst8, starting with every HYROX gym in India. Athletes find places and events near them.
-2. **Next: booking and payments.** Athletes book and pay for sessions and sims (one-time payments).
-3. **Then: memberships.** Gyms sell memberships on peakst8 (recurring payments).
+Make the platform ready for clubs and physical locations run by affiliates to onboard: gyms, swimming pools, tracks. For example, a HYROX training centre or an IRONMAN swimming pool.
 
-**The Strava piece: community and tracking**
+**Why they join: more eyes on what they run.** We organise the races and events (the IPs) athletes are training for, and we promote what each centre runs to those athletes. It's the Sweatpals pitch:
 
-4. Athletes train together, log workouts, join challenges and climb leaderboards, across gyms and races (Athlete OS).
+- Gyms create, promote and manage their training events, sims and open gym sessions
+- Athletes discover them
+- Gyms attract new people and bring training onto their floor all year, not just on race day
 
-**Then: other markets.**
+**Who takes the pitch out:** Mahiyar and Shoumik, with Raghav and Megha (Yoska).
 
-This note covers step 1.
+### Phase 2 · Hook and engage them
+
+Once athletes, communities, clubs and venues are on the platform, what keeps them coming back? This is the Strava piece. Benchmarks: ROXFIT and Strava.
+
+- Questions to answer: what brings an athlete back every week? What brings a gym back to post its next event?
+- To be defined after Phase 1 is live
+
+### Later
+
+- Booking and payments, then memberships (recurring payments)
+- Other markets
 
 ## 4. What we build now
 
@@ -45,7 +55,7 @@ This note covers step 1.
 - **Training plans?** Not in v1. Custom training plans come with Athlete OS (version not decided).
 - **Friends and social?** Not in v1. The social layer comes in v2.
 - **Who onboards?** Anyone who wants to host on peakst8, through **one onboarding flow**:
-  - **Gym or studio:** a physical place where people train
+  - **Gym, pool or track:** a physical place where people train
   - **Club or community:** a group that hosts events, with or without a space of its own
   - **Third space:** a place that hosts other people's events, like a café, park, hall or rooftop
 - **Do they onboard themselves?** Yes, and this has to be built. There's no self-serve flow today.
@@ -67,16 +77,16 @@ This note covers step 1.
 
 - Invite code
 - Name
-- What are you? Gym or studio · Club or community · Third space
+- What are you? Gym, pool or track · Club or community · Third space
 - City
 - Contact: name, WhatsApp number, email, Instagram
 - Logo or profile picture
 
 **Step 2 · Only the questions for their type**
 
-- **Gym or studio** (physical venue)
+- **Gym, pool or track** (physical venue)
   - Address and map pin
-  - Kind: gym, CrossFit box, studio, pool, other
+  - Kind: gym, CrossFit box, studio, swimming pool, track, other
   - HYROX affiliated? Yes or no
   - Open to hosting other clubs' events? Yes or no
 - **Club or community**
