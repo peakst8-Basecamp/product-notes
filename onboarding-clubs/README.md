@@ -18,7 +18,7 @@ Sweatpals plugs into the HYROX Performance Hub (announced 13 Oct 2026):
 
 ## 3. Our path
 
-1. **Now: onboard clubs.** Every HYROX gym in India lists itself on peakst8. Athletes find gyms, venues and events near them.
+1. **Now: onboard partners.** Gyms, clubs and third spaces list themselves on peakst8, starting with every HYROX gym in India. Athletes find places and events near them.
 2. **Next: booking and payments.** Athletes book and pay for sessions and sims (one-time payments).
 3. **Then: memberships.** Gyms sell memberships on peakst8 (recurring payments).
 4. **Then: other markets.**
@@ -30,18 +30,57 @@ This note covers step 1.
 - **App or web?** A responsive web app.
 - **Training plans?** Not in v1. Custom training plans come with Athlete OS (version not decided).
 - **Friends and social?** Not in v1. The social layer comes in v2.
-- **Do clubs onboard themselves?** Yes, and this has to be built. There's no self-serve flow today.
+- **Who onboards?** Anyone who wants to host on peakst8, through **one onboarding flow**:
+  - **Gym or studio:** a physical place where people train
+  - **Club or community:** a group that hosts events, with or without a space of its own
+  - **Third space:** a place that hosts other people's events, like a café, park, hall or rooftop
+- **Do they onboard themselves?** Yes, and this has to be built. There's no self-serve flow today.
 
-![Club onboarding: today vs new](club-onboarding.svg)
+![Onboarding: today vs new](club-onboarding.svg)
 
-**Today:** we call the club, send questions on WhatsApp, type the answers into the backend, ask them to sign up, make them admin, then tell them to log in. Six steps, all through us.
+**Today:** we call them, send questions on WhatsApp, type the answers into the backend, ask them to sign up, make them admin, then tell them to log in. Six steps, all through us.
 
 **New:**
 
-1. We send a link and an invite code. The code keeps it curated, so not just anyone can create a club.
-2. The club enters the code and answers a few questions: name, venue and address, the events and types of events they'll host, contact.
-3. Their club page is created and they're its admin. They land in the app.
+1. We send a link and an invite code. The code keeps it curated, so not just anyone can sign up.
+2. They enter the code, pick what they are, and answer the questions for that type (below).
+3. Their page is created and they're its admin. They land in the app.
 4. They enrich the page.
+
+### The onboarding form
+
+**Step 1 · Everyone**
+
+- Invite code
+- Name
+- What are you? Gym or studio · Club or community · Third space
+- City
+- Contact: name, WhatsApp number, email, Instagram
+- Logo or profile picture
+
+**Step 2 · Only the questions for their type**
+
+- **Gym or studio** (physical venue)
+  - Address and map pin
+  - Kind: gym, CrossFit box, studio, pool, other
+  - HYROX affiliated? Yes or no
+  - Open to hosting other clubs' events? Yes or no
+- **Club or community**
+  - Sport: running, HYROX, cycling, triathlon, swimming, other
+  - Where you usually meet: pick a venue already on peakst8, or add an address
+  - Rough number of members
+- **Third space** (physical venue)
+  - Address and map pin
+  - Kind: café, park, hall, rooftop, other
+  - How many people it can hold
+  - What events it can host: workouts, runs, talks, socials
+
+**Step 3 · Everyone**
+
+- Events you'll host: classes, sims, open gym, runs, socials, other
+- How often: weekly, monthly, one-off
+
+**Then:** a gym page, club page or venue page is created. Gyms and third spaces show on the map; clubs show through their events and where they meet.
 
 ## 5. Athlete jobs
 
@@ -52,13 +91,15 @@ This note covers step 1.
 - **Meet people training for the same race:** train at a centre or at events with others signed up for it. For athletes who don't have friends there yet and want to meet someone new.
 - **Reach the gym in one tap:** directions, WhatsApp
 
-## 6. Club jobs
+## 6. Partner jobs
+
+For gyms, clubs and third spaces alike:
 
 - **Onboard themselves** with the invite code, start to finish, without a call
-- **Enrich their club page:** cover image, profile picture, about the gym, how to reach them, upcoming events
-- **See their members:** everyone who has joined the club
+- **Enrich their page:** cover image, profile picture, about, how to reach them, upcoming events
+- **See their members:** everyone who has joined
 
-Venue, address and event types are collected at onboarding and kept in the backend. Not now: equipment, hours, map pin, which races they train for.
+Not now: equipment, opening hours, which races they train for.
 
 ## 7. Plan
 
@@ -77,8 +118,8 @@ Venue, address and event types are collected at onboarding and kept in the backe
 - [ ] Athlete: discover page (Nearby, Gyms and Race venues, list and map, filters)
 - [ ] Athlete: gym page and venue page
 - [ ] Athlete: profile wizard for races entered or planned
-- [ ] Club: invite-code onboarding (code, questions, page created)
-- [ ] Club: edit club page (cover, profile picture, about, contact, events) and members list
+- [ ] Partners: one onboarding flow (code, pick type, questions for that type, page created)
+- [ ] Partners: gym, club and venue pages, and editing them (cover, profile picture, about, contact, events) with the members list
 - [ ] Empty states, and gyms not on peakst8 yet
 - [ ] Phone first, then desktop
 - [ ] Review staging
@@ -88,21 +129,22 @@ Venue, address and event types are collected at onboarding and kept in the backe
 - [ ] Research with Hansel
 - [ ] Load all gyms and venues from the Yoska sheet
 - [ ] Invite codes: create, send, check
-- [ ] Onboarding questions that create the club page and make the club admin, automatically
-- [ ] Club page editing (cover, profile picture, about, contact, events) and members list
+- [ ] One onboarding form with a type (gym, club, third space) and the questions for each type
+- [ ] On finish: create the gym, club or venue page and make them admin, automatically
+- [ ] Page editing (cover, profile picture, about, contact, events) and members list
 - [ ] Profile: races entered or planned
 - [ ] APIs: gyms and venues near me, nearest first; personalised when we know their races
 - [ ] Athlete pages in the Training / Discover tab
 - [ ] Test on a phone in Bengaluru, Mumbai and Delhi
 - [ ] Production behind a switch; switch on Mon 7 Dec
 
-## 10. Ready to onboard clubs
+## 10. Ready to onboard partners
 
 - [ ] All 153 HYROX gyms and the IRONMAN venues listed, with location
 - [ ] Invite codes ready to send
-- [ ] A club can onboard with a code and get its page, with no call
-- [ ] A club can enrich its page and see its members
-- [ ] We can see every new club as it joins
+- [ ] A gym, club or third space can onboard with a code and get its page, with no call
+- [ ] They can enrich their page and see their members
+- [ ] We can see every new partner as it joins
 - [ ] Athlete side live: list, map, gym page, venue page
-- [ ] A one-page guide for clubs, and one person to help them
+- [ ] A one-page guide for partners, and one person to help them
 - [ ] Tested on a phone in 3 cities
