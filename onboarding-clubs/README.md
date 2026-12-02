@@ -27,26 +27,38 @@ This note covers step 1.
 
 ## 4. What we build now
 
-- **App or web?** We start with a responsive web app.
-- **Do clubs onboard themselves?** Yes, it's self-serve. We help them through onboarding.
-- **Can clubs create training plans?** Not in v1. v1 is only visibility for their venues and events. Custom training plans come with Athlete OS (version not decided).
+- **App or web?** A responsive web app.
+- **Training plans?** Not in v1. Custom training plans come with Athlete OS (version not decided).
+- **Friends and social?** Not in v1. The social layer comes in v2.
+- **Do clubs onboard themselves?** Yes, and this has to be built. There's no self-serve flow today.
+
+![Club onboarding: today vs new](club-onboarding.svg)
+
+**Today:** we call the club, send questions on WhatsApp, type the answers into the backend, ask them to sign up, make them admin, then tell them to log in. Six steps, all through us.
+
+**New:**
+
+1. We send a link and an invite code. The code keeps it curated, so not just anyone can create a club.
+2. The club enters the code and answers a few questions: name, venue and address, the events and types of events they'll host, contact.
+3. Their club page is created and they're its admin. They land in the app.
+4. They enrich the page.
 
 ## 5. Athlete jobs
 
-- **Find where to train near me:** "Which HYROX gyms are closest to Indiranagar, open now, what's the drop-in?"
-- **Train for the race I entered:** "I've entered IRONMAN 70.3 Goa. Which gyms near me train for it?"
+- **Find where to train near me:** "Which HYROX gyms are closest to Indiranagar?" Works for everyone, with or without a race.
+- **Get ready for a race I've entered, or want to enter:** "I'm doing IRONMAN 70.3 Goa. Where can I get ready near me?" A short wizard in the profile asks which races they've entered or plan to (ticket sync comes later). If we know, Discover is personalised.
 - **Know the race venues:** "Where is HYROX Bengaluru held, and how far is it?"
 - **See what's on this week:** "Is there a sim or group session this Saturday?"
-- **Train with people I know:** "Where do my friends train? Can I join?"
+- **Meet people training for the same race:** train at a centre or at events with others signed up for it. For athletes who don't have friends there yet and want to meet someone new.
 - **Reach the gym in one tap:** directions, WhatsApp
 
 ## 6. Club jobs
 
-- Sign up, or claim their gym if it's already listed
-- Add the venue: address, map pin, photos, equipment, hours, contact
-- List events: classes, sims, open gym, camps
-- Say which races they train for
-- Edit any of it, any time
+- **Onboard themselves** with the invite code, start to finish, without a call
+- **Enrich their club page:** cover image, profile picture, about the gym, how to reach them, upcoming events
+- **See their members:** everyone who has joined the club
+
+Venue, address and event types are collected at onboarding and kept in the backend. Not now: equipment, hours, map pin, which races they train for.
 
 ## 7. Plan
 
@@ -63,9 +75,10 @@ This note covers step 1.
 
 - [ ] Research with Shoumik: IRL vs both prototypes, one merged flow
 - [ ] Athlete: discover page (Nearby, Gyms and Race venues, list and map, filters)
-- [ ] Athlete: gym page and venue page, linked to each other
-- [ ] Club: onboarding flow (sign up or claim, venue, events)
-- [ ] Club: page to edit profile and events
+- [ ] Athlete: gym page and venue page
+- [ ] Athlete: profile wizard for races entered or planned
+- [ ] Club: invite-code onboarding (code, questions, page created)
+- [ ] Club: edit club page (cover, profile picture, about, contact, events) and members list
 - [ ] Empty states, and gyms not on peakst8 yet
 - [ ] Phone first, then desktop
 - [ ] Review staging
@@ -74,10 +87,11 @@ This note covers step 1.
 
 - [ ] Research with Hansel
 - [ ] Load all gyms and venues from the Yoska sheet
-- [ ] Club fields: location, equipment, hours, drop-in, Instagram, WhatsApp, verified HYROX
-- [ ] Race venues, and the link between clubs and races
-- [ ] APIs: gyms and venues near me, nearest first
-- [ ] Club self-serve: sign up, claim, edit profile, add events
+- [ ] Invite codes: create, send, check
+- [ ] Onboarding questions that create the club page and make the club admin, automatically
+- [ ] Club page editing (cover, profile picture, about, contact, events) and members list
+- [ ] Profile: races entered or planned
+- [ ] APIs: gyms and venues near me, nearest first; personalised when we know their races
 - [ ] Athlete pages in the Training / Discover tab
 - [ ] Test on a phone in Bengaluru, Mumbai and Delhi
 - [ ] Production behind a switch; switch on Mon 7 Dec
@@ -85,9 +99,10 @@ This note covers step 1.
 ## 10. Ready to onboard clubs
 
 - [ ] All 153 HYROX gyms and the IRONMAN venues listed, with location
-- [ ] Club sign-up and claim working
-- [ ] Clubs can add venue, events and contact
-- [ ] Admin can approve clubs
+- [ ] Invite codes ready to send
+- [ ] A club can onboard with a code and get its page, with no call
+- [ ] A club can enrich its page and see its members
+- [ ] We can see every new club as it joins
 - [ ] Athlete side live: list, map, gym page, venue page
 - [ ] A one-page guide for clubs, and one person to help them
 - [ ] Tested on a phone in 3 cities
