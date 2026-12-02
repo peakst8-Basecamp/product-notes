@@ -1,10 +1,22 @@
 # peakst8 Onboarding Clubs
 
-**Objective:** make **peakst8 × HYROX** what Sweatpals × HYROX 365 is in North America, starting in India and then other markets, and own the full market.
+## Objective
 
-- Sweatpals is HYROX 365's partner in North America: athletes find, book and pay for HYROX training at gyms (announced 13 Oct 2026)
-- We can do the same here: we already work with HYROX India through Yoska
-- Step one: every HYROX gym in India onboards itself on peakst8, so athletes find gyms, venues and events near them
+Make **peakst8 × HYROX** what Sweatpals × HYROX 365 is in North America, starting in India and then other markets, and own the full market.
+
+**What Sweatpals does with HYROX** (through the HYROX Performance Hub):
+
+- HYROX gyms create, promote and manage local training events, sims and open gym sessions
+- Bookings and payments run through Sweatpals
+- Athletes find and book them in the HYROX Training Finder
+- Gyms get new athletes, revenue, and training on their floor all year, not just on race day
+
+**What we do:**
+
+- Be this for HYROX in India first, then other markets. We already work with HYROX India through Yoska.
+- Step one (this note): every HYROX gym in India onboards itself on peakst8, so athletes find gyms, venues and events near them.
+- Then: booking and one-time payments for sessions and sims
+- Then: a membership layer with recurring payments
 - The full pitch: [HYROX 365 × peakst8](https://claude.ai/artifact/X94okaXab5KP2pjErztato)
 
 **Links and owners**
