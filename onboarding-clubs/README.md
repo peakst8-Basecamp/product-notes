@@ -2,19 +2,28 @@
 
 ## 1. Objective
 
-Make **peakst8 × HYROX** what Sweatpals × HYROX 365 is in North America: the platform where every HYROX gym runs its training and every athlete finds it. India first, then other markets.
+**One place for every hybrid sport**, where gyms, clubs and venues run their training and events, and athletes find them, book, train together and track it.
+
+HYROX has two partners, and each does one piece. We do both pieces together, for every hybrid sport, not just HYROX. India first, then other markets.
 
 - Full pitch: **[HYROX 365 × peakst8](https://claude.ai/artifact/X94okaXab5KP2pjErztato)**
 - Why us: we already work with HYROX India through Yoska
 
-## 2. What Sweatpals does with HYROX
+## 2. Two partnerships, one gap
 
-Sweatpals plugs into the HYROX Performance Hub (announced 13 Oct 2026):
+| | Sweatpals × HYROX | Strava × HYROX |
+|---|---|---|
+| **The piece** | Find and book training | Community and tracking |
+| **For gyms** | Create, promote and manage events, sims and open gym; bookings and payments | A Strava Club for the gym |
+| **For athletes** | Find and book in the HYROX Training Finder | Log training, join challenges; hybrid racing is now a sport type on Strava |
+| **Missing** | Community, tracking | Booking, payments, venues |
 
-- HYROX gyms create, promote and manage local training events, sims and open gym sessions
-- Bookings and payments run through Sweatpals
-- Athletes find and book them in the HYROX Training Finder
-- Gyms get new athletes, revenue, and training on their floor all year, not just on race day
+**Where we do better:**
+
+- **Both pieces in one place:** find, book and pay, plus community, tracking and leaderboards
+- **Every hybrid sport,** not one brand
+- **Every kind of host:** gyms, clubs and third spaces, not only affiliated gyms
+- **Built for India first,** with local payments and the HYROX India relationship
 
 ## 3. Our path
 
