@@ -1,38 +1,37 @@
 # peakst8 Onboarding Clubs
 
-## Objective
+## 1. Objective
 
-Make **peakst8 × HYROX** what Sweatpals × HYROX 365 is in North America, starting in India and then other markets, and own the full market.
+Make **peakst8 × HYROX** what Sweatpals × HYROX 365 is in North America: the platform where every HYROX gym runs its training and every athlete finds it. India first, then other markets.
 
-**What Sweatpals does with HYROX** (through the HYROX Performance Hub):
+- Full pitch: **[HYROX 365 × peakst8](https://claude.ai/artifact/X94okaXab5KP2pjErztato)**
+- Why us: we already work with HYROX India through Yoska
+
+## 2. What Sweatpals does with HYROX
+
+Sweatpals plugs into the HYROX Performance Hub (announced 13 Oct 2026):
 
 - HYROX gyms create, promote and manage local training events, sims and open gym sessions
 - Bookings and payments run through Sweatpals
 - Athletes find and book them in the HYROX Training Finder
 - Gyms get new athletes, revenue, and training on their floor all year, not just on race day
 
-**What we do:**
+## 3. Our path
 
-- Be this for HYROX in India first, then other markets. We already work with HYROX India through Yoska.
-- Step one (this note): every HYROX gym in India onboards itself on peakst8, so athletes find gyms, venues and events near them.
-- Then: booking and one-time payments for sessions and sims
-- Then: a membership layer with recurring payments
-- The full pitch: [HYROX 365 × peakst8](https://claude.ai/artifact/X94okaXab5KP2pjErztato)
+1. **Now: onboard clubs.** Every HYROX gym in India lists itself on peakst8. Athletes find gyms, venues and events near them.
+2. **Next: booking and payments.** Athletes book and pay for sessions and sims (one-time payments).
+3. **Then: memberships.** Gyms sell memberships on peakst8 (recurring payments).
+4. **Then: other markets.**
 
-**Links and owners**
+This note covers step 1.
 
-- Prototypes: [Discover (Arvind)](https://claude.ai/artifact/JsuvSreB1iYxb4kXRXM2y6) · [Training tab (Shoumik)](https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7)
-- Reference: [IRL from Meta](https://irl.meta.com/)
-- Design: Hansel · Build: Shoumik · Gym and venue list: Yoska (Megha, Raghav) · Decisions: Arvind
-- Go-live: **Mon 7 Dec 2026**
-
-## Scope
+## 4. What we build now
 
 - **App or web?** We start with a responsive web app.
 - **Do clubs onboard themselves?** Yes, it's self-serve. We help them through onboarding.
 - **Can clubs create training plans?** Not in v1. v1 is only visibility for their venues and events. Custom training plans come with Athlete OS (version not decided).
 
-## Athlete jobs
+## 5. Athlete jobs
 
 - **Find where to train near me:** "Which HYROX gyms are closest to Indiranagar, open now, what's the drop-in?"
 - **Train for the race I entered:** "I've entered IRONMAN 70.3 Goa. Which gyms near me train for it?"
@@ -41,22 +40,26 @@ Make **peakst8 × HYROX** what Sweatpals × HYROX 365 is in North America, start
 - **Train with people I know:** "Where do my friends train? Can I join?"
 - **Reach the gym in one tap:** directions, WhatsApp
 
-## Club jobs
+## 6. Club jobs
 
 - Sign up, or claim their gym if it's already listed
 - Add the venue: address, map pin, photos, equipment, hours, contact
-- List events: classes, sims, camps
+- List events: classes, sims, open gym, camps
 - Say which races they train for
 - Edit any of it, any time
 
-## Next steps
+## 7. Plan
+
+- **Owners:** Design: Hansel · Build: Shoumik · Gym and venue list: Yoska (Megha, Raghav) · Decisions: Arvind
+- **Start from:** [Discover prototype (Arvind)](https://claude.ai/artifact/JsuvSreB1iYxb4kXRXM2y6) and [Training tab prototype (Shoumik)](https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7)
+- **Reference:** [IRL from Meta](https://irl.meta.com/)
 
 1. **Wed 2 Dec · Research:** IRL next to both prototypes. What we copy, keep, drop. Findings in the thread by 6 PM.
 2. **Thu–Fri · Design and build**
 3. **Sat · Review on staging**
 4. **Mon 7 Dec · Go-live**
 
-## Hansel (design)
+## 8. Hansel (design)
 
 - [ ] Research with Shoumik: IRL vs both prototypes, one merged flow
 - [ ] Athlete: discover page (Nearby, Gyms and Race venues, list and map, filters)
@@ -67,7 +70,7 @@ Make **peakst8 × HYROX** what Sweatpals × HYROX 365 is in North America, start
 - [ ] Phone first, then desktop
 - [ ] Review staging
 
-## Shoumik (build)
+## 9. Shoumik (build)
 
 - [ ] Research with Hansel
 - [ ] Load all gyms and venues from the Yoska sheet
@@ -79,7 +82,7 @@ Make **peakst8 × HYROX** what Sweatpals × HYROX 365 is in North America, start
 - [ ] Test on a phone in Bengaluru, Mumbai and Delhi
 - [ ] Production behind a switch; switch on Mon 7 Dec
 
-## Ready to onboard clubs
+## 10. Ready to onboard clubs
 
 - [ ] All 153 HYROX gyms and the IRONMAN venues listed, with location
 - [ ] Club sign-up and claim working
