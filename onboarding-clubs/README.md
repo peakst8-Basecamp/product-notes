@@ -129,11 +129,12 @@ Not now: equipment, opening hours, which races they train for.
 
 **Who does what**
 
-- **Arvind:** decide scope, unblock the team, sign off on staging
 - **Hansel (design):** design the discover page, gym and venue pages, the profile wizard and the onboarding flow (section 8)
 - **Shoumik (build):** build it (section 9), and join the pitch with Mahiyar
 - **Mahiyar (outreach):** pitch gyms, pools, tracks and clubs; send invite codes; track who has joined
 - **Raghav and Megha (Yoska):** collate the list of HYROX gyms and venues; open doors with HYROX training centres; join the pitch
+
+Scope is decided together, as a team.
 
 **Inputs**
 
