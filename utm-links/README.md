@@ -54,7 +54,63 @@ Event links, UTM tracking and referrals, built into Manage Event. Hosts create s
 - **v1: event links only.** UTM tracking and short links for every event (festival, Founders Peak, 56 Run Club, Passport) use this feature in our app
 - **V2: a separate admin app for links outside events.** A general shortener with its own tracking, for club pages, brand campaigns and partner links. Until then, existing non-event links are imported and keep working, and new ones wait
 
-## 3. What already exists in our code
+## 3. How we build UTM parameters
+
+The link builder fills these in for the host. These rules keep every event's data clean and comparable in Insights.
+
+**The fields** (Google's six, plus Dub's `ref`)
+
+| Parameter | Required | What it answers | Example |
+|---|---|---|---|
+| `utm_source` | **Yes** | Where the click comes from | `instagram` |
+| `utm_medium` | Recommended | What kind of channel | `social` |
+| `utm_campaign` | Recommended | Which push or event | `founders-peak-blr-2026` |
+| `utm_term` | Optional | Paid search keyword | `hyrox-bengaluru` |
+| `utm_content` | Optional | Which post, creative or placement | `reel-01` |
+| `utm_id` | Optional | Campaign ID, for ad platforms | `fp-q4` |
+| `ref` | Optional | A named referrer or partner | `invictus` |
+
+**Naming rules**
+
+- Lowercase, words joined with hyphens, no spaces: `founders-peak-blr`, not `Founders Peak BLR`
+- Use the standard values below for `utm_source` and `utm_medium`. The builder offers them as quick picks and saved templates
+- `utm_campaign` = `<event>-<city>-<year>`, for example `founders-peak-blr-2026`, `peakst8-festival-2026`, `56-run-club-dec`. It defaults to the event's short name
+- One link per channel and placement. For two Instagram posts, make two links that differ only in `utm_content`
+- Don't put personal data (names, emails, phone numbers) in any parameter
+
+**Standard values**
+
+| Channel | `utm_source` | `utm_medium` |
+|---|---|---|
+| Instagram (bio, post, story, reel) | `instagram` | `social` |
+| WhatsApp (groups, community, broadcast) | `whatsapp` | `social` |
+| LinkedIn | `linkedin` | `social` |
+| Strava club post | `strava` | `social` |
+| Email newsletter (ours) | `newsletter` | `email` |
+| Partner (gym, brand, club) | `<partner-name>` | `partner` |
+| Poster, flyer, QR at a venue | `qr` | `print` |
+| Meta ads | `meta` | `paid` |
+| Google ads | `google` | `cpc` |
+| Influencer or creator | `<creator-name>` | `influencer` |
+| Guest referral link (set automatically) | `referral` | `guest-share` |
+| Share button in the app (set automatically) | `whatsapp`, `email`… | `admin` or `athlete` |
+
+**Worked example**
+
+- Host picks **Instagram** in the builder, sets content to `reel-01` and the slug to `fp-blr-01`
+- Full URL: `https://app.peakst8.club/event/founders-peak-blr?utm_source=instagram&utm_medium=social&utm_campaign=founders-peak-blr-2026&utm_content=reel-01`
+- Short link to share: `ps8.club/fp-blr-01`
+- Clicking the short link opens the full URL. The UTMs are kept through login and stored on the registration, so Insights shows this reel's clicks → registrations → paid
+
+**What the builder does for the host**
+
+- Fills in the event link, a campaign name and a slug
+- Quick picks and saved templates for source and medium, so nobody types them by hand
+- Turns everything into lowercase hyphenated values, and warns on spaces or personal data
+- Shows the full URL and the short link live, each with Copy
+- Passes on anything added after the short link (for example `?utm_content=story-2`)
+
+## 4. What already exists in our code
 
 Checked in `peakst8-backend` and `peakst8-frontend` on 3 Dec 2026.
 
@@ -75,7 +131,7 @@ Checked in `peakst8-backend` and `peakst8-frontend` on 3 Dec 2026.
 
 **What this means:** the data model already has a foothold, and the share modal already builds UTM links. We extend both, rather than starting from zero. The festival's coupon referrals can move onto the general referral links once they exist.
 
-## 4. Parity with Luma, Dub.co and Google's builder
+## 5. Parity with Luma, Dub.co and Google's builder
 
 | Feature | Luma | Dub.co | Google Campaign URL Builder | peakst8 |
 |---|---|---|---|---|
@@ -101,7 +157,7 @@ Sources: [Luma event insights](https://help.luma.com/p/event-insights), [Luma ev
 
 **Where we go further than all three:** every link and every source is followed all the way to registrations, paid entries and revenue, with no tracking code, because the registrations are ours.
 
-## 5. Dub.co vs peakst8: how each is used
+## 6. Dub.co vs peakst8: how each is used
 
 | | Dub.co (today, until the switch) | peakst8 links (from go-live) |
 |---|---|---|
@@ -115,7 +171,7 @@ Sources: [Luma event insights](https://help.luma.com/p/event-insights), [Luma ev
 - **While building:** we use Dub only to look at its screens and flows, and to export our links and history
 - **Dub's code is AGPL-3.0:** we don't copy any of it (see [SPEC §14](SPEC.md#14-licence-note-dub-is-agpl-30))
 
-## 6. Screens (indicative only)
+## 7. Screens (indicative only)
 
 > **The screens in the prototype are indicative, not final designs.** They show what each screen needs to do. The real screens must be built with the **peakst8 design system**, and must match the best in the industry for these flows: **Dub.co** for links, **Luma** for event insights and referrals, and **Google's Campaign URL Builder** for UTMs.
 
@@ -138,7 +194,7 @@ Five screens, all in Manage Experience. Open the [prototype](prototype/) to clic
 4. **Guest card** (from any registration list): how this guest found the event, with every UTM, the link used, who referred them, and their own referral link
 5. **Guest share view** (after registering): "Bring your crew", their `ps8.club/r/…` link, a WhatsApp share button, and how many friends joined
 
-## 7. Go-live and moving off Dub
+## 8. Go-live and moving off Dub
 
 **Go-live is the week of Mon 7 Dec 2026**, for festival and community event links.
 
@@ -159,7 +215,7 @@ Five screens, all in Manage Experience. Open the [prototype](prototype/) to clic
 
 The full build is about 3 weeks; the go-live cut ships first. Build tasks, sized for coding agents, are in [SPEC §13](SPEC.md#13-how-we-build-it-with-agentic-coding).
 
-## 8. Who does what
+## 9. Who does what
 
 **Engineering: Jijin**
 
@@ -183,7 +239,7 @@ The full build is about 3 weeks; the go-live cut ships first. Build tasks, sized
 - [ ] `ps8.club` Dub login and export
 - [ ] Privacy policy update for click analytics
 
-## 9. Open questions
+## 10. Open questions
 
 - Who owns the current `ps8.club` Dub workspace, how many live links does it have, and does its plan allow exporting click history?
 - Should the redirect run in the backend (proposed) or as a Cloudflare Worker?

@@ -384,7 +384,7 @@ const SOURCES = [
   {key:"instagram",label:"Instagram",medium:"social",color:"#f58ab0"},
   {key:"whatsapp",label:"WhatsApp",medium:"social",color:"#5ee08f"},
   {key:"linkedin",label:"LinkedIn",medium:"social",color:"#7aa7ff"},
-  {key:"partner",label:"Partner",medium:"email",color:"#c6a2ff"},
+  {key:"partner",label:"Partner",medium:"partner",color:"#c6a2ff"},
   {key:"qr",label:"QR / print",medium:"print",color:"#edc84b"},
   {key:"meta",label:"Meta ads",medium:"paid",color:"#6bc7f2"},
   {key:"google",label:"Google ads",medium:"cpc",color:"#ffb066"},
@@ -396,7 +396,7 @@ const TAGS = [
 const UTM_TEMPLATES = [
   {name:"Instagram organic",src:"instagram",med:"social",camp:"founders-peak-invictus"},
   {name:"WhatsApp groups",src:"whatsapp",med:"social",camp:"founders-peak-invictus"},
-  {name:"Partner email",src:"partner",med:"email",camp:"founders-peak-invictus"},
+  {name:"Partner email",src:"partner",med:"partner",camp:"founders-peak-invictus"},
   {name:"Print and QR",src:"qr",med:"print",camp:"founders-peak-invictus"},
 ];
 const FOLDERS = ["This event","Founders Peak series"];
@@ -404,8 +404,8 @@ const RESERVED = ["admin","app","api","event","events","login","club","help","ww
 let links = [
   {id:1,slug:"fp-invictus",title:"Instagram bio",src:"instagram",med:"social",camp:"founders-peak-invictus",term:"",content:"",uid:"",tags:["t1"],clicks:214,uniq:181,regs:6,paid:6,note:"Pinned in bio",arch:false,exp:"",pw:false,created:"24 Nov",by:"Shravan",dub:146},
   {id:2,slug:"fp-inv-wa",title:"Founders WhatsApp group",src:"whatsapp",med:"social",camp:"founders-peak-invictus",term:"",content:"",uid:"",tags:["t4"],clicks:97,uniq:88,regs:5,paid:5,note:"",arch:false,exp:"",pw:false,created:"24 Nov",by:"Shravan"},
-  {id:3,slug:"fp-inv-members",title:"Invictus member mailer",src:"partner",med:"email",camp:"founders-peak-invictus",term:"",content:"invictus-members",uid:"",tags:["t2"],clicks:71,uniq:66,regs:3,paid:3,note:"Sent by Invictus to members",arch:false,exp:"",pw:false,created:"26 Nov",by:"Jayanti"},
-  {id:4,slug:"fp-inv-150",title:"150 newsletter",src:"partner",med:"email",camp:"founders-peak-invictus",term:"",content:"150-newsletter",uid:"",tags:["t2"],clicks:58,uniq:52,regs:2,paid:2,note:"",arch:false,exp:"2026-12-06",pw:false,created:"27 Nov",by:"Jayanti"},
+  {id:3,slug:"fp-inv-members",title:"Invictus member mailer",src:"partner",med:"partner",camp:"founders-peak-invictus",term:"",content:"invictus-members",uid:"",tags:["t2"],clicks:71,uniq:66,regs:3,paid:3,note:"Sent by Invictus to members",arch:false,exp:"",pw:false,created:"26 Nov",by:"Jayanti"},
+  {id:4,slug:"fp-inv-150",title:"150 newsletter",src:"partner",med:"partner",camp:"founders-peak-invictus",term:"",content:"150-newsletter",uid:"",tags:["t2"],clicks:58,uniq:52,regs:2,paid:2,note:"",arch:false,exp:"2026-12-06",pw:false,created:"27 Nov",by:"Jayanti"},
   {id:5,slug:"fp-inv-qr",title:"Poster QR at Invictus",src:"qr",med:"print",camp:"founders-peak-invictus",term:"",content:"gym-poster",uid:"",tags:["t3"],clicks:33,uniq:30,regs:1,paid:1,note:"Front desk and changing rooms",arch:false,exp:"",pw:false,created:"28 Nov",by:"Shoumik"},
   {id:6,slug:"fp-inv-li",title:"LinkedIn founder post",src:"linkedin",med:"social",camp:"founders-peak-invictus",term:"",content:"founder-post",uid:"",tags:["t4"],clicks:120,uniq:104,regs:0,paid:0,note:"",arch:false,exp:"",pw:false,created:"29 Nov",by:"Mahiyar"},
   {id:7,slug:"fp-inv-teaser",title:"Teaser story",src:"instagram",med:"story",camp:"founders-peak-invictus",term:"",content:"teaser",uid:"",tags:["t1"],clicks:40,uniq:36,regs:0,paid:0,note:"",arch:true,exp:"",pw:false,created:"20 Nov",by:"Shravan"},
@@ -416,7 +416,7 @@ const REFERRERS = [{name:"Aditi Rao",clicks:9,regs:1,paid:1},{name:"Karan Mehta"
 const G = (o) => Object.assign({st:"paid",src:"",med:"",camp:"",term:"",content:"",uid:"",gclid:"",fbclid:"",link:"",ref:"",landing:""}, o);
 const GUESTS = [
   G({name:"Ishaan Kulkarni",when:"42 min ago",src:"instagram",med:"social",camp:"founders-peak-invictus",link:"fp-invictus",landing:"instagram.com"}),
-  G({name:"Priya Nair",when:"5 h ago",src:"partner",med:"email",camp:"founders-peak-invictus",content:"invictus-members",link:"fp-inv-members",landing:"mail.google.com"}),
+  G({name:"Priya Nair",when:"5 h ago",src:"partner",med:"partner",camp:"founders-peak-invictus",content:"invictus-members",link:"fp-inv-members",landing:"mail.google.com"}),
   G({name:"Arjun Shah",when:"yesterday",src:"referral",med:"guest-share",ref:"Aditi Rao",landing:"(WhatsApp app)"}),
   G({name:"Tanvi Desai",when:"yesterday",src:"whatsapp",med:"social",camp:"founders-peak-invictus",link:"fp-inv-wa",landing:"(WhatsApp app)"}),
   G({name:"Vikram Nayak",when:"2 days ago"}),

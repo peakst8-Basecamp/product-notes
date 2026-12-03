@@ -106,7 +106,7 @@ All screens are in Manage Event unless noted.
 
 > **These screen descriptions and the prototype are indicative, not final designs.** Build the real screens with the **peakst8 design system**, matching the best in the industry for each flow: **Dub.co** for links, **Luma** for event insights and referrals, and **Google's Campaign URL Builder** for UTMs. Don't copy Dub's code or assets (see §14).
 
-What already exists in our code (UTM fields on registration, the share modal's UTM links, festival coupon referrals) is listed in the [product note, section 3](README.md#3-what-already-exists-in-our-code).
+What already exists in our code (UTM fields on registration, the share modal's UTM links, festival coupon referrals) is listed in the [product note, section 4](README.md#4-what-already-exists-in-our-code).
 
 ### 4.1 Overview: Links section
 
@@ -127,7 +127,7 @@ What already exists in our code (UTM fields on registration, the share modal's U
   - Folder: this event (default) or the event series
   - Tags: pick one or create one with a colour
   - Note (only the team sees it)
-- **UTM builder** (Google's fields plus Dub's): template picker, source (required for campaign links, with quick picks), medium, campaign, term, content, `utm_id`, `ref`. **Save as template** stores the set for the club. Fields already in the destination are parsed into the builder
+- **UTM builder** (Google's fields plus Dub's; naming rules and standard values in the [product note, section 3](README.md#3-how-we-build-utm-parameters)): template picker, source (required for campaign links, with quick picks), medium, campaign, term, content, `utm_id`, `ref`. **Save as template** stores the set for the club. Fields already in the destination are parsed into the builder
 - **Right column, two tabs:**
   - **QR code:** live preview, three colours, peakst8 logo in the centre (on/off), PNG and SVG download
   - **Link preview:** title, description and image shown on WhatsApp, Instagram and LinkedIn. Defaults to the event's title and poster
