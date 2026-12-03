@@ -73,7 +73,51 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
 | Week of 14 Dec | Fast follow: guest referrals, link preview, UTM templates, folders, live events stream, expiry and password, exports |
 | Later (V2) | Separate admin app for links outside events |
 
-## 3. What each team does
+## 3. Dub.co vs peakst8: how each is used
+
+Dub.co is our **reference**, not a tool we keep. We study it, build our own version inside peakst8, and stop using it after the switch.
+
+| | Dub.co (today, until the switch) | peakst8 links (from go-live) |
+|---|---|---|
+| **What it is** | A separate, general-purpose link shortener | A feature inside Manage Event, built for event registrations |
+| **Who uses it** | Marketing, logged in to a separate tool | Event hosts and the peakst8 team, inside the app they already use |
+| **Where links live** | A Dub workspace, not tied to any event | Each link belongs to an event (Overview → Links) |
+| **What it measures** | Clicks (sales only with paid tracking code) | Clicks → registrations → paid → revenue, from our own data |
+| **Where results show** | Dub's dashboard | The event's Insights tab, next to the rest of the event's numbers |
+| **Domain** | `ps8.club` pointed at Dub | `ps8.club` pointed at our own redirect |
+| **Cost and control** | Third-party plan, their limits | Ours: no plan, no limits, our data |
+| **After go-live** | Read-only for 30 days as a fallback, then closed | The only place event links are made |
+
+**How we use Dub while building:** only to look at its screens and flows, and to export our existing links and their history. No new links go on Dub after go-live. No Dub code is copied (its code is AGPL-3.0).
+
+**What we take from Dub:** custom slugs, the UTM builder with templates, QR codes, tags and folders, link previews, the click analytics breakdowns, and a live events list.
+
+**What we add:** every link tied to an event and followed through to registrations and payments, UTMs kept through login, guest referral links, and all of it in Insights.
+
+**Links outside events** (club pages, brand campaigns): not in v1. They move to a **separate admin app in V2**.
+
+## 4. Prototype: what we'll work on
+
+Five screens, all in Manage Experience. Open the [prototype](prototype/) to click through them. The numbers are examples.
+
+1. **Overview → Links** (new section under the event card)
+   - "Shorten link" bar, filled in with the event link
+   - List of links: short link, Copy, QR, tags, and clicks · registrations · paid on each row
+   - Search, tag filter, sort, show archived
+2. **Create link** (opens from the shorten bar or Create link)
+   - Destination, short link (`ps8.club/…`, random or custom), folder, tags
+   - UTM builder: template, source (quick picks), medium, campaign, term, content, `utm_id`, `ref`
+   - Right side: QR code (colours, logo) or link preview, plus the live short link and full URL to copy
+   - Expiry and password. Device, geo and A/B are greyed out as "Later"
+3. **Insights** (all analytics live here, in four tabs)
+   - **Overview:** today's KPI cards and registration journey, plus top sources and top links
+   - **Traffic sources:** registrations, paid and revenue by source, medium, campaign, term, content or link
+   - **Links:** every link's clicks → registrations → paid; each opens its own page with a chart, breakdowns (country, device, browser, OS, referrer, QR) and live events
+   - **Referrals:** referral totals and top referrers
+4. **Guest card** (from any registration list): how this guest found the event, with every UTM, the link used, who referred them, and their own referral link
+5. **Guest share view** (after registering): "Bring your crew" with their `ps8.club/r/…` link, WhatsApp share, and how many friends joined
+
+## 5. What each team does
 
 **Design team** (owner TBD)
 
@@ -93,7 +137,7 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
 - [ ] Privacy rules for click data (IP hashing, retention)
 - [ ] QA against the acceptance criteria (SPEC §11), then the Founders Peak pilot
 
-## 4. Luma vs us
+## 6. Luma vs us
 
 | | Luma | peakst8 |
 |---|---|---|
@@ -111,7 +155,7 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
 
 Sources: [Event insights](https://help.luma.com/p/event-insights), [Event referrals](https://help.luma.com/p/event-referrals), [Embed Luma](https://help.luma.com/p/embed-luma-on-your-website)
 
-## 5. Dub vs us: parity
+## 7. Dub vs us: parity
 
 Dub's feature list comes from its product page ([dub.co/links](https://dub.co/links), read from a Nov 2026 web archive copy, because dub.co doesn't load on our office network) and its open-source data model. **Dub is AGPL-3.0, so we use it only as a reference and copy no code** (see [SPEC §14](SPEC.md#14-licence-note-dub-is-agpl-30)).
 
@@ -149,7 +193,7 @@ Dub's feature list comes from its product page ([dub.co/links](https://dub.co/li
 
 **Where we beat both:** every link and every source goes all the way to registrations, paid entries and revenue. That needs no tracking code, because the registrations are ours.
 
-## 6. How it works (short)
+## 8. How it works (short)
 
 1. **Host creates a link**
    - Manage Event → Overview → Links → Shorten link (or Create link)
@@ -168,7 +212,7 @@ Dub's feature list comes from its product page ([dub.co/links](https://dub.co/li
 
 Data model, APIs, redirect rules, metric definitions, privacy and acceptance criteria are all in [SPEC.md](SPEC.md).
 
-## 7. How we build it
+## 9. How we build it
 
 Twelve small tasks, each written so a Claude Code agent can build it and Jijin can review it. The API contracts come first, so the screens and backend can be built in parallel. The full build is about 3 weeks, so go-live next week ships the go-live cut in section 2 first and the rest follows the week after. The task table is in [SPEC §13](SPEC.md#13-how-we-build-it-with-agentic-coding).
 
@@ -179,7 +223,7 @@ Twelve small tasks, each written so a Claude Code agent can build it and Jijin c
 - The privacy rules for click data (IP hashing, retention, privacy policy)
 - Reviews of the redirect and registration changes
 
-## 8. Open questions
+## 10. Open questions
 
 - Who owns the current `ps8.club` Dub workspace, how many live links does it have, and does its plan allow exporting click history (CSV or API)?
 - Should the redirect run in the backend (proposed) or as a Cloudflare Worker?
