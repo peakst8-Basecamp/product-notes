@@ -120,7 +120,9 @@ All screens are in Manage Event unless noted. The links screens follow Dub's lay
   - Editing a link with clicks warns that changing the destination or UTMs only affects future clicks
   - The slug can't be changed once a link has clicks
 
-### 4.3 Link analytics
+### 4.3 Insights: link analytics
+
+- **Where:** Manage Event → **Insights → Links**. Clicking a link's numbers in Campaigns opens it here. Campaigns is for creating and managing links; every chart lives in Insights
 
 - **Header:** short link, destination, Copy, QR, Edit, date range (24h, 7d, 30d, 90d, all)
 - **Funnel:** clicks → unique clicks → registrations → paid → revenue, with conversion
@@ -130,6 +132,8 @@ All screens are in Manage Event unless noted. The links screens follow Dub's lay
 - **Empty state:** "No clicks yet. Share the link to start counting."
 
 ### 4.4 Insights: traffic sources and referrals
+
+- **Insights tab layout:** Overview · Traffic sources · Links (§4.3) · Referrals. All UTM, link and referral analytics for the event live here
 
 - **Traffic sources:**
   - Group by source, medium, campaign, term, content or link
@@ -479,6 +483,13 @@ Small, independent tasks, each with a written spec, tests and clear dependencies
 - **H3. Privacy rules:** confirm hashing and retention, and update the privacy policy
 - **H4. Review gates:** every PR on the redirect path (T2) and on registration (T6)
 
+**Step 0: research Dub.co before anything else (engineering and design, 2–3 days)**
+
+- Use Dub's free plan hands-on: links, UTM builder, QR, tags, expiry, password, analytics, on phone and desktop
+- Read Dub's docs and API reference; skim the repo for the data model (reference only, §14)
+- Compare with Luma's Insights and referrals
+- Output: a research doc in the thread (copy / change / drop, with screenshots). The prototype and T0 start only after it's reviewed
+
 **Ways of working**
 
 - **Contract first:** T0 writes the zod DTOs and response types for §6, so every other task builds against them
@@ -496,13 +507,14 @@ Small, independent tasks, each with a written spec, tests and clear dependencies
 | T6 | UTM capture and registration fields | Cookie module, payload builder fallback, backend DTO and repository writes, squad inheritance, embed SDK forwarding | §11 UTM tracking checks as Playwright and API tests | T0, T1 | Agent, H4 review |
 | T7 | Insights queries | `/analytics/:id/sources` and `/referrals`; PostHog visits if cheap | Group totals equal event totals; paid and revenue match payments | T1, T6 | Agent |
 | T8 | Exports and API reads | CSV and Sheet columns; `attribution` on registration reads | Export snapshot tests | T6 | Agent |
-| T9 | Campaigns UI | §4.1 to §4.3 on mocked T0 contracts, then wired | Component tests; manual review against the prototype | T0 (mocks), then T3, T4, T5 | Agent |
-| T10 | Insights UI and guest card | §4.4 and §4.5 | Component tests; totals render as the API returns them | T7 | Agent |
+| T9 | Campaigns UI | §4.1 and §4.2 on mocked T0 contracts, then wired | Component tests; manual review against the prototype | T0 (mocks), then T3, T4, T5 | Agent |
+| T10 | Insights UI and guest card | §4.3, §4.4 and §4.5 (Insights tabs: Overview, Traffic sources, Links, Referrals) | Component tests; totals render as the API returns them | T7 | Agent |
 | T11 | Referral links | Code on ticketing, `/r/:code` redirect, attribution, §4.6 share view and email line, toggle | §11 referral checks | T2, T6 | Agent |
 | T12 | Dub import | Script that reads a Dub CSV export and creates matching `ShortLink` rows | Every imported slug resolves to the same destination | T1, T4 | Agent, H2 |
 
 **Rough timeline (with agents running in parallel and Jijin reviewing)**
 
+- **Days 1–3:** Step 0 research (engineering and design), then the prototype review
 - **Week 1:** H1, T0, T1, T5. T9 starts on mocks
 - **Week 2:** T2, T3, T4, T6, T7
 - **Week 3:** T8, T10, T11, T12. QA against §11. H2 DNS cutover. Founders Peak pilot

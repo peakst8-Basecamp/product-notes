@@ -19,17 +19,51 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
 1. **Native UTM tracking and Insights**
    - Capture all UTMs plus ad click IDs (`gclid`, `fbclid`, `li_fat_id`) when someone lands or registers
    - Store them on the registration
-   - Show them in Insights and on each guest's card, and add them to the CSV, Google Sheet and API
+   - Show them under the event's **Insights** tab and on each guest's card, and add them to the CSV, Google Sheet and API
 2. **Our own shortener and campaign builder on `ps8.club`**
    - Matches Dub: custom slugs, Google's UTM fields, QR, click analytics, expiry, password, tags
-   - Every link shows clicks → registrations → paid
+   - Every link shows clicks → registrations → paid, in Insights
 3. **Guest referral links**
    - Every registered guest gets a `ps8.club/r/<code>` link to share
    - Friends who sign up through it count for the referrer, and Insights shows the top referrers
 
 **Decision: we build it all in-house, with no paid Dub.** `ps8.club` moves from Dub to our own redirect service. Existing Dub links are imported first, so none break.
 
-## 2. Luma vs us
+## 2. What happens, in order
+
+1. **Research Dub.co first (engineering and design, together).** This is the core topic before anyone prototypes or builds. 2–3 days.
+   - Sign up for Dub's free plan and use it for real: create links, UTMs, QR codes, tags, expiry and password, then click them from phone and desktop
+   - Read Dub's docs and API reference, and skim its open-source repo for the data model (reference only, see the licence note in section 5)
+   - Put Luma's event insights and referrals next to it
+   - Output: one research doc in the thread with **what we copy, what we change, what we drop**, plus screenshots of every Dub screen we're matching
+2. **Prototype (design).** Starts only after the research review. Turn the research into the Manage Event screens: Campaigns, the create-link modal, Insights and the guest share view. The current [prototype](prototype/) is a starting point, not the final design.
+3. **Review together.** Engineering and design walk through the prototype against this spec; scope for v1 is locked.
+4. **Build (engineering).** Twelve agent tasks, contracts first ([SPEC §13](SPEC.md#13-how-we-build-it-with-agentic-coding)).
+5. **Pilot on Founders Peak,** then switch on for every event.
+
+## 3. What each team does
+
+**Design team** (owner TBD)
+
+- [ ] Research Dub.co with engineering: every screen, every flow, what we copy, change and drop
+- [ ] Research Luma's Insights and referral screens
+- [ ] Campaigns: links list and create-link modal (UTM builder, slug, QR)
+- [ ] Insights: traffic sources, link analytics, referrals (all analytics live here)
+- [ ] Guest card attribution block and the guest share view
+- [ ] Empty states, phone and desktop
+- [ ] Review the build on staging
+
+**Engineering team** (Jijin)
+
+- [ ] Research Dub.co with design: data model, redirect behaviour, click analytics, API
+- [ ] Share the research doc in the thread before any build starts
+- [ ] Data model sign-off (SPEC §5)
+- [ ] Build the agent tasks T0–T12 and review each PR
+- [ ] Move `ps8.club` off Dub after importing existing links
+- [ ] Privacy rules for click data (IP hashing, retention)
+- [ ] QA against the acceptance criteria (SPEC §11), then the Founders Peak pilot
+
+## 4. Luma vs us
 
 | | Luma | peakst8 |
 |---|---|---|
@@ -47,7 +81,7 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
 
 Sources: [Event insights](https://help.luma.com/p/event-insights), [Event referrals](https://help.luma.com/p/event-referrals), [Embed Luma](https://help.luma.com/p/embed-luma-on-your-website)
 
-## 3. Dub vs us: parity
+## 5. Dub vs us: parity
 
 Dub's feature list comes from its open-source data model and product. **Dub is AGPL-3.0, so we use it only as a reference and copy no code** (see [SPEC §14](SPEC.md#14-licence-note-dub-is-agpl-30)).
 
@@ -77,7 +111,7 @@ Dub's feature list comes from its open-source data model and product. **Dub is A
 
 **Where we beat both:** every link and every source goes all the way to registrations, paid entries and revenue. That needs no tracking code, because the registrations are ours.
 
-## 4. How it works (short)
+## 6. How it works (short)
 
 1. **Host creates a link**
    - Manage Event → Campaigns → Create link
@@ -88,14 +122,15 @@ Dub's feature list comes from its open-source data model and product. **Dub is A
 3. **They land and register**
    - The event page keeps the UTMs in a 30-day cookie, so a login or OTP step doesn't lose them
    - The registration stores all of them, plus the link and the referrer
-4. **The host reads results**
-   - Campaigns shows clicks → registrations → paid for each link
-   - Insights shows registrations by source, medium, campaign, term and content, plus the top referrers
-   - The guest card shows the full attribution
+4. **The host reads results in Insights** (Manage Event → Insights; all analytics live here)
+   - **Traffic sources:** registrations, paid and revenue by source, medium, campaign, term and content
+   - **Links:** clicks → registrations → paid for each link, and each link's analytics page
+   - **Referrals:** referral count and top referrers
+   - The guest card shows the full attribution. Campaigns is for creating and managing links
 
 Data model, APIs, redirect rules, metric definitions, privacy and acceptance criteria are all in [SPEC.md](SPEC.md).
 
-## 5. How we build it
+## 7. How we build it
 
 Twelve small tasks, each written so a Claude Code agent can build it and Jijin can review it. The API contracts come first, so the screens and backend can be built in parallel. Roughly 3 weeks. The task table is in [SPEC §13](SPEC.md#13-how-we-build-it-with-agentic-coding).
 
@@ -106,18 +141,7 @@ Twelve small tasks, each written so a Claude Code agent can build it and Jijin c
 - The privacy rules for click data (IP hashing, retention, privacy policy)
 - Reviews of the redirect and registration changes
 
-## 6. Who does what
-
-| Area | Owner |
-|---|---|
-| Build: backend and frontend, agent task review | Jijin |
-| Design: Campaigns, Insights, guest share view | TBD |
-| `ps8.club` DNS move and Dub export | TBD |
-| Privacy rules and policy update | TBD |
-| QA | TBD |
-| Pilot on Founders Peak | TBD |
-
-## 7. Open questions
+## 8. Open questions
 
 - Who owns the current `ps8.club` Dub workspace, and how many live links does it have?
 - Should the redirect run in the backend (proposed) or as a Cloudflare Worker?
