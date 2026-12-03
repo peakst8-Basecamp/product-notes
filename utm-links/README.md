@@ -42,26 +42,42 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
 - **Overview tab:** a new **Links** section under the event card. A Dub-style "Shorten link" bar, then the list of links with clicks, registrations and paid for each, plus Copy and QR. Creating and managing links happens here
 - **Insights tab:** all the analytics. Traffic sources, every link's analytics page with its live events, and referrals
 
-**Decision: we build it all in-house, with no paid Dub.** `ps8.club` moves from Dub to our own redirect service. Existing Dub links are imported first, so none break.
+**Decision: we build it all in-house, with no paid Dub.** `ps8.club` moves from Dub to our own redirect service. Every active Dub link and its click history are imported first, so nothing breaks and nothing is lost (section 2).
 
-## 2. What happens, in order
+## 2. Go-live: next week
 
-1. **Research Dub.co first (engineering and design, together).** This is the core topic before anyone prototypes or builds. 2–3 days.
-   - Sign up for Dub's free plan and use it for real: create links, UTMs, QR codes, tags, expiry and password, then click them from phone and desktop
-   - Read Dub's docs and API reference, and skim its open-source repo for the data model (reference only, see the licence note in section 5)
-   - Put Luma's event insights and referrals next to it
-   - Output: one research doc in the thread with **what we copy, what we change, what we drop**, plus screenshots of every Dub screen we're matching
-2. **Prototype (design).** Starts only after the research review. Turn the research into the Manage Event screens: the Links section in Overview, the create-link modal, Insights and the guest share view. The current [prototype](prototype/) is a starting point, not the final design.
-3. **Review together.** Engineering and design walk through the prototype against this spec; scope for v1 is locked.
-4. **Build (engineering).** Twelve agent tasks, contracts first ([SPEC §13](SPEC.md#13-how-we-build-it-with-agentic-coding)).
-5. **Pilot on Founders Peak,** then switch on for every event.
+**The idea:** every link for the peakst8 festival and our community activations comes from our own app, not a third-party tool. **Go-live is the week of Mon 7 Dec 2026.**
+
+**v1 (in our app, event links only):** every event's UTM tracking and short links run on this feature. For example:
+- Founders Peak
+- peakst8 festival
+- 56 Run Club events
+- peakst8 Passport
+
+**V2 (later): a separate admin app for links that aren't tied to an event.** A general-purpose shortener with its own tracking (club pages, brand campaigns, socials, partner links). Until V2 ships, existing non-event links are imported and keep working (the peakst8 team manages them), and new ones wait for V2.
+
+**Moving off Dub (part of go-live):**
+- Every active link on `ps8.club` is recreated in our app with the **same slug and destination**, so links already printed or shared keep working
+- **Historical data comes across too:** each link's past clicks, as daily totals by country, device and referrer where Dub's export has them. Imported history shows in Insights next to new clicks, marked "from Dub"
+- Each link is attached to its event. A link with no event goes into an "Unassigned" list for the V2 admin app
+- Then `ps8.club` DNS moves from Dub to our redirect. We check every imported link before and after the switch
+- The Dub workspace stays read-only for 30 days as a fallback, then closes
+
+**Plan:**
+
+| When | What |
+|---|---|
+| Thu 3 – Fri 4 Dec | Agree the spec and data model. Export every Dub link and its history. Engineering and design look through Dub.co together (half a day, not a separate phase) |
+| Mon 7 – Wed 9 Dec | **Go-live cut:** redirect on `ps8.club` with click logging; Links section in Overview (shorten bar, list, create modal with the UTM builder, slug, QR); UTM capture kept through login; Insights → Links and Traffic sources; Dub links and history imported |
+| Thu 10 Dec | DNS switch, then check every imported link. Festival and community links are created in the app from here on |
+| Week of 14 Dec | Fast follow: guest referrals, link preview, UTM templates, folders, live events stream, expiry and password, exports |
+| Later (V2) | Separate admin app for links outside events |
 
 ## 3. What each team does
 
 **Design team** (owner TBD)
 
-- [ ] Research Dub.co with engineering: every screen, every flow, what we copy, change and drop
-- [ ] Research Luma's Insights and referral screens
+- [ ] Half a day on Dub.co with engineering (Thu 3 – Fri 4 Dec): the screens we match
 - [ ] Overview → Links: shorten bar, links list and create-link modal (UTM builder with templates, slug, folder, QR design, link preview)
 - [ ] Insights: traffic sources, link analytics, referrals (all analytics live here)
 - [ ] Guest card attribution block and the guest share view
@@ -70,11 +86,10 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
 
 **Engineering team** (Jijin)
 
-- [ ] Research Dub.co with design: data model, redirect behaviour, click analytics, API
-- [ ] Share the research doc in the thread before any build starts
-- [ ] Data model sign-off (SPEC §5)
-- [ ] Build the agent tasks T0–T12 and review each PR
-- [ ] Move `ps8.club` off Dub after importing existing links
+- [ ] Data model sign-off (SPEC §5) by Fri 4 Dec
+- [ ] Export every Dub link and its click history (CSV or API) by Fri 4 Dec
+- [ ] Build the go-live cut (Mon 7 – Wed 9 Dec), then the fast follow; review each agent PR
+- [ ] Import Dub links and history, then move `ps8.club` DNS off Dub (Thu 10 Dec)
 - [ ] Privacy rules for click data (IP hashing, retention)
 - [ ] QA against the acceptance criteria (SPEC §11), then the Founders Peak pilot
 
@@ -127,6 +142,7 @@ Dub's feature list comes from its product page ([dub.co/links](https://dub.co/li
 | Detailed geo data (cities, regions) | Country in v1 | Later |
 | Deep links into iOS and Android apps | | Later |
 | Bulk create, update and delete; upsert; links count API | | Later |
+| Links not tied to an event (general shortener) | **Separate admin app** | V2 |
 | Shared analytics dashboards, custom reports | | Later |
 | Integrations (Segment, GTM) | | Later |
 | Public stats page per link | | Later |
@@ -154,7 +170,7 @@ Data model, APIs, redirect rules, metric definitions, privacy and acceptance cri
 
 ## 7. How we build it
 
-Twelve small tasks, each written so a Claude Code agent can build it and Jijin can review it. The API contracts come first, so the screens and backend can be built in parallel. Roughly 3 weeks. The task table is in [SPEC §13](SPEC.md#13-how-we-build-it-with-agentic-coding).
+Twelve small tasks, each written so a Claude Code agent can build it and Jijin can review it. The API contracts come first, so the screens and backend can be built in parallel. The full build is about 3 weeks, so go-live next week ships the go-live cut in section 2 first and the rest follows the week after. The task table is in [SPEC §13](SPEC.md#13-how-we-build-it-with-agentic-coding).
 
 **People must own:**
 
@@ -165,7 +181,7 @@ Twelve small tasks, each written so a Claude Code agent can build it and Jijin c
 
 ## 8. Open questions
 
-- Who owns the current `ps8.club` Dub workspace, and how many live links does it have?
+- Who owns the current `ps8.club` Dub workspace, how many live links does it have, and does its plan allow exporting click history (CSV or API)?
 - Should the redirect run in the backend (proposed) or as a Cloudflare Worker?
 - Should host links only point to peakst8 and the club's own site, or anywhere after review?
 - Should referrals be on by default for approval-based events?

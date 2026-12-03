@@ -355,7 +355,7 @@ details.box .in2{padding:0 14px 14px;display:grid;gap:10px}
 </header>
 
 <div class="wrap">
-  <div class="banner"><span class="tag">Prototype</span><span><b>Inspired by Dub.co, built by us, ready to use.</b> The live Manage Experience screen. Scroll <b>Overview</b> for the new Links section (create and manage ps8.club links). <b>Insights</b> shows all the analytics. Example data except the event details.</span><span class="sp"></span><button class="btn btn-line btn-sm" type="button" id="toGuest">Guest share view →</button></div>
+  <div class="banner"><span class="tag">Prototype</span><span><b>Inspired by Dub.co, built by us. Going live the week of 7 Dec for festival and community links, with every Dub link and its history moved across.</b> The live Manage Experience screen. Scroll <b>Overview</b> for the new Links section (create and manage ps8.club links). <b>Insights</b> shows all the analytics. Example data except the event details.</span><span class="sp"></span><button class="btn btn-line btn-sm" type="button" id="toGuest">Guest share view →</button></div>
 
   <div class="evhead">
     <button class="backbtn" type="button" aria-label="Back" id="evBack"><svg width="40" height="22" viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M11 2 2 11l9 9M2 11h36" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -399,7 +399,7 @@ const UTM_TEMPLATES = [
 const FOLDERS = ["This event","Founders Peak series"];
 const RESERVED = ["admin","app","api","event","events","login","club","help","www","r"];
 let links = [
-  {id:1,slug:"fp-invictus",title:"Instagram bio",src:"instagram",med:"social",camp:"founders-peak-invictus",term:"",content:"",uid:"",tags:["t1"],clicks:214,uniq:181,regs:6,paid:6,note:"Pinned in bio",arch:false,exp:"",pw:false,created:"24 Nov",by:"Shravan"},
+  {id:1,slug:"fp-invictus",title:"Instagram bio",src:"instagram",med:"social",camp:"founders-peak-invictus",term:"",content:"",uid:"",tags:["t1"],clicks:214,uniq:181,regs:6,paid:6,note:"Pinned in bio",arch:false,exp:"",pw:false,created:"24 Nov",by:"Shravan",dub:146},
   {id:2,slug:"fp-inv-wa",title:"Founders WhatsApp group",src:"whatsapp",med:"social",camp:"founders-peak-invictus",term:"",content:"",uid:"",tags:["t4"],clicks:97,uniq:88,regs:5,paid:5,note:"",arch:false,exp:"",pw:false,created:"24 Nov",by:"Shravan"},
   {id:3,slug:"fp-inv-members",title:"Invictus member mailer",src:"partner",med:"email",camp:"founders-peak-invictus",term:"",content:"invictus-members",uid:"",tags:["t2"],clicks:71,uniq:66,regs:3,paid:3,note:"Sent by Invictus to members",arch:false,exp:"",pw:false,created:"26 Nov",by:"Jayanti"},
   {id:4,slug:"fp-inv-150",title:"150 newsletter",src:"partner",med:"email",camp:"founders-peak-invictus",term:"",content:"150-newsletter",uid:"",tags:["t2"],clicks:58,uniq:52,regs:2,paid:2,note:"",arch:false,exp:"2026-12-06",pw:false,created:"27 Nov",by:"Jayanti"},
@@ -570,6 +570,7 @@ function rowHtml(l){
         ${l.exp?`<span class="pill warn">${ICON.clock}Expires ${esc(l.exp)}</span>`:""}
         ${l.tags.map(id=>{const t=tag(id);return t?`<span class="pill tag"><span class="dot" style="background:${t.color}"></span>${t.name}</span>`:""}).join("")}
         ${l.arch?`<span class="pill warn">Archived</span>`:""}
+        ${l.dub?`<span class="pill" title="Created on Dub; link and click history moved here">Imported from Dub</span>`:""}
       </div>
       <div class="l2">${ICON.arrow}<span class="u">${esc(longUrl(l).replace("https://",""))}</span></div>
       <div class="l2"><span>${esc(l.title)}</span><span>·</span><span>${esc(l.created)} by ${esc(l.by)}</span></div>
@@ -749,7 +750,7 @@ function linkView(){
       <div class="kpi"><span class="l" style="font-size:13px;color:var(--fg-2)">Paid</span><span class="v" style="color:var(--ok)">${fmt(l.paid)}</span><span class="d">${pct(l.paid,l.uniq).toFixed(1)}% conversion</span></div>
       <div class="kpi"><span class="l" style="font-size:13px;color:var(--fg-2)">Revenue</span><span class="v">${inr(l.paid*PRICE)}</span><span class="d">Captured payments</span></div>
     </div>
-    <p class="dim" style="margin:-6px 0 0;font-size:12.5px">Funnel totals are all time. The chart and breakdowns follow the date range.</p>
+    <p class="dim" style="margin:-6px 0 0;font-size:12.5px">Funnel totals are all time. The chart and breakdowns follow the date range.${l.dub?` Includes ${l.dub} clicks imported from Dub (before the move to our app).`:""}</p>
     <div class="ccard chart"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4>Clicks and registrations</h4><div class="sp"></div><div class="legend"><span><span class="sq" style="background:#1d4f9c"></span>Clicks</span><span><span class="sq" style="background:#edc84b"></span>Registrations</span></div></div>${chartSvg(l)}</div>
     <div class="grid2">
       <div class="ccard"><h4>Clicks by</h4><div class="seg" role="group" aria-label="Breakdown">${[["country","Country"],["device","Device"],["browser","Browser"],["os","OS"],["referrer","Referrer"],["trigger","Link vs QR"]].map(([k,t])=>`<button type="button" data-bd="${k}" aria-pressed="${state.bd===k}">${t}</button>`).join("")}</div><div class="hbars">${breakdown(l)}</div></div>

@@ -67,8 +67,8 @@ Product note and comparison tables: [README](README.md) · Prototype: [prototype
 | Live events stream per link (clicks, registrations, payments) | ✓ | |
 | Folders | Each event is a folder, plus one per event series | Custom folders |
 | Device targeting (iOS/Android), geo targeting, A/B destinations, deep links, bulk create/update/delete, shared dashboards | | ✓ |
-| Links not tied to an event (club or admin links) | Admin only | Clubs |
-| Import of existing Dub links on `ps8.club` | ✓ (one-off script) | |
+| Links not tied to an event (general shortener with tracking) | | ✓ **V2: separate admin app.** v1 is event links only |
+| Import of every active Dub link on `ps8.club` (same slug and destination) and its click history | ✓ (before the DNS switch) | |
 | Guest referral link per registration, shown after registering, in the email and on the ticket | ✓ | |
 | Insights: referral count and top referrers | ✓ | |
 | Referral rewards and leaderboard | | ✓ |
@@ -245,6 +245,19 @@ model UtmTemplate {
 
   @@unique([clubId, name])
   @@map("utm_template")
+}
+
+model LinkClickDaily {
+  // Click history imported from Dub (and later, rollups of old LinkClick rows)
+  shortLinkId String   @db.Uuid
+  day         DateTime @db.Date
+  dimension   String                         // "total" | "country" | "device" | "referrer"
+  key         String                         // e.g. "IN", "mobile", "instagram.com"; "all" for total
+  clicks      Int
+  source      String   @default("dub")       // "dub" | "rollup"
+
+  @@id([shortLinkId, day, dimension, key])
+  @@map("link_click_daily")
 }
 
 model ShortLinkFolder {
@@ -507,6 +520,7 @@ Host routes use `requiredRBAC(['HOST'])` plus the event-host check that Manage E
 - [ ] The analytics page totals match the list's counts. Registrations through the link appear in its funnel
 - [ ] Destinations outside the allowlist are refused for hosts
 - [ ] Imported Dub links redirect exactly as before the DNS move
+- [ ] Every active Dub link exists in our app; imported click totals per link match Dub's export and show in Insights marked "from Dub"
 
 **Referrals**
 
@@ -565,14 +579,17 @@ Small, independent tasks, each with a written spec, tests and clear dependencies
 | T9 | Links UI (Overview tab) | §4.1 and §4.2 on mocked T0 contracts, then wired | Component tests; manual review against the prototype | T0 (mocks), then T3, T4, T5 | Agent |
 | T10 | Insights UI and guest card | §4.3, §4.4 and §4.5 (Insights tabs: Overview, Traffic sources, Links, Referrals) | Component tests; totals render as the API returns them | T7 | Agent |
 | T11 | Referral links | Code on ticketing, `/r/:code` redirect, attribution, §4.6 share view and email line, toggle | §11 referral checks | T2, T6 | Agent |
-| T12 | Dub import | Script that reads a Dub CSV export and creates matching `ShortLink` rows | Every imported slug resolves to the same destination | T1, T4 | Agent, H2 |
+| T12 | Dub import | Script that reads Dub's export (CSV or API): creates matching `ShortLink` rows (same slug and destination, attached to an event or listed as unassigned) and loads click history into `LinkClickDaily` | Every imported slug resolves to the same destination; imported click totals match Dub's per link | T1, T4 | Agent, H2 |
 
 **Rough timeline (with agents running in parallel and Jijin reviewing)**
 
 - **Days 1–3:** Step 0 research (engineering and design), then the prototype review
-- **Week 1:** H1, T0, T1, T5. T9 starts on mocks
-- **Week 2:** T2, T3, T4, T6, T7
-- **Week 3:** T8, T10, T11, T12. QA against §11. H2 DNS cutover. Founders Peak pilot
+- **Go-live is the week of Mon 7 Dec 2026** for the festival and community links, so the plan is cut in two:
+- **Thu 3 – Fri 4 Dec:** H1 (data model sign-off), T0, T1, Dub export
+- **Mon 7 – Wed 9 Dec (go-live cut):** T2, T3, T4, T5, T6, T9 and the links part of T7/T10, T12
+- **Thu 10 Dec:** H2 DNS switch and link check. Festival links are created in the app from here on
+- **Week of 14 Dec (fast follow):** T8, T11, the rest of T7/T10, link preview, templates, folders, events stream, expiry and password
+- **V2:** separate admin app for links outside events
 
 ## 14. Licence note: Dub is AGPL-3.0
 
