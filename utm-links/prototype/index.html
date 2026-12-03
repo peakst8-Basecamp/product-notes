@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: peakst8 Manage Event admin (dark). Tabs: Campaigns (Dub-style link list, create modal, link analytics), Insights (sources, ad clicks, referrals, guest card), plus a guest share view in a phone frame. */
+/* Layout: peakst8 Manage Event admin (dark). Campaigns creates and manages links (Dub-style list and create modal). Insights holds every chart: Overview, Traffic sources, Links (per-link analytics), Referrals, plus the guest card. Guest share view in a phone frame. */
 :root{
   color-scheme:dark;
   --bg:#0c0c0e; --panel:#151518; --raise:#1c1c20; --raise-2:#24242a; --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
@@ -253,7 +253,7 @@ details.box .in2{padding:0 12px 12px;display:grid;gap:10px}
 <body>
 
 <div class="wrap">
-  <div class="banner"><span class="tag">Prototype</span><span>Manage Event, built in-house: <b>Campaigns</b> (our ps8.club shortener), <b>Insights</b> (sources, referrals, guest card) and the <b>guest share view</b>. Example data only.</span><span class="sp"></span><button class="btn btn-g btn-sm" type="button" id="toGuest">Guest share view →</button></div>
+  <div class="banner"><span class="tag">Prototype</span><span>Manage Event, built in-house. <b>Campaigns</b> creates and manages ps8.club links. <b>Insights</b> holds all analytics: overview, traffic sources, links and referrals. Plus the <b>guest share view</b>. Example data only.</span><span class="sp"></span><button class="btn btn-g btn-sm" type="button" id="toGuest">Guest share view →</button></div>
 
   <header class="ev">
     <div class="art" aria-hidden="true">FP</div>
@@ -317,7 +317,7 @@ const GUESTS = [
   G({name:"Rahul Iyer",st:"paid",when:"yesterday",src:"qr",med:"print",camp:"founders-peak-blr",content:"gym-poster",link:"fp-blr-01"}),
 ];
 let nextId = 9;
-const state = {tab:"Campaigns", view:"list", linkId:null, search:"", tag:"all", sort:"paid", showArch:false, range:"30d", bd:"country", group:"source"};
+const state = {tab:"Campaigns", view:"list", isub:"overview", linkId:null, search:"", tag:"all", sort:"paid", showArch:false, range:"30d", bd:"country", group:"source"};
 
 /* ---------- Helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -371,11 +371,11 @@ function go(){
   $("#toGuest").textContent = state.view==="guest" ? "← Back to Manage Event" : "Guest share view →";
   const v = $("#view");
   if(state.view==="guest") v.innerHTML = guestView();
-  else if(state.tab==="Campaigns") v.innerHTML = state.view==="link" ? linkView() : listView();
+  else if(state.tab==="Campaigns") v.innerHTML = listView();
   else if(state.tab==="Insights") v.innerHTML = insightsView();
   else v.innerHTML = `<div class="empty"><b>${esc(state.tab)}</b><span>This tab already exists in Manage Event. The prototype covers Campaigns, Insights and the guest share view.</span><button class="btn btn-g btn-sm" type="button" data-goto="Campaigns">Open Campaigns</button></div>`;
   bind();
-  try{ const h = state.view==="guest" ? "guest" : state.tab==="Insights" ? "insights" : state.tab==="Campaigns" ? "campaigns" : ""; if(h && location.hash.slice(1)!==h) history.replaceState(null,"","#"+h); }catch(_){}
+  try{ const h = state.view==="guest" ? "guest" : state.tab==="Insights" ? (state.isub==="overview"?"insights":"insights-"+state.isub) : state.tab==="Campaigns" ? "campaigns" : ""; if(h && location.hash.slice(1)!==h) history.replaceState(null,"","#"+h); }catch(_){}
 }
 
 /* ---------- Campaigns list (Dub-style) ---------- */
@@ -390,7 +390,7 @@ function listView(){
   const t = links.reduce((a,l)=>({c:a.c+l.clicks,u:a.u+l.uniq,r:a.r+l.regs,p:a.p+l.paid}),{c:0,u:0,r:0,p:0});
   const rows = filtered();
   return `<section style="display:grid;gap:16px">
-    <div class="head"><div><h2>Campaigns</h2><p>Short links on ps8.club for every channel. Each one counts clicks and follows them all the way to registrations and paid entries.</p></div><div class="sp"></div>
+    <div class="head"><div><h2>Campaigns</h2><p>Create and manage short links on ps8.club for every channel. Click a link's numbers to see its full analytics in Insights.</p></div><div class="sp"></div>
       <button class="btn btn-p" type="button" data-act="create"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Create link</button></div>
     <div class="sum num">
       <div><span class="k">Clicks</span><span class="v">${fmt(t.c)}</span><span class="d">${fmt(t.u)} unique</span></div>
@@ -408,12 +408,12 @@ function listView(){
     </div>
     ${rows.length ? `<div class="list">${rows.map(rowHtml).join("")}</div>` :
       `<div class="empty"><b>No links match</b><span>Try another tag or search, or create a new link.</span></div>`}
-    <p class="dim" style="margin:0;font-size:12px">Clicks update within a minute. Bots and link previews (WhatsApp, Instagram, Slack) aren't counted.</p>
+    <p class="dim" style="margin:0;font-size:12px">Clicks update within a minute. Bots and link previews (WhatsApp, Instagram, Slack) aren't counted. Charts and breakdowns are in <button class="back" type="button" data-act="toInsLinks" style="display:inline;color:var(--fg);text-decoration:underline">Insights → Links</button>.</p>
   </section>`;
 }
 function rowHtml(l){
   const s = src(l.src);
-  return `<div class="lrow ${l.arch?"arch":""}" data-open="${l.id}" role="button" tabindex="0" aria-label="Open analytics for ${esc(shortUrl(l))}">
+  return `<div class="lrow ${l.arch?"arch":""}" data-open="${l.id}" role="button" tabindex="0" aria-label="Open ${esc(shortUrl(l))} in Insights">
     <span class="av" style="background:${s.color}" aria-hidden="true">${esc(s.label[0])}</span>
     <div class="lmain">
       <div class="l1"><span class="s">${esc(shortUrl(l))}</span>
@@ -482,11 +482,11 @@ function breakdown(l){
   return rows.map(([k,v])=>`<div class="bar"><i style="width:${v/max*100}%"></i><span>${esc(k)}</span><b class="num">${fmt(v)}</b></div>`).join("");
 }
 function linkView(){
-  const l = links.find(x=>x.id===state.linkId); if(!l){ state.view="list"; return listView(); }
+  const l = links.find(x=>x.id===state.linkId); if(!l){ state.linkId=null; return linksTable(); }
   const mine = GUESTS.filter(g=>g.link===l.slug);
   const people = l.regs ? mine.concat(GUESTS.filter(g=>g.link!==l.slug && g.src).slice(0,Math.max(0,4-mine.length))) : [];
   return `<section style="display:grid;gap:16px">
-    <button class="back" type="button" data-act="back">← All links</button>
+    <button class="back" type="button" data-act="back">← Insights · All links</button>
     <div class="lhead"><span class="av" style="background:${src(l.src).color}" aria-hidden="true">${esc(src(l.src).label[0])}</span>
       <div style="display:grid;gap:2px;min-width:0;flex:1 1 260px"><span class="s">${esc(shortUrl(l))}</span><span class="dim mono" style="font-size:11.5px;word-break:break-all">${esc(longUrl(l))}</span></div>
       <button class="btn btn-g btn-sm" type="button" data-act="copy" data-id="${l.id}">${sm(ICON.copy)}Copy</button>
@@ -524,38 +524,94 @@ function sourceRows(){
   rows.push({key:"Direct / none",regs:DIRECT.regs,paid:DIRECT.paid,clicks:0,direct:true});
   return rows;
 }
+const ISUBS=[["overview","Overview"],["sources","Traffic sources"],["links","Links"],["referrals","Referrals"]];
 function insightsView(){
-  const rows = sourceRows(); const total = rows.reduce((a,r)=>({regs:a.regs+r.regs,paid:a.paid+r.paid}),{regs:0,paid:0});
-  const maxPaid = Math.max(...rows.map(r=>r.paid),1);
+  const sub = state.isub==="links" && state.linkId!=null ? null : state.isub;
+  const tabs = `<div class="head"><div><h2>Insights</h2><p>All analytics for this event in one place: where registrations came from, how each ps8.club link performs, and who brought their friends.</p></div></div>
+    <div class="seg" role="group" aria-label="Insights section" style="justify-self:start">${ISUBS.map(([k,t])=>`<button type="button" data-isub="${k}" aria-pressed="${state.isub===k}">${t}</button>`).join("")}</div>`;
+  let body;
+  if(state.isub==="links") body = state.linkId!=null ? linkView() : linksTable();
+  else if(state.isub==="sources") body = sourcesBlock();
+  else if(state.isub==="referrals") body = referralsBlock();
+  else body = overviewBlock();
+  return `<section style="display:grid;gap:18px">${tabs}${body}</section>`;
+}
+function totals(){ const rows = sourceRows(); return {rows, total: rows.reduce((a,r)=>({regs:a.regs+r.regs,paid:a.paid+r.paid}),{regs:0,paid:0})}; }
+function tilesHtml(){
+  const {total} = totals();
   const meta = links.filter(l=>l.src==="meta").reduce((a,l)=>a+l.regs,0), goog = links.filter(l=>l.src==="google").reduce((a,l)=>a+l.regs,0);
-  return `<section style="display:grid;gap:22px">
-    <div class="head"><div><h2>Insights · Traffic sources</h2><p>Every registration with the UTMs, ad click IDs, short link and referrer it came with. Totals add up to every registration for this event.</p></div></div>
-    <div class="tiles num">
+  const lt = links.reduce((a,l)=>({c:a.c+l.clicks,u:a.u+l.uniq,r:a.r+l.regs,p:a.p+l.paid}),{c:0,u:0,r:0,p:0});
+  return `<div class="sum num">
+      <div><span class="k">Registrations</span><span class="v">${fmt(total.regs)}</span><span class="d">${fmt(total.paid)} paid · ${inr(total.paid*PRICE)}</span></div>
+      <div><span class="k">With a source</span><span class="v">${fmt(total.regs-DIRECT.regs)}</span><span class="d">${pct(total.regs-DIRECT.regs,total.regs).toFixed(0)}% of all</span></div>
+      <div><span class="k">ps8.club link clicks</span><span class="v">${fmt(lt.c)}</span><span class="d">${fmt(lt.u)} unique · ${pct(lt.p,lt.u).toFixed(1)}% to paid</span></div>
+      <div><span class="k">From ad clicks</span><span class="v">${fmt(meta+goog)}</span><span class="d">Meta ${meta} · Google ${goog} · LinkedIn 0</span></div>
+      <div><span class="k">From guest referrals</span><span class="v">${fmt(REFERRAL.regs)}</span><span class="d">${pct(REFERRAL.regs,total.regs).toFixed(1)}% of all · ${REFERRAL.paid} paid</span></div>
+    </div>`;
+}
+function overviewBlock(){
+  const {rows,total} = totals(); const top = rows.filter(r=>!r.direct).slice(0,5); const maxP = Math.max(...top.map(r=>r.paid),1);
+  const topLinks = links.filter(l=>!l.arch).slice().sort((a,b)=>b.paid-a.paid).slice(0,4);
+  return `${tilesHtml()}
+    <div class="grid2">
+      <div class="card"><div style="display:flex;align-items:center;gap:8px"><h3>Top sources by paid</h3><div class="sp"></div><button class="btn btn-g btn-sm" type="button" data-isubgo="sources">All sources</button></div>
+        <div class="bars">${top.map(r=>`<div class="bar"><i style="width:${r.paid/maxP*100}%"></i><span class="mono" style="font-size:12.5px">${esc(r.key)}</span><b class="num">${fmt(r.paid)} paid</b></div>`).join("")}
+        <div class="bar"><span class="muted">Direct / none</span><b class="num dim">${fmt(DIRECT.paid)} paid</b></div></div></div>
+      <div class="card"><div style="display:flex;align-items:center;gap:8px"><h3>Top links</h3><div class="sp"></div><button class="btn btn-g btn-sm" type="button" data-isubgo="links">All links</button></div>
+        <div class="regs">${topLinks.map(l=>`<div class="click" data-ilink="${l.id}" style="cursor:pointer"><span class="av" style="width:28px;height:28px;font-size:11px;background:${src(l.src).color}">${esc(src(l.src).label[0])}</span><span class="mono" style="font-size:12.5px">${esc(shortUrl(l))}</span><span class="st paid num">${fmt(l.clicks)} → ${fmt(l.regs)} → ${fmt(l.paid)}</span></div>`).join("")}</div>
+        <span class="dim" style="font-size:12px">Clicks → registrations → paid</span></div>
+    </div>
+    ${latestBlock()}`;
+}
+function sourcesBlock(){
+  const {rows,total} = totals(); const maxPaid = Math.max(...rows.map(r=>r.paid),1);
+  const meta = links.filter(l=>l.src==="meta").reduce((a,l)=>a+l.regs,0), goog = links.filter(l=>l.src==="google").reduce((a,l)=>a+l.regs,0);
+  return `<div class="tiles num">
       <div class="tile"><span class="k">Registrations with a source</span><span class="v">${fmt(total.regs-DIRECT.regs)}</span><span class="d">${pct(total.regs-DIRECT.regs,total.regs).toFixed(0)}% of ${fmt(total.regs)}</span></div>
       <div class="tile"><span class="k">From ad clicks</span><span class="v">${fmt(meta+goog)}</span><span class="d">Meta (fbclid) ${meta} · Google (gclid) ${goog} · LinkedIn 0</span></div>
-      <div class="tile"><span class="k">From guest referrals</span><span class="v">${fmt(REFERRAL.regs)}</span><span class="d">${pct(REFERRAL.regs,total.regs).toFixed(1)}% of all · ${REFERRAL.paid} paid</span></div>
+      <div class="tile"><span class="k">Direct / none</span><span class="v">${fmt(DIRECT.regs)}</span><span class="d">No UTM, short link or referral</span></div>
     </div>
     <div class="sect">
       <div class="hd"><h3>Registrations by</h3><div class="seg" role="group" aria-label="Group by">${["source","medium","campaign","term","content","link"].map(k=>`<button type="button" data-group="${k}" aria-pressed="${state.group===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join("")}</div></div>
       <div class="tbl"><table class="num"><thead><tr><th>${state.group==="link"?"Short link":"utm_"+state.group}</th><th class="r">Unique clicks</th><th class="r">Registrations</th><th class="r">Paid</th><th class="r">Revenue</th><th class="r">Share of paid</th></tr></thead>
         <tbody>${rows.map(r=>`<tr><td>${r.direct?'<span class="muted">Direct / none</span>':`<span class="mono" style="font-size:12.5px">${esc(r.key)}</span>`}</td><td class="r">${r.clicks?fmt(r.clicks):'<span class="dim">–</span>'}</td><td class="r">${fmt(r.regs)}</td><td class="r">${fmt(r.paid)}</td><td class="r">${inr(r.paid*PRICE)}</td><td class="r"><span class="meter"><i style="width:${r.paid/maxPaid*100}%"></i></span>${pct(r.paid,total.paid).toFixed(1)}%</td></tr>`).join("")}
         <tr><td><b>Total</b></td><td class="r dim">–</td><td class="r"><b>${fmt(total.regs)}</b></td><td class="r"><b>${fmt(total.paid)}</b></td><td class="r"><b>${inr(total.paid*PRICE)}</b></td><td class="r">100%</td></tr></tbody></table></div>
-      <p class="dim" style="margin:0;font-size:12px">Unique clicks only exist for ps8.club links. Tagged traffic without a short link (like the Strava club post) still counts here.</p>
+      <p class="dim" style="margin:0;font-size:12px">Unique clicks only exist for ps8.club links. Tagged traffic without a short link (like the Strava club post) still counts here. Totals add up to every registration for this event.</p>
+    </div>
+    ${latestBlock()}`;
+}
+function linksTable(){
+  const rows = links.filter(l=>state.showArch || !l.arch).slice().sort((a,b)=>b.paid-a.paid);
+  const t = links.reduce((a,l)=>({c:a.c+l.clicks,u:a.u+l.uniq,r:a.r+l.regs,p:a.p+l.paid}),{c:0,u:0,r:0,p:0});
+  return `<div class="sect">
+    <div class="hd"><h3>Links</h3><span class="dim" style="font-size:12.5px">Click a link for its analytics</span><div class="sp"></div><label class="toggle"><input type="checkbox" id="arch" ${state.showArch?"checked":""}>Show archived</label><button class="btn btn-g btn-sm" type="button" data-goto="Campaigns">Manage links in Campaigns</button></div>
+    <div class="tbl"><table class="num"><thead><tr><th>Link</th><th class="r">Clicks</th><th class="r">Unique</th><th class="r">Registrations</th><th class="r">Paid</th><th class="r">Revenue</th><th class="r">Conversion</th></tr></thead>
+      <tbody>${rows.map(l=>`<tr class="click" data-ilink="${l.id}" tabindex="0" style="${l.arch?"opacity:.55":""}"><td><span style="display:inline-flex;gap:10px;align-items:center"><span class="av" style="width:28px;height:28px;font-size:11px;background:${src(l.src).color}" aria-hidden="true">${esc(src(l.src).label[0])}</span><span style="display:grid;gap:1px"><span class="mono" style="font-size:12.5px">${esc(shortUrl(l))}</span><span class="dim" style="font-size:12px">${esc(l.title)}${l.arch?" · archived":""}</span></span></span></td><td class="r">${fmt(l.clicks)}</td><td class="r">${fmt(l.uniq)}</td><td class="r">${fmt(l.regs)}</td><td class="r" style="color:var(--ok)">${fmt(l.paid)}</td><td class="r">${inr(l.paid*PRICE)}</td><td class="r"><span class="meter"><i style="width:${Math.min(100,pct(l.paid,l.uniq)*8)}%"></i></span>${pct(l.paid,l.uniq).toFixed(1)}%</td></tr>`).join("")}
+      <tr><td><b>All links, incl. archived</b></td><td class="r"><b>${fmt(t.c)}</b></td><td class="r"><b>${fmt(t.u)}</b></td><td class="r"><b>${fmt(t.r)}</b></td><td class="r"><b>${fmt(t.p)}</b></td><td class="r"><b>${inr(t.p*PRICE)}</b></td><td class="r"><b>${pct(t.p,t.u).toFixed(1)}%</b></td></tr></tbody></table></div>
+    <p class="dim" style="margin:0;font-size:12px">Conversion is paid ÷ unique clicks. Bots and link previews aren't counted.</p></div>`;
+}
+function referralsBlock(){
+  const {total} = totals();
+  return `<div class="tiles num">
+      <div class="tile"><span class="k">Registrations through referrals</span><span class="v">${fmt(REFERRAL.regs)}</span><span class="d">${pct(REFERRAL.regs,total.regs).toFixed(1)}% of all registrations</span></div>
+      <div class="tile"><span class="k">Paid through referrals</span><span class="v">${fmt(REFERRAL.paid)}</span><span class="d">${inr(REFERRAL.paid*PRICE)}</span></div>
+      <div class="tile"><span class="k">Guests who shared</span><span class="v">312</span><span class="d">At least one click on their link</span></div>
     </div>
     <div class="sect">
       <div class="hd"><h3>Guest referrals</h3><span class="pill okp">On for this event</span></div>
       <div class="grid2">
         <div class="tbl"><table class="num" style="min-width:420px"><thead><tr><th>Top referrers</th><th class="r">Link clicks</th><th class="r">Friends registered</th><th class="r">Friends paid</th></tr></thead>
-          <tbody>${REFERRERS.map((p,i)=>`<tr class="click" data-guest-ref="${i}"><td><span style="display:inline-flex;gap:10px;align-items:center"><span class="avs">${initials(p.name)}</span>${esc(p.name)}</span></td><td class="r">${p.clicks}</td><td class="r">${p.regs}</td><td class="r">${p.paid}</td></tr>`).join("")}</tbody></table></div>
-        <div class="card"><h3>How referrals work</h3><ul class="notes"><li>Every guest with a ticket gets <span class="mono">ps8.club/r/&lt;code&gt;</span> on the success screen, their ticket and the confirmation email.</li><li>A friend who registers through it is credited to them. Self-referrals aren't counted.</li><li>${REFERRAL.regs} registrations so far, ${REFERRAL.paid} paid. 312 guests have shared at least once.</li></ul><button class="btn btn-g btn-sm" type="button" data-act="guest" style="justify-self:start">See the guest's share view</button></div>
+          <tbody>${REFERRERS.map((p,i)=>`<tr class="click" data-guest-ref="${i}" tabindex="0"><td><span style="display:inline-flex;gap:10px;align-items:center"><span class="avs">${initials(p.name)}</span>${esc(p.name)}</span></td><td class="r">${p.clicks}</td><td class="r">${p.regs}</td><td class="r">${p.paid}</td></tr>`).join("")}</tbody></table></div>
+        <div class="card"><h3>How referrals work</h3><ul class="notes"><li>Every guest with a ticket gets <span class="mono">ps8.club/r/&lt;code&gt;</span> on the success screen, their ticket and the confirmation email.</li><li>A friend who registers through it is credited to them. Self-referrals aren't counted.</li><li>Referral registrations also show as <span class="mono">referral / guest-share</span> in Traffic sources.</li></ul><button class="btn btn-g btn-sm" type="button" data-act="guest" style="justify-self:start">See the guest's share view</button></div>
       </div>
-    </div>
-    <div class="sect">
+    </div>`;
+}
+function latestBlock(){
+  return `<div class="sect">
       <div class="hd"><h3>Latest registrations</h3><span class="dim" style="font-size:12.5px">Click a guest to see their card</span></div>
       <div class="tbl"><table><thead><tr><th>Guest</th><th>Source / medium</th><th>Campaign</th><th>Came through</th><th class="r">Status</th></tr></thead>
         <tbody>${GUESTS.map((g,i)=>`<tr class="click" data-guest="${i}" tabindex="0"><td>${esc(g.name)} <span class="dim" style="font-size:12px">· ${g.when}</span></td><td class="mono" style="font-size:12px">${g.src?esc(g.src+" / "+g.med):'<span class="dim">Direct</span>'}</td><td class="mono" style="font-size:12px">${esc(g.camp||"–")}</td><td>${g.link?`<span class="mono" style="font-size:12px">${DOMAIN}/${esc(g.link)}</span>`:g.ref?`Referred by ${esc(g.ref)}`:'<span class="dim">–</span>'}</td><td class="r"><span class="st ${g.st==="paid"?"paid":"pend"}">${g.st==="paid"?"Paid":"Payment pending"}</span></td></tr>`).join("")}</tbody></table></div>
-    </div>
-  </section>`;
+    </div>`;
 }
 function guestCard(g){
   const v = x => x ? `<code>${esc(x)}</code>` : '<span class="dim">–</span>';
@@ -704,15 +760,16 @@ function openQR(l){
   drawQR($("#qC"),"https://"+shortUrl(l)+"?qr=1");
   document.querySelectorAll("[data-qdl]").forEach(b=>b.onclick=()=>toast(`Saves ${l.slug}-qr.${b.dataset.qdl} (in the product)`));
 }
+function openInInsights(id){ state.tab="Insights"; state.view="list"; state.isub="links"; state.linkId=id; state.range="30d"; go(); window.scrollTo({top:0}); }
 function openMenu(btn,l){
   const r=btn.getBoundingClientRect();
   openLayer(`<div class="menu" role="menu" style="top:${Math.min(r.bottom+6,innerHeight-230)}px;left:${Math.max(12,r.right-180)}px">
-    <button role="menuitem" type="button" data-m="open">View analytics</button><button role="menuitem" type="button" data-m="edit">Edit</button>
+    <button role="menuitem" type="button" data-m="open">View analytics in Insights</button><button role="menuitem" type="button" data-m="edit">Edit</button>
     <button role="menuitem" type="button" data-m="dup">Duplicate</button><button role="menuitem" type="button" data-m="long">Copy full URL</button>
     <button role="menuitem" type="button" data-m="arch">${l.arch?"Restore":"Archive"}</button></div>`, true);
   $("#layer .menu").addEventListener("click", ev => { const m=ev.target.closest("[data-m]"); if(!m) return; closeLayer();
     const k=m.dataset.m;
-    if(k==="open"){ state.view="link"; state.linkId=l.id; go(); }
+    if(k==="open") openInInsights(l.id);
     if(k==="edit") openEditor(l);
     if(k==="dup") openEditor(null,{title:l.title+" (copy)",src:l.src,med:l.med,camp:l.camp,term:l.term,content:l.content,uid:l.uid,tags:[...l.tags],note:l.note});
     if(k==="long") copy(longUrl(l),"Copied full URL");
@@ -732,8 +789,11 @@ function bind(){
   v.querySelectorAll("[data-range]").forEach(b=>b.onclick=()=>{ state.range=b.dataset.range; go(); });
   v.querySelectorAll("[data-bd]").forEach(b=>b.onclick=()=>{ state.bd=b.dataset.bd; go(); });
   v.querySelectorAll("[data-group]").forEach(b=>b.onclick=()=>{ state.group=b.dataset.group; go(); });
+  v.querySelectorAll("[data-isub]").forEach(b=>b.onclick=()=>{ state.isub=b.dataset.isub; state.linkId=null; go(); });
+  v.querySelectorAll("[data-isubgo]").forEach(b=>b.onclick=()=>{ state.isub=b.dataset.isubgo; state.linkId=null; go(); });
+  v.querySelectorAll("[data-ilink]").forEach(r=>{ r.onclick=(e)=>{ e.stopPropagation(); openInInsights(+r.dataset.ilink); }; r.onkeydown=e=>{ if(e.key==="Enter") r.click(); }; });
   v.querySelectorAll("[data-guest]").forEach(r=>{ r.onclick=()=>guestCard(GUESTS[+r.dataset.guest]); r.onkeydown=e=>{ if(e.key==="Enter") r.click(); }; });
-  v.querySelectorAll("[data-guest-ref]").forEach(r=>r.onclick=()=>{ const p=REFERRERS[+r.dataset.guestRef]; guestCard(G({name:p.name,st:"paid",when:"5 days ago",src:"instagram",med:"social",camp:"founders-peak-blr",link:"fp-blr-ig-bio",landing:"instagram.com"})); });
+  v.querySelectorAll("[data-guest-ref]").forEach(r=>r.onkeydown=e=>{ if(e.key==="Enter") r.click(); }); v.querySelectorAll("[data-guest-ref]").forEach(r=>r.onclick=()=>{ const p=REFERRERS[+r.dataset.guestRef]; guestCard(G({name:p.name,st:"paid",when:"5 days ago",src:"instagram",med:"social",camp:"founders-peak-blr",link:"fp-blr-ig-bio",landing:"instagram.com"})); });
   v.onclick = ev => {
     const a = ev.target.closest("[data-act]");
     if(a){ ev.stopPropagation(); const l = links.find(x=>x.id==a.dataset.id); const act=a.dataset.act;
@@ -742,20 +802,21 @@ function bind(){
       if(act==="qr") openQR(l);
       if(act==="more") openMenu(a,l);
       if(act==="edit") openEditor(l);
-      if(act==="back"){ state.view="list"; go(); }
+      if(act==="back"){ state.linkId=null; go(); }
+      if(act==="toInsLinks"){ state.tab="Insights"; state.view="list"; state.isub="links"; state.linkId=null; go(); }
       if(act==="guest"){ state.view="guest"; go(); window.scrollTo({top:0}); }
       if(act==="copyref") copy("https://ps8.club/r/K7M2QX","Copied your link");
       if(act==="wa") toast("Opens WhatsApp with your link and a message");
       if(act==="nshare") toast("Opens the phone's share sheet");
       return; }
     const r = ev.target.closest("[data-open]");
-    if(r){ state.view="link"; state.linkId=+r.dataset.open; state.range="30d"; go(); window.scrollTo({top:0}); }
+    if(r) openInInsights(+r.dataset.open);
   };
   v.onkeydown = ev => { const r=ev.target.closest && ev.target.closest("[data-open]"); if(r && ev.target===r && (ev.key==="Enter"||ev.key===" ")){ ev.preventDefault(); r.click(); } };
 }
 
 /* ---------- Start ---------- */
-function fromHash(){ const h=(location.hash||"").slice(1); if(h==="insights"){state.tab="Insights";state.view="list";} else if(h==="guest"){state.view="guest";} else if(h==="campaigns"){state.tab="Campaigns";state.view="list";} }
+function fromHash(){ const h=(location.hash||"").slice(1); if(h.startsWith("insights")){state.tab="Insights";state.view="list";const sb=h.split("-")[1]; if(sb && ["sources","links","referrals"].includes(sb)) state.isub=sb; else state.isub="overview";} else if(h==="guest"){state.view="guest";} else if(h==="campaigns"){state.tab="Campaigns";state.view="list";} }
 fromHash(); addEventListener("hashchange",()=>{ fromHash(); go(); });
 go();
 })();
