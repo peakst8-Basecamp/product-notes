@@ -3,7 +3,7 @@
 Track every registration natively and run our own link shortener on `ps8.club`, all inside **Manage Event**. Three parts: UTM tracking with Insights, a shortener and campaign builder that matches Dub.co, and a referral link for every guest.
 
 - **Full spec:** [SPEC.md](SPEC.md) ([readable page](spec/))
-- **Prototype:** [Manage Event → Campaigns, Insights, guest share view](prototype/) (also as a [Claude artifact](https://claude.ai/artifact/7pHFSN6euY4E1k3EmpuoKn))
+- **Prototype:** [Manage Event → Overview (Links), Insights, guest share view](prototype/) (also as a [Claude artifact](https://claude.ai/artifact/7pHFSN6euY4E1k3EmpuoKn))
 - **Source request:** Founders Peak marketing, [Mattermost thread](https://mattermost.ps8.in/peakst8/pl/kuj8ojyk1fgeddf5nqz4cbnfjw) (team login needed)
 
 ## 1. Objective
@@ -13,7 +13,7 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
 > - **Dub.co is the reference.** Study what it does and how it works, then build our own version inside peakst8. No Dub subscription, and no Dub code.
 > - **Build all of it, not a pilot:** UTM tracking, the `ps8.club` shortener and campaign builder, Insights and guest referrals.
 > - **Ready to use means:**
->   - Marketing creates links in Campaigns and reads results in Insights without asking engineering
+>   - Marketing creates links in the Overview tab and reads results in the Insights tab without asking engineering
 >   - `ps8.club` runs on our own redirect, with the existing Dub links moved across
 >   - Every acceptance check in the spec passes
 >   - Founders Peak is the first event running on it
@@ -37,6 +37,11 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
    - Every registered guest gets a `ps8.club/r/<code>` link to share
    - Friends who sign up through it count for the referrer, and Insights shows the top referrers
 
+**Where it lives in Manage Event**
+
+- **Overview tab:** a new **Links** section under the event card. A Dub-style "Shorten link" bar, then the list of links with clicks, registrations and paid for each, plus Copy and QR. Creating and managing links happens here
+- **Insights tab:** all the analytics. Traffic sources, every link's analytics page with its live events, and referrals
+
 **Decision: we build it all in-house, with no paid Dub.** `ps8.club` moves from Dub to our own redirect service. Existing Dub links are imported first, so none break.
 
 ## 2. What happens, in order
@@ -46,7 +51,7 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
    - Read Dub's docs and API reference, and skim its open-source repo for the data model (reference only, see the licence note in section 5)
    - Put Luma's event insights and referrals next to it
    - Output: one research doc in the thread with **what we copy, what we change, what we drop**, plus screenshots of every Dub screen we're matching
-2. **Prototype (design).** Starts only after the research review. Turn the research into the Manage Event screens: Campaigns, the create-link modal, Insights and the guest share view. The current [prototype](prototype/) is a starting point, not the final design.
+2. **Prototype (design).** Starts only after the research review. Turn the research into the Manage Event screens: the Links section in Overview, the create-link modal, Insights and the guest share view. The current [prototype](prototype/) is a starting point, not the final design.
 3. **Review together.** Engineering and design walk through the prototype against this spec; scope for v1 is locked.
 4. **Build (engineering).** Twelve agent tasks, contracts first ([SPEC §13](SPEC.md#13-how-we-build-it-with-agentic-coding)).
 5. **Pilot on Founders Peak,** then switch on for every event.
@@ -57,7 +62,7 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
 
 - [ ] Research Dub.co with engineering: every screen, every flow, what we copy, change and drop
 - [ ] Research Luma's Insights and referral screens
-- [ ] Campaigns: links list and create-link modal (UTM builder, slug, QR)
+- [ ] Overview → Links: shorten bar, links list and create-link modal (UTM builder with templates, slug, folder, QR design, link preview)
 - [ ] Insights: traffic sources, link analytics, referrals (all analytics live here)
 - [ ] Guest card attribution block and the guest share view
 - [ ] Empty states, phone and desktop
@@ -93,14 +98,15 @@ Sources: [Event insights](https://help.luma.com/p/event-insights), [Event referr
 
 ## 5. Dub vs us: parity
 
-Dub's feature list comes from its open-source data model and product. **Dub is AGPL-3.0, so we use it only as a reference and copy no code** (see [SPEC §14](SPEC.md#14-licence-note-dub-is-agpl-30)).
+Dub's feature list comes from its product page ([dub.co/links](https://dub.co/links), read from a Nov 2026 web archive copy, because dub.co doesn't load on our office network) and its open-source data model. **Dub is AGPL-3.0, so we use it only as a reference and copy no code** (see [SPEC §14](SPEC.md#14-licence-note-dub-is-agpl-30)).
 
 | Dub feature | peakst8 | When |
 |---|---|---|
 | Custom domain and slug, random slug | `ps8.club/<slug>` | v1 |
 | UTM builder | Google's six fields, with a live preview | v1 |
-| Saved UTM templates | | Later |
-| QR codes | PNG and SVG; scans counted separately | v1 (logo and colours later) |
+| Saved UTM templates | Template picker in the UTM builder, plus "Save as template" | v1 |
+| Referral parameter (`ref`) in the UTM builder | Same | v1 |
+| QR codes, with logo and colours | PNG and SVG, three colours, peakst8 logo in the centre; scans counted separately | v1 (custom logo upload later) |
 | Click analytics: time, country, device, browser, OS, referrer | Same, plus link vs QR | v1 (city later) |
 | Unique clicks, bot filtering | Same | v1 |
 | Query parameters passed to the destination | Same | v1 |
@@ -108,15 +114,21 @@ Dub's feature list comes from its open-source data model and product. **Dub is A
 | Password protection | Same | v1 |
 | Tags with colours, search, filters, archive | Same | v1 |
 | Comments on a link | Note field | v1 |
-| Folders | Each event is a folder | Custom folders later |
+| Folders | Each event is a folder, plus a folder per event series | v1 (custom folders later) |
 | Device targeting (iOS/Android) | | Later |
 | Geo targeting | | Later |
-| Custom link previews (OG image, title) | | Later |
+| Custom link previews (OG image, title, description) | Same; defaults to the event's title and poster | v1 |
 | Link cloaking | | Not planned |
 | A/B test destinations | | Later |
 | Bulk create from CSV; import from other shorteners | Dub import for our own links | v1 (one-off); bulk later |
 | API and webhooks for links | Host API | v1; `link.clicked` webhook later |
 | Conversion tracking (leads, sales) | **Built in:** registrations, paid and revenue from our own data | v1 |
+| Real-time events stream (clicks, leads, sales) | Clicks, registrations and payments for each link, live | v1 |
+| Detailed geo data (cities, regions) | Country in v1 | Later |
+| Deep links into iOS and Android apps | | Later |
+| Bulk create, update and delete; upsert; links count API | | Later |
+| Shared analytics dashboards, custom reports | | Later |
+| Integrations (Segment, GTM) | | Later |
 | Public stats page per link | | Later |
 
 **Where we beat both:** every link and every source goes all the way to registrations, paid entries and revenue. That needs no tracking code, because the registrations are ours.
@@ -124,7 +136,7 @@ Dub's feature list comes from its open-source data model and product. **Dub is A
 ## 6. How it works (short)
 
 1. **Host creates a link**
-   - Manage Event → Campaigns → Create link
+   - Manage Event → Overview → Links → Shorten link (or Create link)
    - Fill in the UTMs and a slug, then copy the link or the QR code
 2. **Someone clicks**
    - `ps8.club/<slug>` redirects within milliseconds and passes on every parameter
@@ -136,7 +148,7 @@ Dub's feature list comes from its open-source data model and product. **Dub is A
    - **Traffic sources:** registrations, paid and revenue by source, medium, campaign, term and content
    - **Links:** clicks → registrations → paid for each link, and each link's analytics page
    - **Referrals:** referral count and top referrers
-   - The guest card shows the full attribution. Campaigns is for creating and managing links
+   - The guest card shows the full attribution. The Links section in Overview is for creating and managing links
 
 Data model, APIs, redirect rules, metric definitions, privacy and acceptance criteria are all in [SPEC.md](SPEC.md).
 

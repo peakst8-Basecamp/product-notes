@@ -15,7 +15,7 @@ Product note and comparison tables: [README](README.md) · Prototype: [prototype
 > - **Dub.co is the reference.** Study what it does and how it works, then build our own version inside peakst8. No Dub subscription, and no Dub code.
 > - **Build all of it, not a pilot:** UTM tracking, the `ps8.club` shortener and campaign builder, Insights and guest referrals.
 > - **Ready to use means:**
->   - Marketing creates links in Campaigns and reads results in Insights without asking engineering
+>   - Marketing creates links in the Overview tab and reads results in the Insights tab without asking engineering
 >   - `ps8.club` runs on our own redirect, with the existing Dub links moved across
 >   - Every acceptance check in the spec passes
 >   - Founders Peak is the first event running on it
@@ -55,16 +55,18 @@ Product note and comparison tables: [README](README.md) · Prototype: [prototype
 | Embedded ticketing: forward UTMs and click IDs, plus a `data-ps8-utm-source` attribute | ✓ | |
 | Short links on `ps8.club`: custom or random slug | ✓ | |
 | Campaign builder: Google's six UTM fields with a live URL preview | ✓ | |
-| QR code (PNG and SVG), QR scans tracked separately | ✓ | Logo and colours |
+| QR code (PNG and SVG) with colours and the peakst8 logo, QR scans tracked separately | ✓ | Custom logo upload |
 | Click analytics: over time, country, device, browser, OS, referrer, link vs QR | ✓ | City, region |
 | Unique clicks, bot filtering | ✓ | |
 | Expiry with fallback URL, password, disable | ✓ | |
 | Tags (with colour), search, filters, archive | ✓ | |
 | Every query parameter on the short link passed through to the destination | ✓ | |
 | Notes on a link | ✓ | |
-| Saved UTM templates | | ✓ |
-| Folders | Each event is a folder | Custom folders |
-| Device targeting (iOS/Android), geo targeting, custom link preview (OG), A/B destinations, bulk CSV create | | ✓ |
+| Saved UTM templates, `ref` parameter | ✓ | |
+| Custom link preview (title, description, image; defaults to the event) | ✓ | |
+| Live events stream per link (clicks, registrations, payments) | ✓ | |
+| Folders | Each event is a folder, plus one per event series | Custom folders |
+| Device targeting (iOS/Android), geo targeting, A/B destinations, deep links, bulk create/update/delete, shared dashboards | | ✓ |
 | Links not tied to an event (club or admin links) | Admin only | Clubs |
 | Import of existing Dub links on `ps8.club` | ✓ (one-off script) | |
 | Guest referral link per registration, shown after registering, in the email and on the ticket | ✓ | |
@@ -102,8 +104,10 @@ Product note and comparison tables: [README](README.md) · Prototype: [prototype
 
 All screens are in Manage Event unless noted. The links screens follow Dub's layout and interaction patterns, in peakst8's own design (see licence note in §14).
 
-### 4.1 Campaigns: links list
+### 4.1 Overview: Links section
 
+- **Where:** the Overview tab, under the event card. This is where hosts create and manage links. All analytics are in Insights (§4.3, §4.4)
+- **Shorten bar** (as on dub.co/links): "Destination URL" filled in with the event link, then **Shorten link**, which opens the create modal
 - **Shows:** a row per link with the short link, an arrow to the destination, tags, title or note, created date and creator. On the right: **clicks**, **registrations** and **paid**
 - **Top bar:** search (slug, title, destination, tag), filters (tag, source, medium, created by, has expiry or password), sort (created, clicks, registrations, paid), **Create link**
 - **Row actions:** Copy, QR, Edit, Duplicate, Archive, Disable (admin), Delete (only if the link has 0 clicks)
@@ -116,11 +120,15 @@ All screens are in Manage Event unless noted. The links screens follow Dub's lay
 - **Left column:**
   - Destination URL, filled in with the event link and editable within the allowlist
   - Short link: `ps8.club/` plus a slug. A random 7-character slug is suggested; regenerate or type your own; live availability check
+  - Folder: this event (default) or the event series
   - Tags: pick one or create one with a colour
   - Note (only the team sees it)
-- **UTM builder** (Google's fields): source (required for campaign links, with quick picks), medium, campaign, term, content, `utm_id`. Fields already in the destination are parsed into the builder
-- **Right column:** QR preview with PNG and SVG download; a live **full URL** with Copy; a live **short link** with Copy
-- **Options:** expiry date and time plus an "after expiry, go to" URL; password; comments
+- **UTM builder** (Google's fields plus Dub's): template picker, source (required for campaign links, with quick picks), medium, campaign, term, content, `utm_id`, `ref`. **Save as template** stores the set for the club. Fields already in the destination are parsed into the builder
+- **Right column, two tabs:**
+  - **QR code:** live preview, three colours, peakst8 logo in the centre (on/off), PNG and SVG download
+  - **Link preview:** title, description and image shown on WhatsApp, Instagram and LinkedIn. Defaults to the event's title and poster
+  - Below both: a live **short link** and **full URL**, each with Copy
+- **Options:** expiry date and time plus an "after expiry, go to" URL; password; comments. Device targeting, geo targeting and A/B test are shown greyed out with a "Later" label
 - **Actions:** Create link / Save changes; Cancel
 - **Validation:**
   - Slug: 3 to 40 characters, `a-z 0-9 -`, not reserved, not taken
@@ -132,12 +140,13 @@ All screens are in Manage Event unless noted. The links screens follow Dub's lay
 
 ### 4.3 Insights: link analytics
 
-- **Where:** Manage Event → **Insights → Links**. Clicking a link's numbers in Campaigns opens it here. Campaigns is for creating and managing links; every chart lives in Insights
+- **Where:** Manage Event → **Insights → Links**. Clicking a link's numbers in the Overview Links section opens it here. Overview is for creating and managing links; every chart lives in Insights
 
 - **Header:** short link, destination, Copy, QR, Edit, date range (24h, 7d, 30d, 90d, all)
 - **Funnel:** clicks → unique clicks → registrations → paid → revenue, with conversion
 - **Chart:** clicks over time (unique and total), with registrations overlaid
 - **Breakdowns** (tabs, each a ranked bar list): countries, devices, browsers, OS, referrers, link vs QR
+- **Events stream** (as in Dub): live list of clicks, registrations and payments for this link, with time, event, device and country
 - **Registrations list:** latest guests through this link, with status, linking to the guest card
 - **Empty state:** "No clicks yet. Share the link to start counting."
 
@@ -195,6 +204,13 @@ model ShortLink {
   utmTerm         String?
   utmContent      String?
   utmId           String?
+  utmRef          String?                      // `ref`, as in Dub
+  folderId        String?   @db.Uuid           // null = the event's own folder
+  previewTitle    String?                      // custom link preview; null = event title
+  previewDescription String?
+  previewImageUrl String?                      // null = event poster
+  qrColor         String    @default("#0b0b0e")
+  qrLogo          Boolean   @default(true)
   expiresAt       DateTime?
   expiredUrl      String?
   passwordHash    String?                      // bcrypt
@@ -213,6 +229,32 @@ model ShortLink {
   @@unique([domain, slug])
   @@index([eventId, isArchived, createdAt])
   @@map("short_link")
+}
+
+model UtmTemplate {
+  id          String   @id @default(uuid()) @db.Uuid
+  clubId      String
+  name        String                         // "Instagram organic"
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  utmTerm     String?
+  utmContent  String?
+  utmRef      String?
+  createdAt   DateTime @default(now())
+
+  @@unique([clubId, name])
+  @@map("utm_template")
+}
+
+model ShortLinkFolder {
+  id        String   @id @default(uuid()) @db.Uuid
+  clubId    String
+  seriesId  String?                          // folder for an event series
+  name      String
+  createdAt DateTime @default(now())
+
+  @@map("short_link_folder")
 }
 
 model ShortLinkTag {
@@ -297,12 +339,15 @@ Host routes use `requiredRBAC(['HOST'])` plus the event-host check that Manage E
 | Method | Route | Request | Response |
 |---|---|---|---|
 | `GET` | `/event/:id/links` | `?search&tagIds&source&archived&sort&page` | `{ items: [{ id, shortUrl, slug, destinationUrl, title, tags, utm, clickCount, uniqueClickCount, registrations, paid, revenue, expiresAt, hasPassword, isArchived, createdAt, createdBy }], total }` |
-| `POST` | `/event/:id/links` | `{ destinationUrl?, slug?, title?, note?, utm: { source, medium?, campaign?, term?, content?, id? }, tagIds?, expiresAt?, expiredUrl?, password? }` | `201 { link }`. `409` if the slug is taken. `422` with field errors |
+| `POST` | `/event/:id/links` | `{ destinationUrl?, slug?, title?, note?, utm: { source, medium?, campaign?, term?, content?, id?, ref? }, tagIds?, folderId?, preview?: { title, description, imageUrl }, qr?: { color, logo }, expiresAt?, expiredUrl?, password? }` | `201 { link }`. `409` if the slug is taken. `422` with field errors |
 | `PATCH` | `/event/:id/links/:linkId` | any create field except `slug` once clicked; `isArchived?` | `{ link }` |
 | `DELETE` | `/event/:id/links/:linkId` | | `204`. `409` if the link has clicks (archive it instead) |
 | `GET` | `/links/slug-available?slug=` | | `{ available, reason?, suggestion? }` |
 | `GET` | `/event/:id/links/:linkId/analytics` | `?interval=24h\|7d\|30d\|90d\|all&groupBy=timeseries\|country\|device\|browser\|os\|referrer\|trigger` | `{ totals: { clicks, uniqueClicks, registrations, paid, revenue }, rows: [{ key, clicks, uniqueClicks }] }` |
 | `GET` | `/event/:id/link-tags` / `POST` same | `{ name, color }` | `{ tags }` / `{ tag }` |
+| `GET` | `/event/:id/links/:linkId/events` | `?limit=50&before` | `{ items: [{ at, type: click\|registration\|paid, device, browser, country, trigger, registrationId? }] }` |
+| `GET` | `/club/:clubId/utm-templates` / `POST` same | `{ name, utm }` | `{ templates }` / `{ template }` |
+| `GET` | `/club/:clubId/link-folders` / `POST` same | `{ name, seriesId? }` | `{ folders }` / `{ folder }` |
 | `POST` | `/admin/links` / `PATCH /admin/links/:id` | same as host, any destination, plus `disabled` | `{ link }` |
 
 ### 6.2 Attribution and Insights
@@ -517,7 +562,7 @@ Small, independent tasks, each with a written spec, tests and clear dependencies
 | T6 | UTM capture and registration fields | Cookie module, payload builder fallback, backend DTO and repository writes, squad inheritance, embed SDK forwarding | §11 UTM tracking checks as Playwright and API tests | T0, T1 | Agent, H4 review |
 | T7 | Insights queries | `/analytics/:id/sources` and `/referrals`; PostHog visits if cheap | Group totals equal event totals; paid and revenue match payments | T1, T6 | Agent |
 | T8 | Exports and API reads | CSV and Sheet columns; `attribution` on registration reads | Export snapshot tests | T6 | Agent |
-| T9 | Campaigns UI | §4.1 and §4.2 on mocked T0 contracts, then wired | Component tests; manual review against the prototype | T0 (mocks), then T3, T4, T5 | Agent |
+| T9 | Links UI (Overview tab) | §4.1 and §4.2 on mocked T0 contracts, then wired | Component tests; manual review against the prototype | T0 (mocks), then T3, T4, T5 | Agent |
 | T10 | Insights UI and guest card | §4.3, §4.4 and §4.5 (Insights tabs: Overview, Traffic sources, Links, Referrals) | Component tests; totals render as the API returns them | T7 | Agent |
 | T11 | Referral links | Code on ticketing, `/r/:code` redirect, attribution, §4.6 share view and email line, toggle | §11 referral checks | T2, T6 | Agent |
 | T12 | Dub import | Script that reads a Dub CSV export and creates matching `ShortLink` rows | Every imported slug resolves to the same destination | T1, T4 | Agent, H2 |
