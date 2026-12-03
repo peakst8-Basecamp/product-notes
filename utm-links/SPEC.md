@@ -102,7 +102,11 @@ Product note and comparison tables: [README](README.md) · Prototype: [prototype
 
 ## 4. Screens
 
-All screens are in Manage Event unless noted. The links screens follow Dub's layout and interaction patterns, in peakst8's own design (see licence note in §14).
+All screens are in Manage Event unless noted.
+
+> **These screen descriptions and the prototype are indicative, not final designs.** Build the real screens with the **peakst8 design system**, matching the best in the industry for each flow: **Dub.co** for links, **Luma** for event insights and referrals, and **Google's Campaign URL Builder** for UTMs. Don't copy Dub's code or assets (see §14).
+
+What already exists in our code (UTM fields on registration, the share modal's UTM links, festival coupon referrals) is listed in the [product note, section 3](README.md#3-what-already-exists-in-our-code).
 
 ### 4.1 Overview: Links section
 
