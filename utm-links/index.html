@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>peakst8 Campaigns, Links and Referrals</title>
+<meta name="description" content="peakst8 Campaigns, Links and Referrals: native UTM tracking with Insights, our own ps8.club link shortener at Dub parity, and per-guest referral links, all inside Manage Event.">
+<link rel="canonical" href="https://peakst8-basecamp.github.io/product-notes/utm-links/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Figtree:wght@400;600;700;800&family=Chivo+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b0c;--ink-2:#505157;--ink-3:#8b8c92;--fill:#f4f4f5;--line:#e7e7ea;--signal:#ff5148;
+--serif:"Newsreader",Georgia,serif;--sans:"Figtree",system-ui,-apple-system,sans-serif;--mono:"Chivo Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.pg{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:24px 96px}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wm{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.hero{text-align:center;padding-block:64px 16px;display:grid;gap:20px;justify-items:center}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,6.6vw,76px);line-height:1;letter-spacing:-.025em;margin:0;max-width:16ch;text-wrap:balance}
+.hero p b{color:var(--ink)}
+.hero p{margin:0;max-width:60ch;color:var(--ink-2);font-size:17px;line-height:1.5;text-wrap:pretty}
+.facts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.facts span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:7px 11px}
+nav.toc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding-top:8px}
+nav.toc a{font-size:13.5px;font-weight:600;color:var(--ink-2);text-decoration:none;background:var(--fill);border-radius:999px;padding:8px 14px}
+nav.toc a:hover{color:var(--ink)}
+
+
+.pr{max-width:820px;margin:0 auto;display:grid;gap:16px;padding-top:24px}
+.pr h2{margin:40px 0 0;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.015em;scroll-margin-top:16px}
+.pr h3{margin:8px 0 0;font-size:16px;font-weight:700}
+.pr p,.pr li{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.pr strong{color:var(--ink)}
+.pr a{color:var(--ink)}
+.pr ul,.pr ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.pr ul ul{margin-top:6px}
+.pr li.task{list-style:none;margin-left:-20px;position:relative;padding-left:26px}
+.pr li.task input{position:absolute;left:0;top:5px;margin:0;width:16px;height:16px;accent-color:var(--ink)}
+.pr pre{margin:0;padding:16px;border-radius:16px;background:var(--fill);white-space:pre-wrap;font:14px/1.55 var(--sans);color:var(--ink)}
+.pr code{font-family:var(--mono);font-size:12.5px;background:var(--fill);border-radius:6px;padding:1px 5px}
+.pr pre code{background:none;padding:0;font:inherit}
+.pr img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line);margin:4px 0}
+.pr table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.tbl{overflow-x:auto;border-radius:22px;background:var(--fill)}
+.tbl table{min-width:620px}
+.pr th{text-align:left;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding:16px 16px 10px}
+.pr td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.pr td:first-child{color:var(--ink);font-weight:700}
+.note{font-size:13.5px;color:var(--ink-3)}
+.edit{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:14px;color:var(--ink);background:var(--fill);border-radius:999px;padding:8px 14px;text-decoration:none;justify-self:start}
+footer{margin-top:64px;text-align:center;color:var(--ink-3);font-size:13px;line-height:1.6}
+footer a{color:var(--ink-2)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="pg">
+<header class="top"><a class="wm" href="../">peakst8</a><span class="lbl">Product note · 3 Dec 2026</span></header>
+
+<main>
+<section class="hero">
+  <span class="lbl">peakst8 Campaigns, Links and Referrals</span>
+  <h1>Know where every registration came from.</h1>
+  <p>Three parts in <b>Manage Event</b>: every UTM and ad click ID stored on the registration and shown in Insights; our own <b>ps8.club</b> shortener and campaign builder, at Dub parity; and a referral link for every guest. Every link goes all the way to registrations and paid entries.</p>
+  <div class="facts"><span>Build · Jijin</span><span>Design · TBD</span><span>In-house · no paid Dub</span><span>About 3 weeks with agents</span></div>
+  <nav class="toc" aria-label="Sections"><a href="#1-objective">Objective</a><a href="#2-luma-vs-us">Luma vs us</a><a href="#3-dub-vs-us-parity">Dub parity</a><a href="#4-how-it-works-short">How it works</a><a href="#5-how-we-build-it">How we build it</a><a href="#6-who-does-what">Who does what</a><a href="#7-open-questions">Open questions</a><a href="spec/" style="background:var(--ink);color:#fff">Full spec →</a><a href="prototype/" style="background:var(--ink);color:#fff">Prototype →</a></nav>
+</section>
+
+<article class="pr" id="note">
+  <p class="note" id="loading">Loading the note…</p>
+</article>
+<div class="pr" style="padding-top:32px">
+  <a class="edit" href="https://github.com/peakst8-Basecamp/product-notes/edit/main/utm-links/README.md">✏️ Edit this note on GitHub</a>
+  <p class="note">This page renders <a href="https://github.com/peakst8-Basecamp/product-notes/blob/main/utm-links/README.md">utm-links/README.md</a>. Edit that file and this page updates. Ticks here aren't saved.</p>
+</div>
+</main>
+
+<footer>peakst8 · <a href="../">All product notes</a> · <a href="https://github.com/peakst8-Basecamp/product-notes/tree/main/utm-links">Source</a></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+(async () => {
+  const el = document.getElementById("note");
+  try {
+    const md = await (await fetch("README.md", {cache:"no-cache"})).text();
+    // The hero above already carries the title, the summary and the links.
+    const body = md.split(/\n(?=## )/).filter((s, i) => i > 0).join("\n");
+    el.innerHTML = marked.parse(body, {gfm:true});
+    el.querySelectorAll("h2").forEach(h => h.id = h.textContent.toLowerCase().replace(/[^a-z0-9 -]/g,"").trim().replace(/ /g,"-"));
+    el.querySelectorAll("table").forEach(t => { const w = document.createElement("div"); w.className = "tbl"; t.replaceWith(w); w.append(t); });
+    el.querySelectorAll('li input[type="checkbox"]').forEach(c => c.closest("li").classList.add("task"));
+    el.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  } catch (e) {
+    el.innerHTML = '<p class="note">The note didn\'t load. Read it on <a href="https://github.com/peakst8-Basecamp/product-notes/blob/main/utm-links/README.md">GitHub</a>.</p>';
+  }
+})();
+</script>
+</body>
+</html>

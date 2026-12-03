@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Campaigns · Manage Event</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: peakst8 Manage Event admin (dark). Tabs: Campaigns (Dub-style link list, create modal, link analytics), Insights (sources, ad clicks, referrals, guest card), plus a guest share view in a phone frame. */
+:root{
+  color-scheme:dark;
+  --bg:#0c0c0e; --panel:#151518; --raise:#1c1c20; --raise-2:#24242a; --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --fg:#f4f4f6; --fg-2:#a6a6ae; --fg-3:#6c6c75;
+  --accent:#ec4a2b; --accent-2:#ff8a66; --ok:#3ccf8e; --ok-soft:rgba(60,207,142,.13); --warn:#f2b84b;
+  --sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 80px;display:grid;gap:20px}
+.mono{font-family:var(--mono)} .num{font-variant-numeric:tabular-nums}
+.muted{color:var(--fg-2)} .dim{color:var(--fg-3)}
+
+.banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--fg-2);background:var(--raise);border-radius:10px;padding:8px 12px}
+.banner b{color:var(--fg);font-weight:600}
+.banner .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn)}
+.ev{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ev .art{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#ec4a2b,#8a2412);display:grid;place-items:center;font-weight:800;font-size:18px}
+.ev h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.ev p{margin:2px 0 0;color:var(--fg-2);font-size:13.5px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 14px;border-radius:9px;border:0;font-weight:600;font-size:13.5px;white-space:nowrap}
+.btn-p{background:var(--fg);color:#0c0c0e} .btn-p:hover{background:#fff}
+.btn-g{background:transparent;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--fg)} .btn-g:hover{background:rgba(255,255,255,.05)}
+.btn-sm{height:30px;padding:0 10px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ic{width:30px;height:30px;border-radius:8px;border:0;background:transparent;display:inline-grid;place-items:center;color:var(--fg-2);flex:none}
+.ic:hover{color:var(--fg);background:var(--raise-2)}
+.ic svg{width:16px;height:16px}
+
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;padding:10px 12px 12px;color:var(--fg-3);font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:6px;align-items:center}
+.tabs button:hover{color:var(--fg-2)}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.new{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:2px 6px}
+
+.head{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.head h2{margin:0;font-size:19px;font-weight:700}
+.head p{margin:4px 0 0;color:var(--fg-2);font-size:13.5px;max-width:62ch}
+.sp{flex:1}
+.k2{font-size:11px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden}
+.sum div{background:var(--panel);padding:14px 16px;display:grid;gap:4px;min-width:0}
+.sum .k{font-size:12px;color:var(--fg-3)} .sum .v{font-size:23px;font-weight:700;letter-spacing:-.02em} .sum .d{font-size:12px;color:var(--fg-2)}
+
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;height:38px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--line-2);padding:0 10px;min-width:0;flex:1 1 200px;max-width:320px;color:var(--fg-3)}
+.search input{border:0;background:none;flex:1;min-width:0;height:100%;color:var(--fg)}
+.search input:focus{outline:none}
+.sel{height:38px;border-radius:9px;border:0;box-shadow:inset 0 0 0 1px var(--line-2);background:var(--bg);padding:0 10px;color:var(--fg-2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:28px;padding:0 10px;border-radius:999px;border:0;background:var(--raise);color:var(--fg-2);font-size:12.5px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--fg);color:#0c0c0e}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.toggle{display:flex;gap:8px;align-items:center;color:var(--fg-2);font-size:13px}
+.toggle input{accent-color:var(--accent);width:16px;height:16px}
+
+/* Dub-style link list */
+.list{background:var(--panel);border-radius:var(--r);overflow:hidden}
+.lrow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.lrow:last-child{border-bottom:0}
+.lrow:hover{background:rgba(255,255,255,.025)}
+.lrow.arch{opacity:.55}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#0c0c0e;flex:none}
+.lmain{display:grid;gap:3px;min-width:0}
+.l1{display:flex;gap:6px;align-items:center;min-width:0;flex-wrap:wrap}
+.l1 .s{font-weight:600;font-size:14.5px;white-space:nowrap}
+.l1 .ic{width:24px;height:24px}
+.l1 .ic svg{width:13px;height:13px}
+.l2{display:flex;gap:6px;align-items:center;color:var(--fg-3);font-size:12.5px;min-width:0}
+.l2 .u{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-family:var(--mono);font-size:11.5px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:500;background:var(--raise);color:var(--fg-2);white-space:nowrap}
+.pill.tag{color:var(--fg)} .pill.warn{color:var(--warn)} .pill.okp{color:var(--ok)}
+.stats{display:flex;gap:6px;align-items:center}
+.stat{display:grid;justify-items:end;gap:1px;min-width:62px;padding:4px 8px;border-radius:8px;background:var(--raise)}
+.stat b{font-size:13.5px} .stat span{font-size:10.5px;color:var(--fg-3)}
+.stat.paid b{color:var(--ok)}
+
+.empty{background:var(--panel);border-radius:var(--r);padding:36px 24px;text-align:center;color:var(--fg-2);display:grid;gap:10px;justify-items:center}
+.empty b{color:var(--fg);font-size:16px}
+
+/* Analytics page */
+.back{display:inline-flex;gap:6px;align-items:center;color:var(--fg-2);background:none;border:0;padding:0;font-size:13px;justify-self:start}
+.back:hover{color:var(--fg)}
+.lhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lhead .s{font-size:20px;font-weight:700}
+.funnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden}
+.funnel div{background:var(--panel);padding:12px 14px;display:grid;gap:3px;min-width:0}
+.funnel .k{font-size:12px;color:var(--fg-3)} .funnel .v{font-size:21px;font-weight:700} .funnel .d{font-size:11.5px;color:var(--fg-2)}
+.card{background:var(--panel);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0;align-content:start}
+.card h3{margin:0;font-size:14px;font-weight:600}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--fg-2)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.seg{display:inline-flex;background:var(--raise);border-radius:9px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--fg-2);height:28px;padding:0 10px;border-radius:7px;font-size:12.5px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--raise-2);color:var(--fg)}
+.bars{display:grid;gap:6px}
+.bar{position:relative;display:flex;justify-content:space-between;align-items:center;height:32px;padding:0 10px;font-size:13px;border-radius:7px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:rgba(236,74,43,.16);border-radius:7px}
+.bar span,.bar b{position:relative}
+.bar b{font-weight:600}
+.regs div{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.regs div:last-child{border-bottom:0}
+.avs{width:28px;height:28px;border-radius:50%;background:var(--raise-2);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--fg-2);flex:none}
+.st{margin-left:auto;font-size:11.5px;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.st.paid{background:var(--ok-soft);color:var(--ok)} .st.pend{background:rgba(242,184,75,.12);color:var(--warn)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:9px 12px;font-size:13px}
+.kv span{color:var(--fg-3)} .kv code{font-family:var(--mono);font-size:12px;word-break:break-all;color:var(--fg)}
+
+/* Tables (Insights) */
+.tbl{background:var(--panel);border-radius:var(--r);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th{text-align:left;font-weight:500;font-size:12px;color:var(--fg-3);padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th.r,td.r{text-align:right}
+tbody tr.click{cursor:pointer} tbody tr.click:hover td{background:rgba(255,255,255,.025)}
+.meter{display:inline-block;width:60px;height:5px;border-radius:5px;background:var(--raise-2);overflow:hidden;vertical-align:middle;margin-right:8px}
+.meter i{display:block;height:100%;background:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{background:var(--panel);border-radius:var(--r);padding:14px 16px;display:grid;gap:4px}
+.tile .k{font-size:12px;color:var(--fg-3)} .tile .v{font-size:22px;font-weight:700} .tile .d{font-size:12px;color:var(--fg-2)}
+.sect{display:grid;gap:12px}
+.sect > .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sect > .hd h3{margin:0;font-size:16px;font-weight:700}
+
+/* Overlay layer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:20}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(940px,calc(100% - 24px));max-height:calc(100% - 32px);background:var(--panel);border-radius:16px;z-index:21;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.mh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.mh h3{margin:0;font-size:16px;font-weight:700;flex:1}
+.mb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);overflow-y:auto;flex:1}
+.mb .lc{padding:20px;display:grid;gap:16px;align-content:start;border-right:1px solid var(--line)}
+.mb .rc{padding:20px;display:grid;gap:16px;align-content:start;background:rgba(255,255,255,.015)}
+.mf{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+.f{display:grid;gap:6px;min-width:0}
+.f label,.f .lb{font-size:12.5px;font-weight:500;color:var(--fg-2);display:flex;gap:6px;align-items:center}
+.f .hint{font-size:11.5px;color:var(--fg-3)}
+.in{height:40px;border-radius:9px;border:0;box-shadow:inset 0 0 0 1px var(--line-2);background:rgba(255,255,255,.03);padding:0 11px;width:100%;min-width:0}
+.in:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--fg)}
+textarea.in{height:64px;padding:10px 11px;resize:vertical}
+.pre{display:flex;align-items:center;border-radius:9px;box-shadow:inset 0 0 0 1px var(--line-2);background:rgba(255,255,255,.03);overflow:hidden}
+.pre:focus-within{box-shadow:inset 0 0 0 1.5px var(--fg)}
+.pre .dom{padding:0 10px;height:40px;display:grid;place-items:center;color:var(--fg-2);font-family:var(--mono);font-size:12.5px;background:var(--raise);border-right:1px solid var(--line)}
+.pre input{border:0;background:none;height:40px;flex:1;min-width:0;padding:0 10px;font-family:var(--mono);font-size:12.5px}
+.pre input:focus{outline:none}
+.pre .ic{margin-right:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.picks{display:flex;gap:6px;flex-wrap:wrap}
+.pick{height:28px;padding:0 10px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line-2);background:none;color:var(--fg-2);font-size:12.5px}
+.pick[aria-pressed="true"]{background:var(--fg);color:#0c0c0e;box-shadow:none}
+.status{font-size:11.5px} .status.ok{color:var(--ok)} .status.bad{color:var(--accent)}
+.req{font-size:10.5px;color:var(--accent)} .opt{font-size:10.5px;color:var(--fg-3)}
+details.box{background:var(--raise);border-radius:10px}
+details.box summary{list-style:none;cursor:pointer;padding:11px 12px;font-weight:600;font-size:13px;display:flex;gap:8px;align-items:center}
+details.box summary::-webkit-details-marker{display:none}
+details.box summary::after{content:"+";margin-left:auto;color:var(--fg-3);font-weight:400}
+details.box[open] summary::after{content:"–"}
+details.box .in2{padding:0 12px 12px;display:grid;gap:10px}
+.optrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--raise);border-radius:10px}
+.optrow > div{display:grid;gap:2px}
+.optrow b{font-size:13px;font-weight:600} .optrow span{font-size:11.5px;color:var(--fg-3)}
+.sw{appearance:none;-webkit-appearance:none;width:34px;height:20px;border-radius:999px;background:var(--raise-2);position:relative;cursor:pointer;flex:none;margin:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--fg-3);transition:left .15s}
+.sw:checked{background:var(--accent)} .sw:checked::after{left:17px;background:#fff}
+.qr{background:#fff;border-radius:12px;padding:12px;width:180px;max-width:100%;justify-self:center}
+.qr canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.prev{display:grid;gap:6px}
+.pv{display:flex;gap:8px;align-items:start;background:var(--raise);border-radius:9px;padding:10px}
+.pv .t{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;word-break:break-all;line-height:1.5;color:var(--fg-2)}
+.pv .t.big{font-size:14px;color:var(--fg);font-weight:500}
+.pv .t em{font-style:normal;color:var(--accent-2)}
+.tagpick{display:flex;gap:6px;flex-wrap:wrap}
+.tagpick button{height:28px;padding:0 10px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line-2);background:none;color:var(--fg-2);font-size:12.5px;display:inline-flex;gap:6px;align-items:center}
+.tagpick button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--fg);color:var(--fg)}
+
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);z-index:21;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.5);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-size:16px;font-weight:700;flex:1}
+.db{padding:20px;display:grid;gap:18px;overflow-y:auto;flex:1;align-content:start}
+.small{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,calc(100% - 32px));background:var(--panel);border-radius:16px;z-index:22;padding:20px;display:grid;gap:14px;justify-items:center;text-align:center}
+.small h3{margin:0;font-size:16px}
+.small .btns{display:flex;gap:8px;width:100%} .small .btns .btn{flex:1}
+.menu{position:fixed;z-index:23;background:var(--raise);border-radius:10px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.5);min-width:170px}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;border-radius:7px;font-size:13.5px}
+.menu button:hover{background:rgba(255,255,255,.06)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:#0c0c0e;font-weight:600;padding:10px 16px;border-radius:10px;z-index:40;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100% - 32px);text-align:center}
+
+/* Guest share view */
+.gwrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.phone{background:#000;border-radius:38px;padding:12px;box-shadow:0 0 0 1px var(--line-2),0 30px 60px rgba(0,0,0,.5);max-width:100%}
+.screen{background:#101013;border-radius:28px;overflow:hidden;min-height:640px;display:grid;align-content:start}
+.sbar{display:flex;justify-content:space-between;padding:12px 22px 6px;font-size:12px;font-weight:600}
+.ok-hero{padding:22px 22px 18px;text-align:center;display:grid;gap:8px;justify-items:center}
+.ok-hero .tick{width:54px;height:54px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.ok-hero h4{margin:0;font-size:22px;font-weight:700}
+.ok-hero p{margin:0;color:var(--fg-2);font-size:13.5px}
+.ticket{margin:0 16px;background:var(--raise);border-radius:16px;padding:14px;display:grid;gap:4px}
+.ticket b{font-size:15px} .ticket span{font-size:12.5px;color:var(--fg-2)}
+.crew{margin:14px 16px 18px;border-radius:18px;padding:16px;background:linear-gradient(160deg,rgba(236,74,43,.22),rgba(236,74,43,.05) 60%);box-shadow:inset 0 0 0 1px rgba(236,74,43,.3);display:grid;gap:12px}
+.crew h5{margin:0;font-size:17px;font-weight:700}
+.crew p{margin:0;font-size:13px;color:var(--fg-2)}
+.mylink{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.35);border-radius:12px;padding:10px 12px}
+.mylink span{flex:1;font-family:var(--mono);font-size:14px;font-weight:500}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share .btn{height:42px}
+.wa{background:#25d366;color:#04210f}
+.friends{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--fg-2)}
+.faces{display:flex}
+.faces span{width:26px;height:26px;border-radius:50%;border:2px solid #101013;margin-left:-8px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#0c0c0e}
+.faces span:first-child{margin-left:0}
+.mail{background:var(--panel);border-radius:var(--r);padding:18px;display:grid;gap:10px}
+.mail .from{font-weight:600} .mail .addr{font-family:var(--mono);font-size:12px;color:var(--fg-3)}
+.mail .body{background:#fff;color:#111;border-radius:10px;padding:16px;display:grid;gap:8px;font-size:13.5px;line-height:1.5}
+.mail .body .cta{justify-self:start;background:#111;color:#fff;border-radius:8px;padding:8px 12px;font-weight:600;font-size:13px}
+.notes{display:grid;gap:8px;font-size:13px;color:var(--fg-2);margin:0;padding-left:18px}
+.notes li{line-height:1.5}
+
+@media (max-width:820px){
+  .sum,.funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sum div:last-child,.funnel div:last-child{grid-column:span 2}
+  .mb{grid-template-columns:1fr} .mb .lc{border-right:0;border-bottom:1px solid var(--line)}
+  .grid2,.tiles,.gwrap{grid-template-columns:1fr}
+  .lrow{grid-template-columns:36px minmax(0,1fr)} .lrow .stats{grid-column:2;justify-content:flex-start;flex-wrap:wrap}
+  .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){ .row2,.row3{grid-template-columns:1fr} .kv{grid-template-columns:100px 1fr} }
+@media (prefers-reduced-motion:no-preference){
+  .drawer{animation:slide .2s ease-out} @keyframes slide{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="banner"><span class="tag">Prototype</span><span>Manage Event, built in-house: <b>Campaigns</b> (our ps8.club shortener), <b>Insights</b> (sources, referrals, guest card) and the <b>guest share view</b>. Example data only.</span><span class="sp"></span><button class="btn btn-g btn-sm" type="button" id="toGuest">Guest share view →</button></div>
+
+  <header class="ev">
+    <div class="art" aria-hidden="true">FP</div>
+    <div><h1>Founders Peak · Bengaluru</h1><p>Sat 17 Jan 2027 · Cubbon Park · Registrations open</p></div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Manage Event"></nav>
+  <main id="view"></main>
+</div>
+<div id="layer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+/* ---------- Data (examples) ---------- */
+const EVENT_URL = "https://app.peakst8.club/event/founders-peak-blr";
+const DOMAIN = "ps8.club";
+const PRICE = 1499; // example ticket price, INR
+const TABS = ["Overview","Athletes","Check-in","Insights","Notifications","Coupons","Campaigns","Photos","Embedding"];
+const SOURCES = [
+  {key:"instagram",label:"Instagram",medium:"social",color:"#f58ab0"},
+  {key:"whatsapp",label:"WhatsApp",medium:"social",color:"#5ee08f"},
+  {key:"email",label:"Email",medium:"email",color:"#7aa7ff"},
+  {key:"partner",label:"Partner",medium:"referral",color:"#c6a2ff"},
+  {key:"qr",label:"QR / print",medium:"print",color:"#f2d36b"},
+  {key:"meta",label:"Meta ads",medium:"paid",color:"#6bc7f2"},
+  {key:"google",label:"Google ads",medium:"cpc",color:"#ffb066"},
+];
+const TAGS = [
+  {id:"t1",name:"Organic",color:"#5ee08f"},{id:"t2",name:"Paid",color:"#ffb066"},
+  {id:"t3",name:"Partners",color:"#c6a2ff"},{id:"t4",name:"Offline",color:"#f2d36b"},
+];
+const RESERVED = ["admin","app","api","event","events","login","club","help","www","r"];
+let links = [
+  {id:1,slug:"fp-blr-ig-bio",title:"Instagram bio",src:"instagram",med:"social",camp:"founders-peak-blr",term:"",content:"",uid:"",tags:["t1"],clicks:1842,uniq:1511,regs:164,paid:121,note:"Replaces the Linktree in bio",arch:false,exp:"",pw:false,created:"18 Nov",by:"Shravan"},
+  {id:2,slug:"fp-blr-wa",title:"WhatsApp community",src:"whatsapp",med:"social",camp:"founders-peak-blr",term:"",content:"",uid:"",tags:["t1"],clicks:932,uniq:804,regs:118,paid:97,note:"",arch:false,exp:"",pw:false,created:"18 Nov",by:"Shravan"},
+  {id:3,slug:"fp-blr-ads-lal",title:"Meta ads · Lookalike",src:"meta",med:"paid",camp:"founders-peak-blr",term:"",content:"lookalike-video",uid:"fp-q4",tags:["t2"],clicks:2610,uniq:2388,regs:96,paid:61,note:"",arch:false,exp:"",pw:false,created:"21 Nov",by:"Mahiyar"},
+  {id:4,slug:"fp-blr-gads",title:"Google search",src:"google",med:"cpc",camp:"founders-peak-blr",term:"hyrox-bengaluru",content:"",uid:"fp-q4",tags:["t2"],clicks:780,uniq:702,regs:41,paid:30,note:"",arch:false,exp:"",pw:false,created:"24 Nov",by:"Mahiyar"},
+  {id:5,slug:"fp-blr-partner",title:"Partner newsletter",src:"partner",med:"email",camp:"founders-peak-blr",term:"",content:"dec-issue",uid:"",tags:["t3"],clicks:410,uniq:371,regs:38,paid:29,note:"",arch:false,exp:"2026-12-31",pw:false,created:"25 Nov",by:"Jayanti"},
+  {id:6,slug:"fp-blr-01",title:"Poster QR at gyms",src:"qr",med:"print",camp:"founders-peak-blr",term:"",content:"gym-poster",uid:"",tags:["t4"],clicks:276,uniq:240,regs:22,paid:19,note:"40 posters across 12 gyms",arch:false,exp:"",pw:false,created:"28 Nov",by:"Shoumik"},
+  {id:7,slug:"fp-blr-circle",title:"Founders' circle invite",src:"email",med:"email",camp:"fp-blr-circle",term:"",content:"",uid:"",tags:["t3"],clicks:64,uniq:58,regs:12,paid:12,note:"",arch:false,exp:"",pw:true,created:"29 Nov",by:"Shravan"},
+  {id:8,slug:"fp-blr-teaser",title:"Early-bird teaser story",src:"instagram",med:"story",camp:"fp-blr-earlybird",term:"",content:"teaser-reel",uid:"",tags:["t1"],clicks:540,uniq:462,regs:31,paid:27,note:"",arch:true,exp:"",pw:false,created:"10 Nov",by:"Shravan"},
+];
+// UTM-tagged registrations that did not use a short link (e.g. a Strava club post with hand-written UTMs)
+const OTHER_TAGGED = [{src:"strava",med:"social",camp:"founders-peak-blr",term:"",content:"club-post",regs:19,paid:14}];
+const REFERRAL = {regs:58,paid:44};
+const DIRECT = {regs:154,paid:118};
+const REFERRERS = [
+  {name:"Aditi Rao",clicks:41,regs:9,paid:8},{name:"Karan Mehta",clicks:33,regs:7,paid:6},
+  {name:"Sneha Pillai",clicks:28,regs:6,paid:5},{name:"Rohit Varma",clicks:22,regs:5,paid:3},
+  {name:"Meera Kapoor",clicks:17,regs:4,paid:4},
+];
+const G = (o) => Object.assign({src:"",med:"",camp:"",term:"",content:"",uid:"",gclid:"",fbclid:"",link:"",ref:"",landing:""}, o);
+const GUESTS = [
+  G({name:"Ishaan Kulkarni",st:"paid",when:"12 min ago",src:"instagram",med:"social",camp:"founders-peak-blr",link:"fp-blr-ig-bio",landing:"instagram.com"}),
+  G({name:"Priya Nair",st:"paid",when:"40 min ago",src:"meta",med:"paid",camp:"founders-peak-blr",content:"lookalike-video",uid:"fp-q4",fbclid:"IwAR2x…9kQ",link:"fp-blr-ads-lal",landing:"m.facebook.com"}),
+  G({name:"Arjun Shah",st:"pend",when:"1 h ago",src:"referral",med:"guest-share",ref:"Aditi Rao",landing:"(WhatsApp app)"}),
+  G({name:"Tanvi Desai",st:"paid",when:"2 h ago",src:"google",med:"cpc",camp:"founders-peak-blr",term:"hyrox-bengaluru",uid:"fp-q4",gclid:"Cj0KCQ…BwE",link:"fp-blr-gads",landing:"google.com"}),
+  G({name:"Vikram Nayak",st:"paid",when:"3 h ago"}),
+  G({name:"Neha Joshi",st:"paid",when:"5 h ago",src:"strava",med:"social",camp:"founders-peak-blr",content:"club-post",landing:"strava.com"}),
+  G({name:"Rahul Iyer",st:"paid",when:"yesterday",src:"qr",med:"print",camp:"founders-peak-blr",content:"gym-poster",link:"fp-blr-01"}),
+];
+let nextId = 9;
+const state = {tab:"Campaigns", view:"list", linkId:null, search:"", tag:"all", sort:"paid", showArch:false, range:"30d", bd:"country", group:"source"};
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString("en-IN");
+const kfmt = n => n>=1000 ? (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,"")+"K" : String(Math.round(n));
+const inr = n => "₹" + n.toLocaleString("en-IN");
+const pct = (a,b) => b ? a/b*100 : 0;
+const esc = s => String(s??"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const src = k => SOURCES.find(s=>s.key===k) || {key:k,label:k||"Direct",color:"#8b8b95"};
+const tag = id => TAGS.find(t=>t.id===id);
+const shortUrl = l => DOMAIN + "/" + l.slug;
+const utmPairs = l => [["utm_source",l.src],["utm_medium",l.med],["utm_campaign",l.camp],["utm_term",l.term],["utm_content",l.content],["utm_id",l.uid]].filter(([,v])=>v);
+const longUrl = l => { const q = utmPairs(l).map(([k,v])=>`${k}=${encodeURIComponent(v)}`).join("&"); return EVENT_URL + (q ? "?" + q : ""); };
+const slugify = s => String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40);
+const initials = n => n.split(" ").map(w=>w[0]).join("").slice(0,2);
+function rng(seed){ let x = seed % 233280; return () => (x = (x*9301+49297) % 233280) / 233280; }
+const ICON = {
+  copy:'<svg viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8.5" height="8.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v6.5a1 1 0 0 0 1 1h.5" stroke="currentColor" stroke-width="1.5"/></svg>',
+  qr:'<svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9.5h1.5v1.5M14 9.5V14h-4.5" stroke="currentColor" stroke-width="1.5"/></svg>',
+  more:'<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="12.5" cy="8" r="1.4"/></svg>',
+  arrow:'<svg viewBox="0 0 16 16" fill="none" width="12" height="12" aria-hidden="true"><path d="M4 4v4.5a2 2 0 0 0 2 2h6M9.5 8l2.5 2.5L9.5 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  search:'<svg viewBox="0 0 16 16" fill="none" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  x:'<svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  shuffle:'<svg viewBox="0 0 16 16" fill="none"><path d="M2 4.5h2.5c3 0 4 7 7 7H14M2 11.5h2.5c1.2 0 2-1 2.6-2.2M9 6.7c.6-1.2 1.4-2.2 2.5-2.2H14M12 2.5l2 2-2 2M12 9.5l2 2-2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  lock:'<svg viewBox="0 0 16 16" fill="none" width="11" height="11" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5"/></svg>',
+  clock:'<svg viewBox="0 0 16 16" fill="none" width="11" height="11" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+};
+const sm = svg => svg.replace("<svg",'<svg width="14" height="14"');
+function toast(msg){ const t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.textContent=msg; document.body.append(t); setTimeout(()=>t.remove(),2200); }
+function copy(text,msg){ const done=()=>toast(msg||"Copied"); try{ navigator.clipboard.writeText(text).then(done,()=>fb(text,done)); }catch(_){ fb(text,done); } }
+function fb(text,done){ const i=document.createElement("textarea"); i.value=text; document.body.append(i); i.select(); try{document.execCommand("copy")}catch(_){} i.remove(); done(); }
+function closeLayer(){ $("#layer").innerHTML=""; document.removeEventListener("keydown",escClose); }
+function escClose(e){ if(e.key==="Escape") closeLayer(); }
+function openLayer(html, transparent){ $("#layer").innerHTML = `<div class="scrim" data-close ${transparent?'style="background:transparent"':""}></div>` + html; $("#layer [data-close]").onclick=closeLayer; $("#layer").querySelectorAll("[data-x]").forEach(b=>b.onclick=closeLayer); document.addEventListener("keydown",escClose); }
+function drawQR(c,text){
+  const ctx=c.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,c.width,c.height);
+  if(typeof qrcode!=="function"){ ctx.fillStyle="#111"; ctx.font="14px sans-serif"; ctx.textAlign="center"; ctx.fillText("QR preview",c.width/2,c.height/2); return; }
+  const q=qrcode(0,"M"); q.addData(text); q.make();
+  const n=q.getModuleCount(), s=Math.floor(c.width/n), off=Math.floor((c.width-s*n)/2);
+  ctx.fillStyle="#0c0c0e"; for(let r=0;r<n;r++) for(let k=0;k<n;k++) if(q.isDark(r,k)) ctx.fillRect(off+k*s,off+r*s,s,s);
+}
+
+/* ---------- Routing ---------- */
+function renderTabs(){
+  $("#tabs").innerHTML = TABS.map(t => `<button role="tab" type="button" aria-selected="${t===state.tab && state.view!=="guest"}" data-tab="${t}">${t}${t==="Campaigns"?'<span class="new">New</span>':""}</button>`).join("");
+}
+$("#tabs").addEventListener("click", e => { const b=e.target.closest("[data-tab]"); if(!b) return; state.tab=b.dataset.tab; state.view="list"; go(); });
+$("#toGuest").onclick = () => { state.view = state.view==="guest" ? "list" : "guest"; go(); };
+function go(){
+  renderTabs();
+  $("#toGuest").textContent = state.view==="guest" ? "← Back to Manage Event" : "Guest share view →";
+  const v = $("#view");
+  if(state.view==="guest") v.innerHTML = guestView();
+  else if(state.tab==="Campaigns") v.innerHTML = state.view==="link" ? linkView() : listView();
+  else if(state.tab==="Insights") v.innerHTML = insightsView();
+  else v.innerHTML = `<div class="empty"><b>${esc(state.tab)}</b><span>This tab already exists in Manage Event. The prototype covers Campaigns, Insights and the guest share view.</span><button class="btn btn-g btn-sm" type="button" data-goto="Campaigns">Open Campaigns</button></div>`;
+  bind();
+  try{ const h = state.view==="guest" ? "guest" : state.tab==="Insights" ? "insights" : state.tab==="Campaigns" ? "campaigns" : ""; if(h && location.hash.slice(1)!==h) history.replaceState(null,"","#"+h); }catch(_){}
+}
+
+/* ---------- Campaigns list (Dub-style) ---------- */
+function filtered(){
+  const q = state.search.trim().toLowerCase();
+  return links.filter(l => (state.showArch || !l.arch) && (state.tag==="all" || l.tags.includes(state.tag)) &&
+    (!q || [l.slug,l.title,l.src,l.med,l.camp,l.content,l.note].join(" ").toLowerCase().includes(q)))
+    .sort((a,b) => state.sort==="created" ? b.id-a.id : (b[state.sort]-a[state.sort]));
+}
+function listView(){
+  const active = links.filter(l=>!l.arch);
+  const t = links.reduce((a,l)=>({c:a.c+l.clicks,u:a.u+l.uniq,r:a.r+l.regs,p:a.p+l.paid}),{c:0,u:0,r:0,p:0});
+  const rows = filtered();
+  return `<section style="display:grid;gap:16px">
+    <div class="head"><div><h2>Campaigns</h2><p>Short links on ps8.club for every channel. Each one counts clicks and follows them all the way to registrations and paid entries.</p></div><div class="sp"></div>
+      <button class="btn btn-p" type="button" data-act="create"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Create link</button></div>
+    <div class="sum num">
+      <div><span class="k">Clicks</span><span class="v">${fmt(t.c)}</span><span class="d">${fmt(t.u)} unique</span></div>
+      <div><span class="k">Registrations from links</span><span class="v">${fmt(t.r)}</span><span class="d">${pct(t.r,t.u).toFixed(1)}% of unique clicks</span></div>
+      <div><span class="k">Paid</span><span class="v">${fmt(t.p)}</span><span class="d">${inr(t.p*PRICE)}</span></div>
+      <div><span class="k">Link conversion</span><span class="v">${pct(t.p,t.u).toFixed(1)}%</span><span class="d">Paid ÷ unique clicks</span></div>
+      <div><span class="k">Active links</span><span class="v">${active.length}</span><span class="d">${links.length-active.length} archived</span></div>
+    </div>
+    <div class="toolbar">
+      <label class="search">${ICON.search}<input id="q" type="search" placeholder="Search links" value="${esc(state.search)}" aria-label="Search links"></label>
+      <select class="sel" id="sort" aria-label="Sort"><option value="paid">Sort: Paid</option><option value="regs">Sort: Registrations</option><option value="clicks">Sort: Clicks</option><option value="created">Sort: Newest</option></select>
+      <div class="chips" role="group" aria-label="Filter by tag"><button class="chip" type="button" data-tag="all" aria-pressed="${state.tag==="all"}">All tags</button>${TAGS.map(t=>`<button class="chip" type="button" data-tag="${t.id}" aria-pressed="${state.tag===t.id}"><span class="dot" style="background:${t.color}"></span>${t.name}</button>`).join("")}</div>
+      <div class="sp"></div>
+      <label class="toggle"><input type="checkbox" id="arch" ${state.showArch?"checked":""}>Show archived</label>
+    </div>
+    ${rows.length ? `<div class="list">${rows.map(rowHtml).join("")}</div>` :
+      `<div class="empty"><b>No links match</b><span>Try another tag or search, or create a new link.</span></div>`}
+    <p class="dim" style="margin:0;font-size:12px">Clicks update within a minute. Bots and link previews (WhatsApp, Instagram, Slack) aren't counted.</p>
+  </section>`;
+}
+function rowHtml(l){
+  const s = src(l.src);
+  return `<div class="lrow ${l.arch?"arch":""}" data-open="${l.id}" role="button" tabindex="0" aria-label="Open analytics for ${esc(shortUrl(l))}">
+    <span class="av" style="background:${s.color}" aria-hidden="true">${esc(s.label[0])}</span>
+    <div class="lmain">
+      <div class="l1"><span class="s">${esc(shortUrl(l))}</span>
+        <button class="ic" type="button" data-act="copy" data-id="${l.id}" aria-label="Copy ${esc(shortUrl(l))}" title="Copy">${ICON.copy}</button>
+        ${l.pw?`<span class="pill">${ICON.lock}Password</span>`:""}
+        ${l.exp?`<span class="pill warn">${ICON.clock}Expires ${esc(l.exp)}</span>`:""}
+        ${l.tags.map(id=>{const t=tag(id);return t?`<span class="pill tag"><span class="dot" style="background:${t.color}"></span>${t.name}</span>`:""}).join("")}
+        ${l.arch?`<span class="pill warn">Archived</span>`:""}
+      </div>
+      <div class="l2">${ICON.arrow}<span class="u">${esc(longUrl(l).replace("https://",""))}</span></div>
+      <div class="l2"><span>${esc(l.title)}</span><span>·</span><span>${esc(l.created)} by ${esc(l.by)}</span></div>
+    </div>
+    <div class="stats num">
+      <span class="stat"><b>${kfmt(l.clicks)}</b><span>clicks</span></span>
+      <span class="stat"><b>${fmt(l.regs)}</b><span>regs</span></span>
+      <span class="stat paid"><b>${fmt(l.paid)}</b><span>paid</span></span>
+      <button class="ic" type="button" data-act="qr" data-id="${l.id}" aria-label="QR code for ${esc(shortUrl(l))}" title="QR code">${ICON.qr}</button>
+      <button class="ic" type="button" data-act="more" data-id="${l.id}" aria-label="More actions for ${esc(shortUrl(l))}" title="More">${ICON.more}</button>
+    </div>
+  </div>`;
+}
+
+/* ---------- Link analytics ---------- */
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function series(l){
+  const conf = {"24h":{n:12,share:.03,lab:i=>`${String(i*2).padStart(2,"0")}:00`},"7d":{n:7,share:.3,day:1},"30d":{n:15,share:.8,day:2},"90d":{n:13,share:1,week:1},"all":{n:13,share:1,week:1}}[state.range];
+  const r = rng(l.id*97 + conf.n);
+  const w = Array.from({length:conf.n},(_,i)=>0.35+r()+i/conf.n*0.7); const sum = w.reduce((a,b)=>a+b,0);
+  const clicks = w.map(x=>Math.round(x/sum*l.clicks*conf.share));
+  const rate = l.regs/Math.max(1,l.clicks);
+  const regs = clicks.map(c=>Math.round(c*rate*(0.7+r()*0.6)));
+  const end = new Date(2026,11,3);
+  const labels = clicks.map((_,i)=>{
+    if(conf.lab) return conf.lab(i);
+    const d = new Date(end); const back = (conf.n-1-i)*(conf.week?7:conf.day); d.setDate(d.getDate()-back);
+    return `${d.getDate()} ${MON[d.getMonth()]}`;
+  });
+  return {clicks,regs,labels};
+}
+function chartSvg(l){
+  const {clicks,regs,labels} = series(l);
+  const W=720,H=220,pl=40,pr=10,pt=12,pb=26, iw=W-pl-pr, ih=H-pt-pb;
+  const max = Math.max(...clicks,1); const step = Math.pow(10,Math.floor(Math.log10(max))); const top = Math.ceil(max/step)*step;
+  const ticks=[0,top/2,top]; const bw = iw/clicks.length;
+  const y = v => pt + ih - v/top*ih;
+  const every = clicks.length>8 ? 2 : 1;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Clicks and registrations over time">
+    ${ticks.map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="rgba(255,255,255,.08)"/><text x="${pl-8}" y="${y(t)+4}" fill="#6c6c75" font-size="11" text-anchor="end">${kfmt(t)}</text>`).join("")}
+    ${clicks.map((c,i)=>`<g><title>${labels[i]}: ${c} clicks, ${regs[i]} registrations</title><rect x="${pl+i*bw+bw*.18}" y="${y(c)}" width="${bw*.64}" height="${Math.max(0,pt+ih-y(c))}" rx="3" fill="rgba(236,74,43,.55)"/><rect x="${pl+i*bw+bw*.18}" y="${y(regs[i])}" width="${bw*.64}" height="${Math.max(0,pt+ih-y(regs[i]))}" rx="3" fill="#3ccf8e"/></g>`).join("")}
+    ${labels.map((t,i)=> i%every===0 ? `<text x="${pl+i*bw+bw/2}" y="${H-8}" fill="#6c6c75" font-size="11" text-anchor="middle">${t}</text>`:"").join("")}
+  </svg>`;
+}
+function breakdown(l){
+  const r = rng(l.id*13 + state.bd.length*7);
+  const refHost = {instagram:"instagram.com",meta:"m.facebook.com",google:"google.com",whatsapp:"(direct / WhatsApp app)",partner:"mail.google.com",email:"mail.google.com",qr:"(direct / QR scan)"}[l.src]||"(direct)";
+  const sets = {
+    country:[["India",.9],["United Arab Emirates",.035],["United States",.025],["Singapore",.02],["United Kingdom",.02]],
+    device:[["Mobile",.82],["Desktop",.15],["Tablet",.03]],
+    browser:[["Chrome",.36],["Safari",.26],["Instagram in-app",l.src==="instagram"?.5:.08],["WhatsApp in-app",l.src==="whatsapp"?.4:.04],["Other",.06]],
+    os:[["Android",.61],["iOS",.31],["Windows",.05],["macOS",.03]],
+    referrer:[[refHost,.7],["l.instagram.com",.1],["t.co",.06],["linkedin.com",.04],["Other",.1]],
+    trigger:[["Link",l.src==="qr"?.08:.96],["QR scan",l.src==="qr"?.92:.04]],
+  };
+  const rows = sets[state.bd].map(([k,w])=>[k,Math.round(l.clicks*w*(.9+r()*.2))]).sort((a,b)=>b[1]-a[1]);
+  const max = Math.max(...rows.map(x=>x[1]),1);
+  return rows.map(([k,v])=>`<div class="bar"><i style="width:${v/max*100}%"></i><span>${esc(k)}</span><b class="num">${fmt(v)}</b></div>`).join("");
+}
+function linkView(){
+  const l = links.find(x=>x.id===state.linkId); if(!l){ state.view="list"; return listView(); }
+  const mine = GUESTS.filter(g=>g.link===l.slug);
+  const people = l.regs ? mine.concat(GUESTS.filter(g=>g.link!==l.slug && g.src).slice(0,Math.max(0,4-mine.length))) : [];
+  return `<section style="display:grid;gap:16px">
+    <button class="back" type="button" data-act="back">← All links</button>
+    <div class="lhead"><span class="av" style="background:${src(l.src).color}" aria-hidden="true">${esc(src(l.src).label[0])}</span>
+      <div style="display:grid;gap:2px;min-width:0;flex:1 1 260px"><span class="s">${esc(shortUrl(l))}</span><span class="dim mono" style="font-size:11.5px;word-break:break-all">${esc(longUrl(l))}</span></div>
+      <button class="btn btn-g btn-sm" type="button" data-act="copy" data-id="${l.id}">${sm(ICON.copy)}Copy</button>
+      <button class="btn btn-g btn-sm" type="button" data-act="qr" data-id="${l.id}">${sm(ICON.qr)}QR</button>
+      <button class="btn btn-g btn-sm" type="button" data-act="edit" data-id="${l.id}">Edit</button>
+    </div>
+    <div class="seg" role="group" aria-label="Date range">${["24h","7d","30d","90d","all"].map(r=>`<button type="button" data-range="${r}" aria-pressed="${state.range===r}">${r==="all"?"All time":r}</button>`).join("")}</div>
+    <div class="funnel num">
+      <div><span class="k">Clicks</span><span class="v">${fmt(l.clicks)}</span><span class="d">All non-bot clicks</span></div>
+      <div><span class="k">Unique clicks</span><span class="v">${fmt(l.uniq)}</span><span class="d">One per visitor per day</span></div>
+      <div><span class="k">Registrations</span><span class="v">${fmt(l.regs)}</span><span class="d">${pct(l.regs,l.uniq).toFixed(1)}% of unique</span></div>
+      <div><span class="k">Paid</span><span class="v" style="color:var(--ok)">${fmt(l.paid)}</span><span class="d">${pct(l.paid,l.uniq).toFixed(1)}% conversion</span></div>
+      <div><span class="k">Revenue</span><span class="v">${inr(l.paid*PRICE)}</span><span class="d">Captured payments</span></div>
+    </div>
+    <p class="dim" style="margin:-6px 0 0;font-size:12px">Funnel totals are all time. The chart and breakdowns follow the date range.</p>
+    <div class="card chart"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3>Clicks and registrations</h3><div class="sp"></div><div class="legend"><span><span class="dot" style="background:rgba(236,74,43,.7)"></span> Clicks</span><span><span class="dot" style="background:#3ccf8e"></span> Registrations</span></div></div>${chartSvg(l)}</div>
+    <div class="grid2">
+      <div class="card"><h3>Clicks by</h3><div class="seg" role="group" aria-label="Breakdown">${[["country","Country"],["device","Device"],["browser","Browser"],["os","OS"],["referrer","Referrer"],["trigger","Link vs QR"]].map(([k,t])=>`<button type="button" data-bd="${k}" aria-pressed="${state.bd===k}">${t}</button>`).join("")}</div><div class="bars">${breakdown(l)}</div></div>
+      <div class="card"><h3>Latest registrations</h3><div class="regs">${people.length?people.map(g=>`<div><span class="avs">${initials(g.name)}</span><span>${esc(g.name)}</span><span class="dim">${g.when}</span><span class="st ${g.st==="paid"?"paid":"pend"}">${g.st==="paid"?"Paid":"Payment pending"}</span></div>`).join(""):`<div class="dim">No registrations yet. Share the link to start counting.</div>`}</div>
+        <span class="k2" style="margin-top:4px">Tags on this link</span>
+        <div class="kv"><span>utm_source</span><code>${esc(l.src)}</code><span>utm_medium</span><code>${esc(l.med||"–")}</code><span>utm_campaign</span><code>${esc(l.camp||"–")}</code>${l.term?`<span>utm_term</span><code>${esc(l.term)}</code>`:""}${l.content?`<span>utm_content</span><code>${esc(l.content)}</code>`:""}${l.uid?`<span>utm_id</span><code>${esc(l.uid)}</code>`:""}<span>Note</span><span class="muted">${esc(l.note||"–")}</span></div></div>
+    </div>
+  </section>`;
+}
+
+/* ---------- Insights ---------- */
+const FIELD = {source:"src",medium:"med",campaign:"camp",term:"term",content:"content"};
+function sourceRows(){
+  const g = state.group; const map = new Map();
+  const add = (key,regs,paid,clicks) => { const r = map.get(key)||{key,regs:0,paid:0,clicks:0}; r.regs+=regs; r.paid+=paid; r.clicks+=clicks||0; map.set(key,r); };
+  links.forEach(l => add(g==="link" ? shortUrl(l) : (l[FIELD[g]] || "(not set)"), l.regs, l.paid, l.uniq));
+  OTHER_TAGGED.forEach(o => add(g==="link" ? "(no short link)" : (o[FIELD[g]] || "(not set)"), o.regs, o.paid, 0));
+  add(g==="source"?"referral":g==="medium"?"guest-share":g==="link"?"Guest referral links":"(not set)", REFERRAL.regs, REFERRAL.paid, 0);
+  const rows = [...map.values()].sort((a,b)=>b.paid-a.paid);
+  rows.push({key:"Direct / none",regs:DIRECT.regs,paid:DIRECT.paid,clicks:0,direct:true});
+  return rows;
+}
+function insightsView(){
+  const rows = sourceRows(); const total = rows.reduce((a,r)=>({regs:a.regs+r.regs,paid:a.paid+r.paid}),{regs:0,paid:0});
+  const maxPaid = Math.max(...rows.map(r=>r.paid),1);
+  const meta = links.filter(l=>l.src==="meta").reduce((a,l)=>a+l.regs,0), goog = links.filter(l=>l.src==="google").reduce((a,l)=>a+l.regs,0);
+  return `<section style="display:grid;gap:22px">
+    <div class="head"><div><h2>Insights · Traffic sources</h2><p>Every registration with the UTMs, ad click IDs, short link and referrer it came with. Totals add up to every registration for this event.</p></div></div>
+    <div class="tiles num">
+      <div class="tile"><span class="k">Registrations with a source</span><span class="v">${fmt(total.regs-DIRECT.regs)}</span><span class="d">${pct(total.regs-DIRECT.regs,total.regs).toFixed(0)}% of ${fmt(total.regs)}</span></div>
+      <div class="tile"><span class="k">From ad clicks</span><span class="v">${fmt(meta+goog)}</span><span class="d">Meta (fbclid) ${meta} · Google (gclid) ${goog} · LinkedIn 0</span></div>
+      <div class="tile"><span class="k">From guest referrals</span><span class="v">${fmt(REFERRAL.regs)}</span><span class="d">${pct(REFERRAL.regs,total.regs).toFixed(1)}% of all · ${REFERRAL.paid} paid</span></div>
+    </div>
+    <div class="sect">
+      <div class="hd"><h3>Registrations by</h3><div class="seg" role="group" aria-label="Group by">${["source","medium","campaign","term","content","link"].map(k=>`<button type="button" data-group="${k}" aria-pressed="${state.group===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join("")}</div></div>
+      <div class="tbl"><table class="num"><thead><tr><th>${state.group==="link"?"Short link":"utm_"+state.group}</th><th class="r">Unique clicks</th><th class="r">Registrations</th><th class="r">Paid</th><th class="r">Revenue</th><th class="r">Share of paid</th></tr></thead>
+        <tbody>${rows.map(r=>`<tr><td>${r.direct?'<span class="muted">Direct / none</span>':`<span class="mono" style="font-size:12.5px">${esc(r.key)}</span>`}</td><td class="r">${r.clicks?fmt(r.clicks):'<span class="dim">–</span>'}</td><td class="r">${fmt(r.regs)}</td><td class="r">${fmt(r.paid)}</td><td class="r">${inr(r.paid*PRICE)}</td><td class="r"><span class="meter"><i style="width:${r.paid/maxPaid*100}%"></i></span>${pct(r.paid,total.paid).toFixed(1)}%</td></tr>`).join("")}
+        <tr><td><b>Total</b></td><td class="r dim">–</td><td class="r"><b>${fmt(total.regs)}</b></td><td class="r"><b>${fmt(total.paid)}</b></td><td class="r"><b>${inr(total.paid*PRICE)}</b></td><td class="r">100%</td></tr></tbody></table></div>
+      <p class="dim" style="margin:0;font-size:12px">Unique clicks only exist for ps8.club links. Tagged traffic without a short link (like the Strava club post) still counts here.</p>
+    </div>
+    <div class="sect">
+      <div class="hd"><h3>Guest referrals</h3><span class="pill okp">On for this event</span></div>
+      <div class="grid2">
+        <div class="tbl"><table class="num" style="min-width:420px"><thead><tr><th>Top referrers</th><th class="r">Link clicks</th><th class="r">Friends registered</th><th class="r">Friends paid</th></tr></thead>
+          <tbody>${REFERRERS.map((p,i)=>`<tr class="click" data-guest-ref="${i}"><td><span style="display:inline-flex;gap:10px;align-items:center"><span class="avs">${initials(p.name)}</span>${esc(p.name)}</span></td><td class="r">${p.clicks}</td><td class="r">${p.regs}</td><td class="r">${p.paid}</td></tr>`).join("")}</tbody></table></div>
+        <div class="card"><h3>How referrals work</h3><ul class="notes"><li>Every guest with a ticket gets <span class="mono">ps8.club/r/&lt;code&gt;</span> on the success screen, their ticket and the confirmation email.</li><li>A friend who registers through it is credited to them. Self-referrals aren't counted.</li><li>${REFERRAL.regs} registrations so far, ${REFERRAL.paid} paid. 312 guests have shared at least once.</li></ul><button class="btn btn-g btn-sm" type="button" data-act="guest" style="justify-self:start">See the guest's share view</button></div>
+      </div>
+    </div>
+    <div class="sect">
+      <div class="hd"><h3>Latest registrations</h3><span class="dim" style="font-size:12.5px">Click a guest to see their card</span></div>
+      <div class="tbl"><table><thead><tr><th>Guest</th><th>Source / medium</th><th>Campaign</th><th>Came through</th><th class="r">Status</th></tr></thead>
+        <tbody>${GUESTS.map((g,i)=>`<tr class="click" data-guest="${i}" tabindex="0"><td>${esc(g.name)} <span class="dim" style="font-size:12px">· ${g.when}</span></td><td class="mono" style="font-size:12px">${g.src?esc(g.src+" / "+g.med):'<span class="dim">Direct</span>'}</td><td class="mono" style="font-size:12px">${esc(g.camp||"–")}</td><td>${g.link?`<span class="mono" style="font-size:12px">${DOMAIN}/${esc(g.link)}</span>`:g.ref?`Referred by ${esc(g.ref)}`:'<span class="dim">–</span>'}</td><td class="r"><span class="st ${g.st==="paid"?"paid":"pend"}">${g.st==="paid"?"Paid":"Payment pending"}</span></td></tr>`).join("")}</tbody></table></div>
+    </div>
+  </section>`;
+}
+function guestCard(g){
+  const v = x => x ? `<code>${esc(x)}</code>` : '<span class="dim">–</span>';
+  const ad = g.gclid ? `<span>Google Ads · <code>gclid ${esc(g.gclid)}</code></span>` : g.fbclid ? `<span>Meta · <code>fbclid ${esc(g.fbclid)}</code></span>` : '<span class="dim">–</span>';
+  openLayer(`<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="gT">
+    <div class="dh"><h3 id="gT">${esc(g.name)}</h3><button class="ic" type="button" data-x aria-label="Close">${ICON.x}</button></div>
+    <div class="db">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st ${g.st==="paid"?"paid":"pend"}" style="margin:0">${g.st==="paid"?"Paid · Ticket issued":"Payment pending"}</span><span class="dim" style="font-size:12.5px">Registered ${g.when}</span></div>
+      <div style="display:grid;gap:10px"><span class="k2">How they found the event</span>
+        ${!g.src && !g.ref ? `<div class="pv"><span class="t" style="font-family:var(--sans);font-size:13px">Direct. No UTMs, short link or referral were captured.</span></div>` : ""}
+        <div class="kv"><span>utm_source</span>${v(g.src)}<span>utm_medium</span>${v(g.med)}<span>utm_campaign</span>${v(g.camp)}<span>utm_term</span>${v(g.term)}<span>utm_content</span>${v(g.content)}<span>utm_id</span>${v(g.uid)}
+          <span>Ad click</span>${ad}
+          <span>Short link</span>${g.link?`<code>${DOMAIN}/${esc(g.link)}</code>`:'<span class="dim">–</span>'}
+          <span>Referred by</span>${g.ref?`<span style="color:var(--fg)">${esc(g.ref)}</span>`:'<span class="dim">–</span>'}
+          <span>Landing referrer</span>${v(g.landing)}
+          <span>Tagged visit</span><span class="muted">${g.src||g.ref?"2 days before registering, kept through OTP login":"–"}</span></div>
+      </div>
+      <div style="display:grid;gap:8px"><span class="k2">Their referral link</span>${g.st==="paid"?`<div class="pv"><span class="t big">${DOMAIN}/r/${initials(g.name).toUpperCase()}7M2Q</span></div><span class="dim" style="font-size:12px">2 friends joined through it</span>`:`<span class="dim" style="font-size:12.5px">Shown once their ticket is issued.</span>`}</div>
+      <p class="dim" style="margin:0;font-size:12px">The same fields are in the CSV export, the Google Sheet and the API.</p>
+    </div></aside>`);
+  $("#layer .drawer .ic").focus();
+}
+
+/* ---------- Guest share view ---------- */
+function guestView(){
+  return `<section style="display:grid;gap:16px">
+    <div class="head"><div><h2>Guest share view</h2><p>What a guest sees right after their ticket is issued. The same link is on their ticket page and in the confirmation email.</p></div></div>
+    <div class="gwrap">
+      <div class="phone"><div class="screen">
+        <div class="sbar"><span>9:41</span><span>5G</span></div>
+        <div class="ok-hero"><span class="tick"><svg width="26" height="26" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4>You're in, Aditi</h4><p>Founders Peak · Bengaluru · Sat 17 Jan</p></div>
+        <div class="ticket"><b>Open category · Ticket FP-2418</b><span>Check-in opens 6:00 AM at Cubbon Park</span></div>
+        <div class="crew">
+          <h5>Bring your crew</h5>
+          <p>Share your link. Everyone who signs up through it shows up as your crew.</p>
+          <div class="mylink"><span>${DOMAIN}/r/K7M2QX</span><button class="ic" type="button" data-act="copyref" aria-label="Copy your link">${ICON.copy}</button></div>
+          <div class="share"><button class="btn wa" type="button" data-act="wa">WhatsApp</button><button class="btn btn-g" type="button" data-act="nshare">Share…</button></div>
+          <div class="friends"><span class="faces" aria-hidden="true"><span style="background:#f58ab0">KM</span><span style="background:#7aa7ff">SP</span><span style="background:#f2d36b">RV</span></span><span><b style="color:var(--fg)">9 friends</b> joined through your link</span></div>
+        </div>
+      </div></div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="mail"><span class="k2">Also in the confirmation email</span><span class="from">Founders Peak <span class="addr">via peakst8</span></span>
+          <div class="body"><b>Your spot is confirmed</b><span>See you at Cubbon Park on Sat 17 Jan. Training is better with friends: share your link and bring your crew.</span><span style="font-family:ui-monospace,Menlo,monospace">ps8.club/r/K7M2QX</span><span class="cta">Share your link</span></div></div>
+        <div class="card"><h3>Rules</h3><ul class="notes">
+          <li>One link per registration, shown once the ticket is issued (not while approval or payment is pending).</li>
+          <li><span class="mono">ps8.club/r/K7M2QX</span> goes to the event page with <span class="mono">utm_source=referral&amp;utm_medium=guest-share</span>, so it shows in Insights too.</li>
+          <li>A friend's registration is credited to Aditi. Self-referrals and other events don't count.</li>
+          <li>Hosts can turn referrals off for an event. Rewards and a leaderboard come later.</li></ul></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- Create / edit modal (Dub-style) ---------- */
+function randSlug(){ const a="abcdefghjkmnpqrstuvwxyz23456789"; let s=""; for(let i=0;i<7;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
+function openEditor(existing, preset){
+  const e = existing;
+  const base = {title:"",src:"",med:"",camp:"founders-peak-blr",term:"",content:"",uid:"",slug:randSlug(),tags:[],note:"",exp:"",pw:false};
+  const st = e ? {...e, tags:[...e.tags]} : Object.assign(base, preset||{});
+  const locked = !!(e && e.clicks>0);
+  openLayer(`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
+    <div class="mh"><h3 id="mT">${e?"Edit link":"Create link"}</h3><button class="ic" type="button" data-x aria-label="Close">${ICON.x}</button></div>
+    <form class="mb" id="mf" novalidate>
+      <div class="lc">
+        <div class="f"><label for="mDest">Destination URL</label><input class="in mono" id="mDest" value="${esc(EVENT_URL)}" style="font-size:12.5px"><span class="hint">Your event link. Hosts can point to peakst8 pages and the club's own website.</span></div>
+        <div class="f"><span class="lb">Short link ${locked?'<span class="opt">fixed because this link has clicks</span>':""}</span>
+          <div class="pre"><span class="dom">${DOMAIN}</span><input id="mSlug" value="${esc(st.slug)}" ${locked?"readonly":""} aria-label="Slug" spellcheck="false" autocomplete="off">${locked?"":`<button class="ic" type="button" id="mShuf" aria-label="Random slug" title="Random slug">${ICON.shuffle}</button>`}</div>
+          <span class="status" id="mStat" aria-live="polite"></span></div>
+        <div class="f"><span class="lb">Tags</span><div class="tagpick" id="mTags">${TAGS.map(t=>`<button type="button" data-t="${t.id}" aria-pressed="${st.tags.includes(t.id)}"><span class="dot" style="background:${t.color}"></span>${t.name}</button>`).join("")}<button type="button" id="mNewTag" aria-pressed="false">+ New tag</button></div></div>
+        <details class="box" open><summary>UTM builder</summary><div class="in2">
+          <div class="f"><span class="lb">Source <span class="req">required</span></span><div class="picks" id="mPicks">${SOURCES.map(s=>`<button class="pick" type="button" data-s="${s.key}" aria-pressed="${st.src===s.key}">${s.label}</button>`).join("")}</div></div>
+          <div class="row3">
+            <div class="f"><label for="mSrc">utm_source</label><input class="in" id="mSrc" value="${esc(st.src)}" placeholder="instagram" autocomplete="off"></div>
+            <div class="f"><label for="mMed">utm_medium</label><input class="in" id="mMed" value="${esc(st.med)}" placeholder="social" autocomplete="off"></div>
+            <div class="f"><label for="mCamp">utm_campaign</label><input class="in" id="mCamp" value="${esc(st.camp)}" autocomplete="off"></div>
+            <div class="f"><label for="mTerm">utm_term</label><input class="in" id="mTerm" value="${esc(st.term)}" placeholder="paid keywords" autocomplete="off"></div>
+            <div class="f"><label for="mCont">utm_content</label><input class="in" id="mCont" value="${esc(st.content)}" placeholder="reel-01" autocomplete="off"></div>
+            <div class="f"><label for="mUid">utm_id</label><input class="in" id="mUid" value="${esc(st.uid)}" placeholder="campaign ID" autocomplete="off"></div>
+          </div></div></details>
+        <div class="f"><label for="mTitle">Name</label><input class="in" id="mTitle" value="${esc(st.title)}" placeholder="Instagram bio" autocomplete="off"></div>
+        <div class="f"><label for="mNote">Note <span class="opt">only your team sees it</span></label><textarea class="in" id="mNote" placeholder="Where this link is used">${esc(st.note)}</textarea></div>
+        <div class="optrow"><div><b>Expiration</b><span>After this date the link goes to a fallback page</span></div><input class="sw" type="checkbox" id="mExpOn" ${st.exp?"checked":""} aria-label="Turn on expiration"></div>
+        <div class="row2" id="mExpBox" ${st.exp?"":"hidden"}><div class="f"><label for="mExp">Expires on</label><input class="in" type="date" id="mExp" value="${esc(st.exp)}"></div><div class="f"><label for="mExpUrl">Then go to</label><input class="in" id="mExpUrl" placeholder="Event page (default)"></div></div>
+        <div class="optrow"><div><b>Password</b><span>Visitors enter it once before the redirect</span></div><input class="sw" type="checkbox" id="mPwOn" ${st.pw?"checked":""} aria-label="Turn on password"></div>
+        <div class="f" id="mPwBox" ${st.pw?"":"hidden"}><label for="mPw">Password</label><input class="in" type="password" id="mPw" placeholder="${st.pw?"Unchanged":"Set a password"}" autocomplete="new-password"></div>
+      </div>
+      <div class="rc">
+        <div class="f"><span class="lb">QR code</span><div class="qr"><canvas id="mQR" width="260" height="260" aria-label="QR code preview"></canvas></div>
+          <div style="display:flex;gap:8px;justify-content:center"><button class="btn btn-g btn-sm" type="button" data-dl="png">PNG</button><button class="btn btn-g btn-sm" type="button" data-dl="svg">SVG</button></div></div>
+        <div class="prev"><span class="k2">Short link</span><div class="pv"><span class="t big" id="pS"></span><button class="ic" type="button" id="cpS" aria-label="Copy short link">${ICON.copy}</button></div></div>
+        <div class="prev"><span class="k2">Full URL</span><div class="pv"><span class="t" id="pL"></span><button class="ic" type="button" id="cpL" aria-label="Copy full URL">${ICON.copy}</button></div></div>
+        <div class="pv"><span class="t" style="font-family:var(--sans);font-size:12px">Clicks on this link are followed to registrations and paid entries. Anything added after the short link (like ?utm_content=story-2) is passed through.</span></div>
+      </div>
+    </form>
+    <div class="mf"><button class="btn btn-g" type="button" data-x>Cancel</button><button class="btn btn-p" type="submit" form="mf" id="mGo">${e?"Save changes":"Create link"}</button></div>
+  </div>`);
+  const F = id => document.getElementById(id);
+  const slugEl=F("mSlug");
+  function check(slug){
+    if(locked) return {ok:true,msg:""};
+    if(!/^[a-z0-9-]{3,40}$/.test(slug)) return {ok:false,msg:"Use 3 to 40 lowercase letters, numbers or dashes."};
+    if(RESERVED.includes(slug)) return {ok:false,msg:"That word is reserved. Try another."};
+    if(links.some(l=>l.slug===slug && (!e || l.id!==e.id))) return {ok:false,msg:`${DOMAIN}/${slug} is taken. Try ${slug}-2.`};
+    return {ok:true,msg:`${DOMAIN}/${slug} is available`};
+  }
+  let qrTimer, valid=false;
+  function sync(){
+    st.src=slugify(F("mSrc").value); st.med=slugify(F("mMed").value); st.camp=slugify(F("mCamp").value); st.term=slugify(F("mTerm").value); st.content=slugify(F("mCont").value); st.uid=slugify(F("mUid").value);
+    st.slug=slugEl.value.trim(); st.title=F("mTitle").value.trim(); st.note=F("mNote").value.trim();
+    st.exp = F("mExpOn").checked ? F("mExp").value : ""; st.pw = F("mPwOn").checked;
+    document.querySelectorAll("#mPicks .pick").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===st.src)));
+    const c=check(st.slug); F("mStat").textContent=c.msg; F("mStat").className="status "+(c.msg?(c.ok?"ok":"bad"):"");
+    F("pS").textContent = DOMAIN+"/"+(st.slug||"…");
+    const q = utmPairs(st).map(([k,v])=>`<em>${k}=${esc(v)}</em>`).join("&amp;");
+    F("pL").innerHTML = esc(EVENT_URL) + (q?"?"+q:"");
+    valid = c.ok && !!st.src;
+    F("mGo").disabled = !valid;
+    clearTimeout(qrTimer); qrTimer=setTimeout(()=>drawQR(F("mQR"),"https://"+DOMAIN+"/"+(st.slug||"x")+"?qr=1"),120);
+  }
+  F("mPicks").addEventListener("click", ev => { const b=ev.target.closest("[data-s]"); if(!b) return; const s=SOURCES.find(x=>x.key===b.dataset.s); F("mSrc").value=s.key; F("mMed").value=s.medium; if(!F("mTitle").value) F("mTitle").value=s.label; sync(); });
+  F("mTags").addEventListener("click", ev => { const b=ev.target.closest("[data-t]"); if(!b) return; const id=b.dataset.t; st.tags = st.tags.includes(id) ? st.tags.filter(x=>x!==id) : [...st.tags,id]; b.setAttribute("aria-pressed",String(st.tags.includes(id))); });
+  F("mNewTag").onclick = () => toast("Name a new tag and pick its colour (in the product)");
+  if(F("mShuf")) F("mShuf").onclick = () => { slugEl.value=randSlug(); sync(); };
+  slugEl.addEventListener("input", () => { slugEl.value=slugEl.value.toLowerCase().replace(/[^a-z0-9-]/g,""); sync(); });
+  ["mSrc","mMed","mCamp","mTerm","mCont","mUid","mTitle","mNote","mExp","mDest"].forEach(id=>F(id).addEventListener("input",sync));
+  F("mExpOn").addEventListener("change",()=>{ F("mExpBox").hidden=!F("mExpOn").checked; sync(); });
+  F("mPwOn").addEventListener("change",()=>{ F("mPwBox").hidden=!F("mPwOn").checked; sync(); });
+  F("cpS").onclick = () => copy("https://"+DOMAIN+"/"+st.slug, e?"Copied short link":"Copied. It works once you create the link");
+  F("cpL").onclick = () => copy(longUrl(st),"Copied full URL");
+  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>toast(`Saves ${st.slug}-qr.${b.dataset.dl} (in the product)`));
+  F("mf").addEventListener("submit", ev => {
+    ev.preventDefault(); sync(); if(!valid) return;
+    if(e){ Object.assign(e,{title:st.title||e.title,src:st.src,med:st.med,camp:st.camp,term:st.term,content:st.content,uid:st.uid,tags:st.tags,note:st.note,exp:st.exp,pw:st.pw,slug:st.slug}); closeLayer(); go(); toast("Saved. Changes apply to future clicks"); }
+    else { const l={id:nextId++,slug:st.slug,title:st.title||src(st.src).label,src:st.src,med:st.med,camp:st.camp,term:st.term,content:st.content,uid:st.uid,tags:st.tags,clicks:0,uniq:0,regs:0,paid:0,note:st.note,arch:false,exp:st.exp,pw:st.pw,created:"Today",by:"You"};
+      links.unshift(l); state.tag="all"; state.search=""; closeLayer(); go(); copy("https://"+shortUrl(l),`Created and copied ${shortUrl(l)}`); }
+  });
+  sync();
+  setTimeout(()=>{ const first = e ? F("mTitle") : document.querySelector("#mPicks .pick"); first && first.focus(); },30);
+}
+function openQR(l){
+  openLayer(`<div class="small" role="dialog" aria-modal="true" aria-labelledby="qT"><h3 id="qT">${esc(l.title)}</h3>
+    <div class="qr" style="width:220px"><canvas id="qC" width="290" height="290" aria-label="QR code for ${esc(shortUrl(l))}"></canvas></div>
+    <span class="mono muted" style="font-size:13px">${esc(shortUrl(l))}</span>
+    <span class="dim" style="font-size:12px">Scans are counted as QR clicks.</span>
+    <div class="btns"><button class="btn btn-g" type="button" data-qdl="svg">SVG</button><button class="btn btn-p" type="button" data-qdl="png">Download PNG</button></div></div>`);
+  drawQR($("#qC"),"https://"+shortUrl(l)+"?qr=1");
+  document.querySelectorAll("[data-qdl]").forEach(b=>b.onclick=()=>toast(`Saves ${l.slug}-qr.${b.dataset.qdl} (in the product)`));
+}
+function openMenu(btn,l){
+  const r=btn.getBoundingClientRect();
+  openLayer(`<div class="menu" role="menu" style="top:${Math.min(r.bottom+6,innerHeight-230)}px;left:${Math.max(12,r.right-180)}px">
+    <button role="menuitem" type="button" data-m="open">View analytics</button><button role="menuitem" type="button" data-m="edit">Edit</button>
+    <button role="menuitem" type="button" data-m="dup">Duplicate</button><button role="menuitem" type="button" data-m="long">Copy full URL</button>
+    <button role="menuitem" type="button" data-m="arch">${l.arch?"Restore":"Archive"}</button></div>`, true);
+  $("#layer .menu").addEventListener("click", ev => { const m=ev.target.closest("[data-m]"); if(!m) return; closeLayer();
+    const k=m.dataset.m;
+    if(k==="open"){ state.view="link"; state.linkId=l.id; go(); }
+    if(k==="edit") openEditor(l);
+    if(k==="dup") openEditor(null,{title:l.title+" (copy)",src:l.src,med:l.med,camp:l.camp,term:l.term,content:l.content,uid:l.uid,tags:[...l.tags],note:l.note});
+    if(k==="long") copy(longUrl(l),"Copied full URL");
+    if(k==="arch"){ l.arch=!l.arch; go(); toast(l.arch?"Archived. It still counts registrations":"Restored"); }
+  });
+  $("#layer .menu button").focus();
+}
+
+/* ---------- Event binding ---------- */
+function bind(){
+  const v=$("#view");
+  v.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ state.tab=b.dataset.goto; state.view="list"; go(); });
+  const q=$("#q"); if(q){ q.oninput=()=>{ state.search=q.value; const pos=q.selectionStart; go(); const n=$("#q"); n.focus(); try{n.setSelectionRange(pos,pos)}catch(_){} }; }
+  const so=$("#sort"); if(so){ so.value=state.sort; so.onchange=()=>{ state.sort=so.value; go(); }; }
+  const ar=$("#arch"); if(ar) ar.onchange=()=>{ state.showArch=ar.checked; go(); };
+  v.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{ state.tag=b.dataset.tag; go(); });
+  v.querySelectorAll("[data-range]").forEach(b=>b.onclick=()=>{ state.range=b.dataset.range; go(); });
+  v.querySelectorAll("[data-bd]").forEach(b=>b.onclick=()=>{ state.bd=b.dataset.bd; go(); });
+  v.querySelectorAll("[data-group]").forEach(b=>b.onclick=()=>{ state.group=b.dataset.group; go(); });
+  v.querySelectorAll("[data-guest]").forEach(r=>{ r.onclick=()=>guestCard(GUESTS[+r.dataset.guest]); r.onkeydown=e=>{ if(e.key==="Enter") r.click(); }; });
+  v.querySelectorAll("[data-guest-ref]").forEach(r=>r.onclick=()=>{ const p=REFERRERS[+r.dataset.guestRef]; guestCard(G({name:p.name,st:"paid",when:"5 days ago",src:"instagram",med:"social",camp:"founders-peak-blr",link:"fp-blr-ig-bio",landing:"instagram.com"})); });
+  v.onclick = ev => {
+    const a = ev.target.closest("[data-act]");
+    if(a){ ev.stopPropagation(); const l = links.find(x=>x.id==a.dataset.id); const act=a.dataset.act;
+      if(act==="create") openEditor(null);
+      if(act==="copy") copy("https://"+shortUrl(l),"Copied "+shortUrl(l));
+      if(act==="qr") openQR(l);
+      if(act==="more") openMenu(a,l);
+      if(act==="edit") openEditor(l);
+      if(act==="back"){ state.view="list"; go(); }
+      if(act==="guest"){ state.view="guest"; go(); window.scrollTo({top:0}); }
+      if(act==="copyref") copy("https://ps8.club/r/K7M2QX","Copied your link");
+      if(act==="wa") toast("Opens WhatsApp with your link and a message");
+      if(act==="nshare") toast("Opens the phone's share sheet");
+      return; }
+    const r = ev.target.closest("[data-open]");
+    if(r){ state.view="link"; state.linkId=+r.dataset.open; state.range="30d"; go(); window.scrollTo({top:0}); }
+  };
+  v.onkeydown = ev => { const r=ev.target.closest && ev.target.closest("[data-open]"); if(r && ev.target===r && (ev.key==="Enter"||ev.key===" ")){ ev.preventDefault(); r.click(); } };
+}
+
+/* ---------- Start ---------- */
+function fromHash(){ const h=(location.hash||"").slice(1); if(h==="insights"){state.tab="Insights";state.view="list";} else if(h==="guest"){state.view="guest";} else if(h==="campaigns"){state.tab="Campaigns";state.view="list";} }
+fromHash(); addEventListener("hashchange",()=>{ fromHash(); go(); });
+go();
+})();
+</script>
+</body>
+</html>

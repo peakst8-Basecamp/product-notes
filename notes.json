@@ -350,6 +350,22 @@
         "The other registration emails (requests, reminders, waiver, invoice)",
         "Every other email about a club or event; opt-in and opt-out"
       ]
+    },
+    {
+      "id": "utm-links",
+      "title": "peakst8 Campaigns, Links and Referrals",
+      "folder": "utm-links/",
+      "status": "Scoping",
+      "next": "Jijin reviews the spec and data model; plan the ps8.club move off Dub",
+      "owner": "Jijin",
+      "updated": "2026-12-03",
+      "summary": "Know where every registration came from, inside Manage Event: every UTM and ad click ID stored on the registration and shown in Insights, our own ps8.club shortener and campaign builder at Dub parity (built in-house, no paid Dub), and a referral link for every guest. Every link shows clicks → registrations → paid.",
+      "links": {
+        "Product note": "utm-links/",
+        "Spec": "utm-links/spec/",
+        "Prototype": "utm-links/prototype/"
+      },
+      "milestones": []
     }
   ],
   "_kinds": "kind is \"Product feature\" or \"Design partner\". have / notYet are short plain lists of what exists today and what does not; release.ps8.in shows them."

@@ -59,3 +59,11 @@
 > A club sets up its own email system in its settings: a sender name, a sender address (moving to ps8.in, peakst8's separate domain for club mail) and its own HTML and subject for each email. Emails its athletes get then go out from the club, in the club's design; anything not customised stays in the peakst8 design. The registration OTP and Ticket Confirmation work today (merged 23 to 24 Nov 2026). The end state is every email about a club or one of its events; emails to hosts and peakst8's own campaigns stay peakst8.
 
 - [Product note](https://peakst8-basecamp.github.io/product-notes/custom-emails/): problem, what ships, emails and variables, where it's going, how it works, rules, sending domain, consent and opt-out, journeys, checklist, risks, decisions
+
+## peakst8 Campaigns, Links and Referrals
+
+> Know where every registration came from, inside Manage Event: every UTM and ad click ID stored on the registration and shown in Insights, our own ps8.club shortener and campaign builder at Dub parity (built in-house, no paid Dub), and a referral link for every guest. Every link shows clicks → registrations → paid. Scoping, Dec 2026.
+
+- [Product note](https://peakst8-basecamp.github.io/product-notes/utm-links/): objective, Luma vs us, Dub parity, how it works, how we build it, who does what
+- [Spec](https://peakst8-basecamp.github.io/product-notes/utm-links/spec/): scope, user stories, screens, data model, APIs, redirect and attribution flow, metric definitions, non-functional, exports, acceptance criteria, agentic build tasks, AGPL licence note
+- [Prototype](https://peakst8-basecamp.github.io/product-notes/utm-links/prototype/): Manage Event → Campaigns, link analytics, Insights, guest card, guest share view
