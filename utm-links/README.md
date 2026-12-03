@@ -8,6 +8,16 @@ Track every registration natively and run our own link shortener on `ps8.club`, 
 
 ## 1. Objective
 
+> **The ask: take inspiration from Dub.co and build this whole feature ourselves, ready for us to start using.**
+>
+> - **Dub.co is the reference.** Study what it does and how it works, then build our own version inside peakst8. No Dub subscription, and no Dub code.
+> - **Build all of it, not a pilot:** UTM tracking, the `ps8.club` shortener and campaign builder, Insights and guest referrals.
+> - **Ready to use means:**
+>   - Marketing creates links in Campaigns and reads results in Insights without asking engineering
+>   - `ps8.club` runs on our own redirect, with the existing Dub links moved across
+>   - Every acceptance check in the spec passes
+>   - Founders Peak is the first event running on it
+
 **What we're solving for**
 
 - Each event has one shareable link, and everyone shares the same one
