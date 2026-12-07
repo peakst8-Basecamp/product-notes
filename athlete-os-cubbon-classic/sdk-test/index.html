@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Cubbon Classic 10K: SDK embed test</title>
+<style>
+/* Stand-in for the organiser's own site. The peakst8 SDK adds a fixed bar at the
+   bottom of the page plus a spacer, so the page is long enough to scroll and check
+   that the bar stays pinned and the footer is not covered. */
+:root{color-scheme:dark;--bg:#060709;--surface:#121316;--fg:#fafafa;--muted:#a1a1aa;--line:rgba(255,255,255,.12);--cubbon:#ff5a1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px}
+.tag{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(36px,8vw,64px);line-height:1.05;margin:16px 0 8px;letter-spacing:-.02em}
+h1 span{color:var(--cubbon)}
+p{color:var(--muted);margin:0 0 16px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px}
+h2{margin:0 0 8px;font-size:18px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:14px}
+dt{color:var(--muted)}
+dd{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.ok{color:#34d399}.bad{color:#ef4444}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Test page, not the real site</span>
+  <h1>Cubbon Classic <span>10K</span></h1>
+  <p>21 March 2027, Cubbon Park, Bengaluru. This page stands in for cubbonclassic10k.com to test the peakst8 registration embed.</p>
+  <p>Compare with the original event: <a href="https://app.peakst8.club/event/cmwn5pxl1000006rst7x2i64n" target="_blank" rel="noopener" style="color:var(--cubbon)">app.peakst8.club/event/cmwn5pxl1000006rst7x2i64n</a></p>
+
+  <section>
+    <h2>Embed status</h2>
+    <dl>
+      <dt>SDK loaded</dt><dd id="s-sdk">checking…</dd>
+      <dt>Iframe mounted</dt><dd id="s-frame">checking…</dd>
+      <dt>Iframe URL</dt><dd id="s-src">-</dd>
+      <dt>Bar height</dt><dd id="s-height">-</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>What to check</h2>
+    <p>1. The peakst8 bar appears pinned to the bottom of the screen.</p>
+    <p>2. It stays pinned while you scroll, and the footer below is still fully visible at the end of the page.</p>
+    <p>3. Opening registration grows the bar (the height above changes) and checkout completes.</p>
+    <p>4. Add <code>?utm_source=test</code> to this page's URL: the same query string should show in the iframe URL above.</p>
+  </section>
+
+  <section><h2>About the race</h2><p>Filler content so the page scrolls.</p><p style="height:60vh"></p></section>
+  <section><h2>Route</h2><p>More filler content.</p><p style="height:60vh"></p></section>
+
+  <footer>End of page. If you can read this line above the peakst8 bar, the spacer works.</footer>
+</main>
+
+<script
+  src="https://unpkg.com/@peakst8/sdk@latest/dist/index.global.js"
+  data-base-url="https://app.peakst8.club"
+  data-event-id="cmwn5pxl1000006rst7x2i64n"
+></script>
+
+<script>
+// Reads back what the SDK added to the page, so problems show up without opening devtools.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function set(el, text, good) { el.textContent = text; el.className = good ? 'ok' : 'bad'; }
+  function check() {
+    var frame = document.querySelector('iframe[title="Peakst8 Events"]');
+    set($('s-sdk'), window.Peakst8SDK ? 'yes' : 'no (script failed to load)', !!window.Peakst8SDK);
+    set($('s-frame'), frame ? 'yes' : 'no', !!frame);
+    if (frame) {
+      $('s-src').textContent = frame.src;
+      $('s-height').textContent = frame.parentElement.style.height;
+    }
+  }
+  check();
+  setInterval(check, 500);
+})();
+</script>
+</body>
+</html>
