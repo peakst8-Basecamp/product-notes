@@ -67,3 +67,10 @@
 - [Product note](https://peakst8-basecamp.github.io/product-notes/utm-links/): objective, Luma vs us, Dub parity, how it works, how we build it, who does what
 - [Spec](https://peakst8-basecamp.github.io/product-notes/utm-links/spec/): scope, user stories, screens, data model, APIs, redirect and attribution flow, metric definitions, non-functional, exports, acceptance criteria, agentic build tasks, AGPL licence note
 - [Prototype](https://peakst8-basecamp.github.io/product-notes/utm-links/prototype/): Manage Event → Campaigns, link analytics, Insights, guest card, guest share view
+
+## peakst8 Training Module Migration
+
+> Training plans, the workout calendar, run scoring, the leaderboard and athlete analytics move from Yoska's backend into the peakst8 backend. Runs come in through Apple Health and Health Connect, so athletes no longer need Strava. Those stores hold less than Strava, so the leaderboard and analytics rules are re-based on basic run data. Strava stays as a fallback until PUMA Project 3 ends.
+
+- [Product note](https://peakst8-basecamp.github.io/product-notes/yoska-training-migration/): where it comes from, the problem, the requirement, what athletes get by device, goals, journeys, phases, risks, open decisions
+- [Technical spec](https://github.com/peakst8-Basecamp/product-notes/blob/main/yoska-training-migration/TECH-SPEC.md): what Apple Health and Health Connect hold, limits, new leaderboard and analytics rules, ingest API, schema, adapter rules, tests, work items

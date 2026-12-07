@@ -366,6 +366,38 @@
         "Prototype": "utm-links/prototype/"
       },
       "milestones": []
+    },
+    {
+      "id": "yoska-training-migration",
+      "title": "peakst8 Training Module Migration",
+      "folder": "yoska-training-migration/",
+      "status": "Scoping",
+      "next": "Device tests on Apple Watch, Garmin and Android, and a trial of Open Wearables as a universal connector",
+      "owner": "",
+      "updated": "2026-12-07",
+      "summary": "Training plans, the workout calendar, run scoring, the leaderboard and athlete analytics move from Yoska's backend into the peakst8 backend. Runs come in through Apple Health and Health Connect, so athletes no longer need Strava. Those stores hold less than Strava, so the leaderboard and analytics rules are re-based on basic run data. Strava stays as a fallback until PUMA Project 3 ends.",
+      "links": {
+        "Product note": "yoska-training-migration/",
+        "Technical spec": "https://github.com/peakst8-Basecamp/product-notes/blob/main/yoska-training-migration/TECH-SPEC.md",
+        "Prototype code": "https://github.com/peakst8-Basecamp/product-notes/tree/main/yoska-training-migration/code"
+      },
+      "milestones": [],
+      "kind": "Product feature",
+      "have": [
+        "Product note with the requirement",
+        "Technical spec: limits, new leaderboard and analytics rules, build plan",
+        "Apple Health test of a Strava run (3 Dec)",
+        "Prototype adapter from an Apple Health workout to today's scoring",
+        "Decision: Strava stays as a fallback until PUMA Project 3 ends"
+      ],
+      "notYet": [
+        "Tests on Apple Watch, Garmin and Android",
+        "Trial of Open Wearables as a universal connector",
+        "Health permissions and sync in the app",
+        "Scoring and leaderboard on the peakst8 backend",
+        "Decisions on pace, recovery bonus and challenges",
+        "Plans and calendar off Yoska"
+      ]
     }
   ],
   "_kinds": "kind is \"Product feature\" or \"Design partner\". have / notYet are short plain lists of what exists today and what does not; release.ps8.in shows them."

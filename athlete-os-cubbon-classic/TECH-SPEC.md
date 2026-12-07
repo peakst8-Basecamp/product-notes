@@ -6,6 +6,8 @@ For engineering. It covers what must be true technically before we onboard Cubbo
 
 Sections 6 and 7 apply to the whole platform, not only Cubbon: how the Strava integration scales, and the plan to move off Yoska for clubs, corporates, brands, races and coaches. **Scale and migration come before new features.** Cubbon is one design partner inside that plan.
 
+> **Updated 7 Dec 2026.** Moving the training module off Yoska (plans, run scoring, the leaderboard and athlete analytics, with Apple Health and Health Connect as the source of runs) is now a project of its own: [Training Module Migration](../yoska-training-migration/) and its [technical spec](../yoska-training-migration/TECH-SPEC.md). Where that spec and this one differ on activity data, scoring or the training part of the migration, that one is current.
+
 Back to the [README](README.md) (overview) and the [product note](https://peakst8-basecamp.github.io/product-notes/athlete-os-cubbon-classic/) (journeys, checklist, tests).
 
 ## Scale we're planning for
@@ -53,6 +55,8 @@ Missions, points and leaderboards all depend on getting each runner's runs in qu
 | A7 | **One activity ingest for every source**: Strava webhook, HealthKit and Health Connect all post the same shape (source, external id, type, start, distance, moving time, device). Duplicates are merged (same runner, start within 5 minutes, distance within 5%). Preference order: watch app, then Strava. | A run synced from a watch to both Strava and Apple Health must count once | Backend | 15 Jan |
 | A8 | **Fair play**: count only GPS or device-recorded runs; hold manual entries and anything faster than 2:30/km or with GPS jumps for organiser review | The leaderboard has to be trusted | Backend | 15 Jan |
 | A9 | **Activity → points in real time**: score missions when a run arrives, not in a daily 03:00 batch as Yoska does | Under 15 minutes from run to rank | Backend | 15 Jan |
+
+> **Updated 7 Dec 2026, after a device test on 3 Dec.** Apple Health and Health Connect hold only what each recording app writes. A run Strava saves to Apple Health carries type, start, end, total distance and calories, with no moving time, no per-kilometre record and an untimed route. So A4, A5 and A7 give summary-level data unless the runner's watch saves more: moving time is optional in the shared shape, the preferred copy of a run is the one with the most data (not "watch app, then Strava"), and A9's 15 minutes runs from the phone's sync, not from the end of the run. The changed scoring rules are in the [Training Module Migration technical spec](../yoska-training-migration/TECH-SPEC.md), sections 4 to 6 and 9.
 
 ## 2. Registration (Embedded Ticketing)
 
@@ -143,6 +147,8 @@ With webhooks, one read per new run. **Assumptions:** a connected runner logs 3 
 | Public category leaderboards built from Strava data | Show points and ranks only, pending Strava's answer |
 
 ## 7. Yoska migration plan (platform-wide)
+
+> **Updated 7 Dec 2026.** The training module's part of this plan (activity data, run scoring, the leaderboard, athlete analytics, plans and the calendar) has moved to [Training Module Migration](../yoska-training-migration/). This section still holds the plan for chat, broadcasts, missions, quizzes, organisations and the segment order.
 
 ### Why
 
