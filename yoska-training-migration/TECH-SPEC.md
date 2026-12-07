@@ -8,12 +8,13 @@ Back to the [README](README.md) (the requirement). This spec takes over the trai
 
 ## 1. Summary
 
+- **Why we are leaving Strava: it doesn't scale.** Strava's rate limit is per app, shared by every athlete. Yoska's app has 300 requests per 15 minutes and 3,000 per day, which carries a few hundred athletes and not a programme of thousands (6.7).
 - HealthKit and Health Connect are stores on the phone. They hold only what each recording app chooses to write, and our backend can reach them only through our app.
 - A run that Strava writes to HealthKit carries a summary: type, start, end, total distance, calories and an untimed route outline. **Seen.**
 - Today's training module reads much more from Strava's API: moving time, kilometre splits, laps, best efforts, a heart-rate stream and heart-rate zones.
 - So the scoring is re-based on four fields every source has (type, start, duration, distance). Everything richer is optional and switched on per run by a **coverage** check.
 - The mobile app uploads raw records. The backend normalises, de-duplicates, scores and stores. No scoring logic lives in the app.
-- **Strava stays as a legacy fallback until PUMA Project 3 ends** (decided 7 Dec 2026). The Strava data already stored remains. Onboarding offers Strava next to Apple Health and Health Connect for now. The three sources feed one activity store, so removing Strava later changes no scoring code.
+- **Strava stays as a legacy fallback until PUMA Project 3 ends** (decided 7 Dec 2026), with every request going through one BullMQ queue that keeps inside the limit. The Strava data already stored remains. Onboarding offers Strava next to Apple Health and Health Connect for now. The three sources feed one activity store, so removing Strava later changes no scoring code.
 - The details only Strava provides are **null** for athletes who never connect it. Every reader of an activity must handle null.
 - A prototype adapter already turns a HealthKit workout into the shapes today's scoring code reads. See [code/](code/).
 
@@ -413,12 +414,52 @@ Decided 7 Dec 2026: Strava stays until PUMA Project 3 ends, then it is removed.
 | Area | What happens |
 | --- | --- |
 | Existing data | Yoska's `strava_activities`, `project3_run_analysis` and `project3_athlete_zones` rows are imported as they are: activities into `Activity` with `source = strava`, analyses into `ActivityAnalysis`, zones into the zone store. Nothing is recomputed, so Project 3 scores don't move. |
-| Sync | The Strava sync (webhook, activity fetch, detail and streams for scored runs, zones) moves to the peakst8 backend as a self-contained module that writes through the Strava adapter. |
+| Sync | The Strava sync (webhook, activity fetch, detail and streams for scored runs, zones) moves to the peakst8 backend as a self-contained module that writes through the Strava adapter. Every request goes through the rate-limited queue below. |
 | Onboarding | Three connection options: Apple Health (iPhone), Health Connect (Android) and Strava. Any one is enough to finish. The Strava step sits behind a per-programme switch, on for now. |
 | Both connected | One run, one record, by the rules in 5.5. Strava's record is chosen while the connection is live. |
 | New athletes without Strava | `movingSec`, `elevationGainM`, `avgHr` and the analysis are null unless their Health data has them. Scoring follows 5.3; screens follow 5.4. |
 | Zones | Strava zones are used when present; otherwise peakst8's own `trainingzones`. New athletes always use peakst8's. |
 | Web-only athletes | Strava is their only source while it exists. |
+
+**Rate limits: one queue, one budget**
+
+Rate limiting is the main reason we are moving off Strava: the limit belongs to the app, not to each athlete, so every new athlete shares the same allowance. Yoska's Strava app has **300 requests per 15 minutes and 3,000 per day**. The legacy sync must never exceed that, and must degrade to "later", never to "failed".
+
+What it costs today: a webhook event leads to one activity-list request for that athlete, and each scored run needs two more (detail and streams). About **3 requests per run**.
+
+| Connected athletes on Strava | Requests on an average day | Requests on a Sunday | Sunday peak, per 15 min | Fits 300 / 3,000 with 20% headroom? |
+| --- | --- | --- | --- | --- |
+| 94 (PUMA Project 3 today) | ~120 | ~240 | ~15 | Yes, easily |
+| 500 | ~640 | ~1,290 | ~80 | Yes |
+| 900 | ~1,160 | ~2,310 | ~145 | Just. The daily limit is the one that binds. |
+| 1,750 (Cubbon's programme) | ~2,250 | ~4,500 | ~280 | No. Sunday's work would spill into Monday. |
+| 3,500 | ~4,500 | ~9,000 | ~560 | No |
+
+**Assumptions**, the same as the Cubbon spec: 3 runs a week per athlete; Sunday carries twice an average day, a quarter of it in one hour. Zones, token refreshes and backfills come on top.
+
+So the fallback is sized for Project 3 and a few hundred more athletes, which is what "legacy" means here. It is not the route for a large programme.
+
+How the queue works (BullMQ on the Redis the peakst8 backend already runs):
+
+| Piece | Design |
+| --- | --- |
+| **One queue for every Strava request** | `strava-fetch`. Nothing else in the codebase calls Strava. Job kinds: `sync-athlete` (activity list), `activity-detail`, `activity-streams`, `athlete-zones`, `backfill`, `token-refresh`. |
+| **Webhook receiver** | Answers Strava within 2 seconds and only enqueues. `sync-athlete` is added with a 60-second delay and a job id per athlete, so several events from one session become one request (today's debounce). |
+| **Shared budget in Redis** | Two counters: one per 15-minute window and one per UTC day. A worker takes a token from both before each request. The working limits are 80% of Strava's (240 and 2,400), the same share today's `shouldPause` uses. |
+| **Truth from Strava's headers** | After every response the worker reads `X-RateLimit-Limit` and `X-RateLimit-Usage` and corrects the counters, so the budget follows the real limit if Strava changes it and stays right if another process made a call. The 300 and 3,000 are config defaults, not constants. |
+| **When the budget is spent** | The worker pauses the queue until the window resets (BullMQ's manual rate limit) and puts the job back without using up an attempt. Strava's 15-minute windows reset on the quarter hour and the daily one at midnight UTC. Nothing is dropped. |
+| **A 429 anyway** | Treat as budget spent: set the counter to the limit, pause to the next window, re-queue. It should be rare; alert on it. |
+| **Priorities** | 1 new runs (`sync-athlete` from a webhook). 2 detail and streams for runs waiting to be scored. 3 token refresh needed by a waiting job. 4 zones (weekly). 5 nightly safety-net sync. 6 backfill on first connect. |
+| **Reserved share** | Backfill and the safety net may use at most half of each window, so a new connection or a nightly pass can't starve live runs. |
+| **No duplicate work** | Job ids are deterministic (`detail:<activityId>`, `streams:<activityId>`, `zones:<userId>`). Adding the same job twice is a no-op. Results are upserts. |
+| **Other failures** | 401: refresh the token once and retry. 404: mark the activity gone. Anything else: exponential backoff, up to 8 attempts, as today. |
+| **Fewer calls** | Fetch detail and streams only for runs paired to a scored planned workout. Skip the streams call when the detail says there is no heart rate and the splits are already in the detail. Never call Strava to rebuild a leaderboard. |
+
+What athletes see when the queue is busy: the run still appears, because the Apple Health or Health Connect copy arrives on its own path and is scored at summary level (5.5). Strava's detail follows when the budget allows and the run is re-scored once. For Strava-only athletes the run appears late, with "waiting for Strava" shown in the app.
+
+Watch: queue depth, age of the oldest waiting job, budget used per window, and 429s. Alert when a window passes 70% or the oldest job is older than 30 minutes (**Assumption**).
+
+This replaces Yoska's current approach (a database queue of pending analyses drained by a timed job, plus an in-memory webhook list that is lost on restart). It is the "fetch queue with a rate budget" from the Cubbon spec, section 6.
 
 **Keeping it removable**
 
@@ -446,6 +487,7 @@ Decided 7 Dec 2026: Strava stays until PUMA Project 3 ends, then it is removed.
 | Dual run: Strava and Health side by side for a test group | Health-sourced scores against Strava-sourced scores, run by run |
 | Sync soak: phones left closed for 24 and 72 hours | Real ingest lag on both platforms |
 | Duplicates: one run recorded on a watch and synced to Strava, both writing to Health | One activity, the richer one kept |
+| Strava queue under load: a burst of 1,000 webhook events against a stubbed Strava that enforces 300 per 15 minutes and 3,000 per day | No 429s, nothing dropped, new runs served before backfill, work resumes at the window reset |
 
 ### 6.9 Work items
 
@@ -461,6 +503,7 @@ Decided 7 Dec 2026: Strava stays until PUMA Project 3 ends, then it is removed.
 | T6 | Activity store, duplicates and superseding, Strava adapter into the same store | Backend | T4 |
 | T6a | Import Yoska's stored Strava activities, run analyses and zones as they are | Backend | T6 |
 | T6b | Move the Strava sync (webhook, fetch, detail and streams, zones) to the peakst8 backend as one module | Backend | T6 |
+| T6d | `strava-fetch` BullMQ queue: shared 15-minute and daily budget in Redis, header reconciliation, pause and re-queue at the limit, priorities, deterministic job ids, dashboards and alerts | Backend | T6b |
 | T6c | Onboarding: Apple Health or Health Connect, plus Strava behind a per-programme switch; any one completes the step | Mobile + backend | T1, T2 |
 | T7 | Port effort scoring, standings and the leaderboard with the changes in 5.3 | Backend | T6, decisions D1 to D4 |
 | T8 | Port run analysis, best times and zones; coverage-gated | Backend | T6 |
@@ -549,6 +592,8 @@ Whichever is chosen, sections 5 and 6.4 stay: our own activity store, coverage, 
 8. Do the phone's own distance samples (when the phone was carried) give usable moving time for a Strava-written run, given they arrive late (L15)?
 9. Which Strava app does the legacy sync use from the peakst8 backend? Project 3 athletes are connected through Yoska's Strava app. Running the sync with that app's credentials avoids asking them to reconnect; moving to peakst8's own app needs a reconnect (Cubbon spec, section 6). New athletes who pick Strava in onboarding need one answer too.
 10. Does peakst8's Strava app have the athlete capacity for new athletes who choose Strava in onboarding? (Cubbon spec, A1)
+11. Is 300 per 15 minutes and 3,000 per day the overall limit or the read limit of Yoska's Strava app? Strava reports both in separate headers; the budget should follow whichever is lower for the calls we make.
+12. How many athletes may pick Strava in onboarding before the fallback's capacity (about 900 on the assumptions in 6.7) is reached? The per-programme switch should close the Strava step before that.
 
 ## 9. What changes in the Cubbon Classic tech spec
 

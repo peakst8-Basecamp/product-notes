@@ -18,7 +18,7 @@ One finding shapes everything below. On 3 Dec 2026 we tested what Apple Health h
 | --- | --- | --- |
 | **An athlete** | Must have a Strava account and connect it before any run counts. | Runners who use only a phone, a watch app or another tracker can't take part, or drop off at the Strava step. |
 | **A club or organiser** | Their programme's leaderboard depends on Strava for every athlete. | A slow or failed Strava sync means missing runs, wrong ranks and support messages on race-prep weekends. |
-| **peakst8** | Training runs on Yoska's backend, a separate codebase with its own database and its own Strava app. | Two systems to keep in step. Strava limits how many athletes and requests an app may have, and its terms limit how Strava data can be stored and shown to other people. Yoska's Strava connections can't be moved to peakst8. |
+| **peakst8** | Every run comes through Strava, and Strava caps how many requests our app may make: 300 every 15 minutes and 3,000 a day, shared by all athletes. Training also runs on Yoska's backend, a separate codebase with its own database. | **It doesn't scale.** The allowance carries a few hundred athletes; a programme of thousands would wait hours or days for runs to appear. Two systems to keep in step. Strava's terms also limit how its data can be stored and shown to others. |
 
 ## 2. Who it's for
 
@@ -31,7 +31,8 @@ One finding shapes everything below. On 3 Dec 2026 we tested what Apple Health h
 
 ## 3. Why now
 
-- **Cubbon Classic's programme starts on 25 Jan 2027** with up to 3,500 registered runners. Strava's standard limits don't carry that many (see the Cubbon tech spec, section 6).
+- **Strava's request limit is the main reason.** The limit belongs to our app, not to each athlete, so every athlete we add shares the same 300 requests per 15 minutes and 3,000 per day. Each run costs about three requests. That is fine for PUMA Project 3's 94 athletes and breaks somewhere around 900 (technical spec, 6.7).
+- **Cubbon Classic's programme starts on 25 Jan 2027** with up to 3,500 registered runners, well past that point.
 - **Multi-organisation onboarding is live** (19 Nov 2026). More programmes are coming, and each one adds athletes to a system we plan to leave.
 - **The 3 Dec test changed the plan.** The earlier plan assumed Apple Health and Health Connect could replace Strava like for like. They can't. The scoring rules need to change before the build starts, not after.
 
@@ -83,6 +84,7 @@ If we wait, every new programme is built on Yoska and Strava, and the move gets 
 | R10 | **Consent and deletion.** Separate consent for each source and for appearing on a leaderboard. Disconnecting stops syncing and removes that source's data. Health data is never used for advertising. |
 | R11 | **No gap for current athletes.** PUMA Project 3 athletes keep their points, streaks and history through the move. |
 | R12 | **Strava as a fallback until Project 3 ends.** The Strava connection keeps working, Strava data already stored stays, and onboarding offers Strava as an optional step alongside Apple Health and Health Connect. An athlete can use any one of the three, or Strava together with Health. |
+| R12a | **Strava never goes over its limit.** Every Strava request waits its turn in a queue that keeps inside the allowance. When it's busy, Strava detail arrives later; it is never lost, and new runs go ahead of catching up on old ones. |
 | R13 | **Empty is normal.** Details that only Strava provides are empty for athletes who never connect it. Screens show what exists and say plainly what isn't available; scoring never fails or scores zero because a detail is empty. |
 | R14 | **Strava can be removed cleanly.** The Strava step in onboarding can be switched off per programme, and the whole connection removed after Project 3, without changing how Health-sourced runs are scored. |
 
@@ -149,6 +151,7 @@ Dates follow the Cubbon Classic gates: data sources by 15 Jan 2027 and the progr
 | Runs arrive late because the phone didn't sync | Medium | Medium | Sync when the app opens; keep the week open briefly; show the last sync time |
 | Easier to fake a run than with a device-only source | Medium | Medium | Fair-play rules (R7) and organiser review |
 | App Store or Play review delays the Health permissions | Medium | High | Submit early with the privacy policy updated; Strava stays available until approved |
+| More athletes choose Strava in onboarding than its allowance can carry | Medium | Medium | The queue delays instead of failing; the Strava step can be switched off per programme before the limit is near; Health is the default choice |
 | The same run arrives from Strava and from Health with different numbers | High | Medium | One run, one record: prefer the fuller one and keep that choice. Re-score once if the fuller copy arrives second, and show the athlete why. |
 | Athletes with Strava get features others don't, and it reads as unfair | Medium | Medium | Same points ceiling for everyone (R3); the extra detail is insight only |
 | Strava's terms on storing and showing its data | Medium | High | Legal reading before new programmes are offered the Strava step; other athletes see points and ranks only |
