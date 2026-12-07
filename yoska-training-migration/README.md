@@ -10,6 +10,8 @@ This started as a sub-requirement of [Cubbon Classic 10K](../athlete-os-cubbon-c
 
 It covers the training module only: plans, the calendar, run scoring, the leaderboard and athlete analytics. Chat, broadcasts, missions and quizzes stay in the Cubbon spec's migration plan.
 
+An earlier internal plan (30 Nov 2026, "v2") lays out the whole move in 14 phases, from coaches and the workout library to the PUMA partner app and chat. It was written before the test below and assumes Strava stays the source of runs. That plan remains the backbone for the parts this note doesn't cover; this note changes where runs come from and how they are scored. The technical spec, section 10, shows how the two fit.
+
 One finding shapes everything below. On 3 Dec 2026 we tested what Apple Health holds for a run recorded in Strava. It holds the basics (what, when, how far, how long) and little else. Strava's own service holds far more for the same kind of run. So the leaderboard and analytics rules have to change to work on the basics. The detail is in the [technical spec](TECH-SPEC.md).
 
 ## 1. The problem
@@ -87,6 +89,8 @@ If we wait, every new programme is built on Yoska and Strava, and the move gets 
 | R12a | **Strava never goes over its limit.** Every Strava request waits its turn in a queue that keeps inside the allowance. When it's busy, Strava detail arrives later; it is never lost, and new runs go ahead of catching up on old ones. |
 | R13 | **Empty is normal.** Details that only Strava provides are empty for athletes who never connect it. Screens show what exists and say plainly what isn't available; scoring never fails or scores zero because a detail is empty. |
 | R14 | **Strava can be removed cleanly.** The Strava step in onboarding can be switched off per programme, and the whole connection removed after Project 3, without changing how Health-sourced runs are scored. |
+| R15 | **The PUMA partner app keeps working.** It reads workouts and the leaderboard from us. What it receives stays the same, or changes in step with the partner's own release. |
+| R16 | **Switch at a clean moment.** A programme moves at the start of a week, ideally between seasons, and only after the new system has matched the old one's results for a full week. For two weeks after, we can switch back. |
 
 ## 5. Goals and non-goals
 
@@ -139,6 +143,8 @@ If we wait, every new programme is built on Yoska and Strava, and the move gets 
 | **5 · Remove Strava** | After PUMA Project 3 ends: the Strava step leaves onboarding, syncing stops, connections are closed. Stored Strava data is kept or deleted as legal advises. | Project 3 has finished and its final results are published |
 | Later / not planned | Recording runs in the app. Watch makers connected directly (Garmin and others), if the connector trial supports it. | |
 
+These phases cover runs, scoring and the leaderboard. Coaches, the workout library, the partner app, the coach web app and chat follow the 30 Nov plan's phases (technical spec, section 10).
+
 Dates follow the Cubbon Classic gates: data sources by 15 Jan 2027 and the programme on 25 Jan 2027. The engineer's proof of concept confirms or moves them.
 
 ## 9. Risks
@@ -146,6 +152,8 @@ Dates follow the Cubbon Classic gates: data sources by 15 Jan 2027 and the progr
 | Risk | Likelihood | Impact | What we'll do |
 | --- | --- | --- | --- |
 | Watches save less than we expect, so "detailed" features reach few athletes | Medium | Medium | Phase 0 tests before we promise them. Scoring never depends on them. A universal connector that reads the watch maker's own service is the way to get detail back. |
+| A switch in the middle of a week or season splits results across two systems | Medium | High | Switch on a Monday between seasons where possible (Season 2 of Project 3 runs from 23 Nov 2026 for 12 weeks); freeze manual re-scores during the switch |
+| Project 3 athletes mostly train with heart rate (47 of 49 have zones; 89% of easy runs have heart rate), and it may not reach Apple Health | Medium | High | They stay on Strava until Project 3 ends; phase 0 tests whether heart rate reaches Health |
 | Ranks change when the rules change | High | High | Replay a month of real data, show athletes and PUMA the differences, change rules only between programme cycles |
 | Athletes refuse or half-allow Health access | Medium | High | Ask at the right moment with a plain reason; the app can't see a refusal on iPhone, so it prompts when no data arrives |
 | Runs arrive late because the phone didn't sync | Medium | Medium | Sync when the app opens; keep the week open briefly; show the last sync time |
@@ -168,6 +176,7 @@ Dates follow the Cubbon Classic gates: data sources by 15 Jan 2027 and the progr
 | Do split and zone challenges earn the bonus, or only challenges everyone can do? | Product | Before phase 2 | Proposed: only challenges everyone can do, for new programmes. Project 3 keeps its current challenges until it ends. |
 | Do we use a universal connector ([Open Wearables](https://github.com/the-momentum/open-wearables), open source, self-hosted) in place of building each connection ourselves? It could bring in Garmin and other watches with full detail, which Apple Health and Health Connect don't carry. It doesn't change what those two stores hold. | Engineering + product | End of phase 0 | Trial first; options in the technical spec, 6.10 |
 | Who builds the mobile work: the Project 3 app team or a separate team? | Engineering | Phase 0 | |
+| Decisions still open from the 30 Nov plan: who builds the coach web app, the switch-over date, the partner app's release timing, what happens to old app versions, heart rate in easy-run scoring | Product + engineering | Before phase 3 | Listed in the technical spec, 10.5 |
 | Coach tools (plan builder, calendar): rebuild on peakst8 or keep on Yoska for now? | Product | 31 Jan 2027 (from the Cubbon spec) | |
 
 ## 11. Build

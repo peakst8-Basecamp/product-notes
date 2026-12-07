@@ -35,6 +35,10 @@ The training module lives in Yoska's backend (Express, Sequelize, MySQL). These 
 | Athlete analytics | `project3/athleteAnalysis.js`, `activityAnalytics.js`, `trainingLoad.js`, `weeklyReport.js`, `wearableWeeklyProgress.js`, `wearableDailyProgress.js`, `athleteProfileAnalytics.js` | Stored activities: mostly `distance`, `moving_time`, local start, `type` |
 | Community challenge leaderboards | `communityChallengeLive.js`, `utils/challengeActivities.js` | `distance`, `moving_time`, `total_elevation_gain`, `manual`, `private` |
 
+**Size of the move.** Yoska's database (`yta2`) had 181 tables in use across 15 areas when counted on 1 Dec 2026 from the live database and the code (source: the earlier "Yofit database map", now out of date as a plan). That map marks which tables move to peakst8; the table-by-table list should be brought into this spec before T13.
+
+**The gamification engine is a second reader.** Weekly challenges run in a separate gamification service with its own database, and it reads Yoska's tables directly (the run analyses and zones among them). When those tables move, it needs a new way to read them: an API on the peakst8 backend, or its own copy fed by events. See open question 13. peakst8 also calls the engine's other challenge API (assigned challenges, participation counts, accepting a challenge); those calls break if only the weekly-challenge module moves, so either move them too or keep the engine running for them.
+
 What Yoska stores from Strava today: one row per activity with the whole summary JSON (`strava_activities`), one row per analysed run with splits, laps and seconds per zone (`project3_run_analysis`), and one row of zones per athlete (`project3_athlete_zones`). The raw heart-rate stream is not kept.
 
 ## 3. What the two stores give us
@@ -141,6 +145,8 @@ The total stays **run effort points + recovery bonus + challenge bonus**. Ties s
 
 An activity whose chosen record came from Strava is scored exactly as today. The right-hand column is what applies when the chosen record came from Apple Health or Health Connect.
 
+**Carried over unchanged from today's behaviour** (detail in section 10.2): seasons, with closed seasons frozen; the weekly-500 normalisation (a week is worth 500 run points shared over the planned scored runs); the newest-saved rule between Best 5K zones and zone-calculator zones; the target-pace fallback; participant status; and all six re-score triggers. This spec adds a seventh trigger: a fuller copy of a run arriving from another source (5.5).
+
 **PUMA Project 3 keeps its current rules until it ends**: its athletes are on Strava and Ultrahuman, so its split and zone challenges and its recovery bonus carry on unchanged. The new rules are the default for programmes that start on the peakst8 backend.
 
 | Part | Today | With HealthKit and Health Connect |
@@ -158,7 +164,7 @@ An activity whose chosen record came from Strava is scored exactly as today. The
 | **Elevation on community boards** | `total_elevation_gain` | Shown only when `hasElevation`; never ranked on |
 | **Freshness** | Webhook, then score | Score when the upload arrives. A week's recovery and challenge bonuses are paid after a grace period (proposed 24 hours, **Assumption**) so late syncs count. A run arriving after that re-scores its week (Yoska's `rescoreWeek.js` is the starting point). |
 
-Summary-level challenges that work for everyone: weekly distance target, number of runs, runs on N different days, a long run of at least X km, every planned run completed, a run before a set time of day.
+Summary-level challenges that work for everyone: weekly distance target, number of runs, runs on N different days, a long run of at least X km, every planned run completed, a run before a set time of day. Of the nine evaluators that exist today, three already fit; section 10.3 maps each one to the data it needs.
 
 ### 5.4 Athlete analytics
 
@@ -293,7 +299,7 @@ If the app stays on Flutter, a single health plugin can cover the reads on both 
 
 ### 6.4 Backend
 
-Proposed for the peakst8 backend, following the layout of the Memberships code package (routes, controllers, services, repositories, infrastructure). The peakst8 backend was not open while this was written, so names and placement are a proposal.
+Proposed for the peakst8 backend, following the layout of the Memberships code package (routes, controllers, services, repositories, infrastructure). The peakst8 backend was not open while this was written, so names and placement are a proposal. From the 29 Nov review in section 10: it is PostgreSQL with uuid keys, already runs BullMQ jobs and crons on IST with Redis, S3 and Firebase, and has no test runner yet. It already has `Leaderboard`, `LeaderboardActivity` and `StravaActivity` models for event leaderboards, so training tables take a `Training` prefix.
 
 | Piece | Where | Does |
 | --- | --- | --- |
@@ -311,7 +317,7 @@ Schema sketch (Prisma):
 
 ```prisma
 model HealthIngestBatch {
-  id             String   @id @default(cuid())
+  id             String   @id @default(uuid())
   userId         String
   platform       String   // healthkit | health_connect
   appVersion     String?
@@ -322,8 +328,8 @@ model HealthIngestBatch {
   error          String?
 }
 
-model Activity {
-  id               String   @id @default(cuid())
+model TrainingActivity {
+  id               String   @id @default(uuid())
   userId           String
   source           String   // healthkit | health_connect | strava | manual
   externalId       String
@@ -350,7 +356,7 @@ model Activity {
   @@index([userId, startUtc])
 }
 
-model ActivityAnalysis {
+model TrainingActivityAnalysis {
   activityId  String  @id
   status      String  // done | unavailable
   note        String?
@@ -371,9 +377,49 @@ model HealthConnection {
 }
 ```
 
-`movingSec`, `elevationGainM`, `avgHr` and every `ActivityAnalysis` field are null when the source didn't have them. For a new athlete with no Strava and a summary-level writer, that is the usual case.
+`movingSec`, `elevationGainM`, `avgHr` and every `TrainingActivityAnalysis` field are null when the source didn't have them. For a new athlete with no Strava and a summary-level writer, that is the usual case.
 
 Raw samples (heart rate, distance, route) are not kept in tables. The analysis keeps the answers, as Yoska does today. The raw batch is kept for reprocessing and deleted after a set period (proposed 90 days, **Assumption**).
+
+### 6.4.1 The normaliser, step by step
+
+The normaliser is the worker that turns whatever a source sends into one common `TrainingActivity`, so scoring never needs to know where a run came from. It runs on the server after the raw upload is stored.
+
+```text
+raw batch stored → adapter → coverage → duplicates → analysis → pair and score
+   (unchanged)   (per source) (what it   (one run,   (only if    (same rules for
+                               really     one record) coverage    every source)
+                               has)                   allows)
+```
+
+| Step | What happens | Why |
+| --- | --- | --- |
+| 1. Store raw | The upload is saved exactly as received, then a job is queued. | A mapping bug is fixed by re-running stored batches through a corrected adapter. No app release. |
+| 2. Pick the adapter | One per source: HealthKit, Health Connect, Strava. Each is a pure function, raw record in, common record out. | Easy to test on fixtures; one place per source to change. |
+| 3. Map and convert | Type to our enum (the original kept). Units to metres, seconds, kcal, bpm, and UTC with the local offset. Identity is source plus the source's own id, saved as an upsert. | One vocabulary downstream; retries are harmless. |
+| 4. Derive, from real data only | Moving time from pause events; splits from distance over time; a one-second heart-rate series from samples (rules in 6.5). What the source didn't have stays null. | Nothing is guessed and null is never zero (5.1). |
+| 5. Coverage | The flags in 5.2 are computed and stored on the row. | Everything downstream checks coverage, not the source name. |
+| 6. Duplicates | Match by Strava id where present, else same type and overlapping time. Keep the copy with the best coverage; mark the other superseded (5.5). | One run counts once. |
+| 7. Analyse | With coverage: splits, laps, seconds per zone. Without: the analysis row is `unavailable` with the reason. | Screens can say why a detail is missing. |
+| 8. Pair and score | Match to the planned workout and score by 5.3. | Same rules whatever the source. |
+
+Each row records the adapter version that produced it. One bad record never fails a batch; an unknown record type is kept raw and skipped.
+
+The same kind of run from two sources, using the two runs from the 3 Dec test:
+
+| Field | From HealthKit (Strava's copy) | From the Strava API |
+| --- | --- | --- |
+| `type` | run | run |
+| `distanceM` | 77 | 1,193.8 |
+| `elapsedSec` | 58 | 1,934 |
+| `movingSec` | null | 674 |
+| `elevationGainM` | null | 12.3 |
+| Splits | None possible | 2 |
+| `coverage.canSplitByKm` | false | true |
+| `coverage.canScoreZones` | false | false (no sensor) |
+| Pace score | Provisional | Scored normally |
+
+Both land in the same table with the same columns. The scorer reads the row and its coverage and never asks which source it was. That is also what lets the Strava adapter be deleted later with no change to scoring.
 
 ### 6.5 Adapter rules
 
@@ -413,7 +459,7 @@ Decided 7 Dec 2026: Strava stays until PUMA Project 3 ends, then it is removed.
 
 | Area | What happens |
 | --- | --- |
-| Existing data | Yoska's `strava_activities`, `project3_run_analysis` and `project3_athlete_zones` rows are imported as they are: activities into `Activity` with `source = strava`, analyses into `ActivityAnalysis`, zones into the zone store. Nothing is recomputed, so Project 3 scores don't move. |
+| Existing data | Yoska's `strava_activities`, `project3_run_analysis` and `project3_athlete_zones` rows are imported as they are: activities into `TrainingActivity` with `source = strava`, analyses into `TrainingActivityAnalysis`, zones into the zone store. Nothing is recomputed, so Project 3 scores don't move. |
 | Sync | The Strava sync (webhook, activity fetch, detail and streams for scored runs, zones) moves to the peakst8 backend as a self-contained module that writes through the Strava adapter. Every request goes through the rate-limited queue below. |
 | Onboarding | Three connection options: Apple Health (iPhone), Health Connect (Android) and Strava. Any one is enough to finish. The Strava step sits behind a per-programme switch, on for now. |
 | Both connected | One run, one record, by the rules in 5.5. Strava's record is chosen while the connection is live. |
@@ -435,7 +481,9 @@ What it costs today: a webhook event leads to one activity-list request for that
 | 1,750 (Cubbon's programme) | ~2,250 | ~4,500 | ~280 | No. Sunday's work would spill into Monday. |
 | 3,500 | ~4,500 | ~9,000 | ~560 | No |
 
-**Assumptions**, the same as the Cubbon spec: 3 runs a week per athlete; Sunday carries twice an average day, a quarter of it in one hour. Zones, token refreshes and backfills come on top.
+**Assumptions**, the same as the Cubbon spec: 3 runs a week per athlete; Sunday carries twice an average day, a quarter of it in one hour. Zones, token refreshes and backfills come on top. The 94 is from the Cubbon spec; the 30 Nov plan's figures imply about 49 athletes on the board, so today's load is lower still.
+
+These are the limits of **Yoska's** Strava app. peakst8's own Strava app is connect-only, has no webhook and sits on Strava's default of 1,000 requests a day (30 Nov plan). That is one more reason to run the fallback on Yoska's app (open question 9).
 
 So the fallback is sized for Project 3 and a few hundred more athletes, which is what "legacy" means here. It is not the route for a large programme.
 
@@ -465,7 +513,7 @@ This replaces Yoska's current approach (a database queue of pending analyses dra
 
 - All Strava code sits in one module with one entry into the shared pipeline (the adapter). No scoring, analytics or leaderboard code imports from it.
 - Columns that only Strava fills are nullable from day one, so removing Strava needs no schema change.
-- `stravaActivityId` on `Activity` is a link, not a key. Identity is `(user, source, external id)`.
+- `stravaActivityId` on `TrainingActivity` is a link, not a key. Identity is `(user, source, external id)`.
 
 **Removing it, after Project 3 ends**
 
@@ -481,10 +529,12 @@ This replaces Yoska's current approach (a database queue of pending analyses dra
 
 | Test | What it proves |
 | --- | --- |
+| **Prerequisite:** a test runner in the peakst8 backend, which has none today. Translate Yoska's and the engine's tests (about 800) into golden tests built from real recorded weeks. | That ported scoring gives the same numbers before anything changes |
 | Adapter unit tests on fixtures from real exports, one per source in section 3 | The mapping, per writer |
 | The generated-run comparison in [code/run.js](code/run.js) | Conversion matches the current analysis |
 | **Replay**: one month of PUMA Project 3 runs re-scored with coverage forced to summary level | How far points and ranks move when moving time, splits and zones are absent. This is the number product needs for decisions D1 to D4. |
 | Dual run: Strava and Health side by side for a test group | Health-sourced scores against Strava-sourced scores, run by run |
+| Shadow run before each cutover: compute at least one full week on peakst8 from copied data and compare with Yoska, in the athlete's time zone | Per-run effort, normalised points, week totals, recovery bonus, challenge verdicts and ranks match. Cut over only with no unexplained difference. |
 | Sync soak: phones left closed for 24 and 72 hours | Real ingest lag on both platforms |
 | Duplicates: one run recorded on a watch and synced to Strava, both writing to Health | One activity, the richer one kept |
 | Strava queue under load: a burst of 1,000 webhook events against a stubbed Strava that enforces 300 per 15 minutes and 3,000 per day | No 429s, nothing dropped, new runs served before backfill, work resumes at the window reset |
@@ -494,6 +544,8 @@ This replaces Yoska's current approach (a database queue of pending analyses dra
 | # | Work | Team | Depends on |
 | --- | --- | --- | --- |
 | T0 | Phase 0 device tests; fill the table in section 3 | Mobile + backend | Test devices |
+| T0b | Add a test runner to the peakst8 backend; golden tests from Yoska's and the engine's tests | Backend | — |
+| T0c | MySQL to PostgreSQL mapping: types, keys (keep Yoska's ids for workouts, activities and scores; re-key users only) and local-time columns | Backend | — |
 | T0a | Open Wearables spike: the eight questions in 6.10, with a recommendation of A, B or C | Backend + mobile | Test devices, a Garmin developer account |
 | T1 | Health permissions and raw read on iOS; debug screen that prints one workout's coverage | Mobile | — |
 | T2 | The same on Android, including the Play health declaration | Mobile | — |
@@ -508,7 +560,7 @@ This replaces Yoska's current approach (a database queue of pending analyses dra
 | T7 | Port effort scoring, standings and the leaderboard with the changes in 5.3 | Backend | T6, decisions D1 to D4 |
 | T8 | Port run analysis, best times and zones; coverage-gated | Backend | T6 |
 | T9 | Port athlete analytics services (5.4) | Backend | T6 |
-| T10 | Challenge data needs in the gamification service; summary-level challenge set | Backend + product | D4 |
+| T10 | Challenge data needs in the gamification service; summary-level challenge set; a new read path for it once run analyses and zones leave Yoska's database | Backend + product | D4 |
 | T11 | Background sync, second read for late samples, last-sync display, prompts | Mobile | T1, T2 |
 | T12 | Replay of a PUMA month; report of differences | Backend | T7 |
 | T13 | Plans and calendar on the peakst8 backend | Backend | Coach tools decision |
@@ -544,7 +596,7 @@ Store submissions follow the Cubbon spec's gates (A4 to A6): both stores approve
 
 | Option | What we'd do | For | Against |
 | --- | --- | --- | --- |
-| **A · Full connector** | Run Open Wearables next to the peakst8 backend. Its webhooks feed our `Activity` store through one more adapter. | Many sources for one integration; Garmin detail; Ultrahuman | A second service and database to run and secure; early-stage; a second copy of health data to govern |
+| **A · Full connector** | Run Open Wearables next to the peakst8 backend. Its webhooks feed our `TrainingActivity` store through one more adapter. | Many sources for one integration; Garmin detail; Ultrahuman | A second service and database to run and secure; early-stage; a second copy of health data to govern |
 | **B · Mobile SDK only** | Use its Flutter SDK in the app, pointed at our own ingest endpoint | Less mobile code to write; no second service | Our endpoint must match its sync contract; we depend on a 0.0.x plugin for a core flow |
 | **C · Reference only** | Build as in 6.1 to 6.5; read its mappings and SDK code (MIT) for guidance | No new dependency | No saving beyond ideas |
 
@@ -590,10 +642,12 @@ Whichever is chosen, sections 5 and 6.4 stay: our own activity store, coverage, 
 6. How long does background delivery take in practice on iOS, and how reliable is periodic work on the Android phones our athletes use?
 7. Does the Flutter health plugin expose workout events, metadata and routes, or is native code needed?
 8. Do the phone's own distance samples (when the phone was carried) give usable moving time for a Strava-written run, given they arrive late (L15)?
-9. Which Strava app does the legacy sync use from the peakst8 backend? Project 3 athletes are connected through Yoska's Strava app. Running the sync with that app's credentials avoids asking them to reconnect; moving to peakst8's own app needs a reconnect (Cubbon spec, section 6). New athletes who pick Strava in onboarding need one answer too.
+9. **Proposed: keep Yoska's Strava app for the fallback.** No athlete reconnects, the limit is higher than peakst8's app, and Strava allows only one webhook subscription per app, so moving the webhook is one switch (while both systems run, the receiver forwards events to the other). Still to confirm: which Strava app does the legacy sync use from the peakst8 backend? Project 3 athletes are connected through Yoska's Strava app. Running the sync with that app's credentials avoids asking them to reconnect; moving to peakst8's own app needs a reconnect (Cubbon spec, section 6). New athletes who pick Strava in onboarding need one answer too.
 10. Does peakst8's Strava app have the athlete capacity for new athletes who choose Strava in onboarding? (Cubbon spec, A1)
 11. Is 300 per 15 minutes and 3,000 per day the overall limit or the read limit of Yoska's Strava app? Strava reports both in separate headers; the budget should follow whichever is lower for the calls we make.
 12. How many athletes may pick Strava in onboarding before the fallback's capacity (about 900 on the assumptions in 6.7) is reached? The per-programme switch should close the Strava step before that.
+13. How does the gamification engine read run analyses, zones and scores once they live in the peakst8 backend? It reads Yoska's database directly today. It must also learn each challenge's data need and each athlete's coverage (5.3).
+14. Which of Yoska's 181 tables move, which are rebuilt and which are retired? The earlier database map has a first answer per table.
 
 ## 9. What changes in the Cubbon Classic tech spec
 
@@ -606,3 +660,101 @@ Whichever is chosen, sections 5 and 6.4 stay: our own activity store, coverage, 
 | Section 6, "Source mix": Apple Health and Health Connect first | Still right for scale and reach. It is not like for like: summary-level scoring applies (5.3). |
 | Section 7, phase 1 and phase 2 | Training parts are planned here. Chat, broadcasts, missions and quizzes stay there. |
 | Section 6 "Source mix" and open question 7: Garmin's programme or an aggregator (Terra, Spike, Open Wearables) as build-or-buy | Open Wearables is being evaluated first, in a phase 0 spike (6.10). |
+
+## 10. Carried over from the 30 Nov migration plan (v2)
+
+An earlier internal plan, "Training module migration plan: Yoska to peakst8 (v2)", dated 30 Nov 2026, covers the whole training module in 14 phases: coaches, the workout library, blocks, assignment and calendar, Strava, Ultrahuman, challenges, scoring, the partner API, the coach web app, progress, missing activity, chat, and removing Yoska. It was written before the 3 Dec test, so it assumes Strava stays the source of runs.
+
+How the two fit together: **that plan remains the backbone for everything this spec doesn't cover. This spec replaces its data-source and scoring assumptions.** 10.5 lists exactly what changes.
+
+### 10.1 What it found in the peakst8 backend (main, 29 Nov)
+
+| Finding | Effect here |
+| --- | --- |
+| PostgreSQL with uuid keys; Yoska is MySQL with integer ids and local-time date columns | Work item T0c. Copying local times wrongly shifts runs onto the wrong day. |
+| No tests and no test runner | Work item T0b, before any scoring is ported |
+| BullMQ jobs and crons on IST, push tokens, S3, Redis and Firebase already exist | Reuse them. The Strava queue (6.7) and the normalise worker (6.4) are new queues on the same setup. |
+| Its own Strava app is connect-only with no webhook; `StravaActivity` keeps no moving time, heart rate, splits or laps | The legacy Strava sync is new work in peakst8, not a small extension (T6b) |
+| `Club.yoskaOrganizationId` and `TrainingProgramme.yoskaProgrammeId` already link programmes | Use them for scope; no new mapping |
+| Adapters already define the app's response shapes | Ported code returns the same shapes |
+| `Leaderboard`, `LeaderboardListItem`, `LeaderboardActivity` and `PumaAthleteScore` exist for other features | `Training` prefix on new tables (6.4) |
+| Two app generations call the backend (`/puma/*` for older builds, `/training/*` for current) | Both must keep working, or old builds are forced to update |
+
+### 10.2 Today's behaviour to port as it is
+
+These changed in Yoska between 18 and 30 Nov. A port from older code would bring back fixed bugs.
+
+| Behaviour | Rule | With Health as a source |
+| --- | --- | --- |
+| **Seasons** | Every board, total, challenge list and history is limited to the current season. Week numbers are season weeks. Closed seasons are frozen and never re-scored. Season 2 runs from 23 Nov 2026 for 12 weeks. | Unchanged. A late Health sync for a closed season is stored but not scored. |
+| **Weekly-500** | Each athlete's week is worth 500 run points, shared over the planned scored runs. The API returns the 0 to 100 effort score and the normalised points. | Unchanged |
+| **Recovery bonus** | Ultrahuman's recovery index against the athlete's own 7-day mean (at least 4 days). Not the sleep score. | Unchanged for Project 3; see D3 for others |
+| **Two zone sources** | Best 5K zones and zone-calculator zones; scoring uses whichever was saved last. A faster Strava 5K can replace a staff Best 5K. | The Strava 5K source disappears for Health-only athletes (5.4) |
+| **Target-pace fallback** | A blank coach pace is filled in responses from the athlete's zone range; nothing is written. | Unchanged |
+| **Re-score triggers** | Per sync; a same-kind activity landing within 4 hours; nightly at 00:30 IST over 14 days; approval of a missing activity; "Re-score week"; "Recalculate leaderboard". | All kept, plus a fuller copy arriving (5.5) |
+| **Participant status** | An inactive participant is off the board and their automatic refresh stops. | Applies to Health sync too: uploads are stored, not scored |
+| **Workout change history** | Every change to a planned workout is logged and shown in the calendar. | Unchanged |
+| **Challenge rules** | Read from the stored challenge row, not from code defaults. Text matches are on whole words. | Unchanged |
+
+Heart rate matters more than this spec first assumed. Zone-run challenges judge **heart rate**, and a pending decision would give easy runs their pace points when pace **or** average heart rate is in zone 2. On the 30 Nov figures, 47 of 49 athletes have Strava heart-rate zones and 89% of easy runs have heart rate. So Project 3 is mostly watch users, and for them the question in section 8 (does heart rate reach Apple Health or Health Connect?) decides how much they would lose without Strava.
+
+### 10.3 The nine challenge evaluators and the data each needs
+
+| Evaluator | Needs | Works on summary data? |
+| --- | --- | --- |
+| All runs completed | Planned runs paired to activities | Yes |
+| Finish (a run of a given kind or length) | Type, distance | Yes |
+| Start time | Local start time | Yes |
+| Pace (including "5 km in a row within ±10 s/km") | Kilometre splits | No. Needs `canSplitByKm`. |
+| Negative split | Kilometre splits | No |
+| Intervals | Laps or splits | No |
+| Zone run | Heart-rate stream and zones | No. Needs `canScoreZones`. |
+| Sleep | A ring or watch | Only with one |
+| Recovery | A ring or watch | Only with one |
+
+The "needs" column is read from the evaluators' names and the 30 Nov plan, not from the engine's code; confirm each one there. That plan says seven of the nine read the run analysis today. So some marked "Yes" (start time, for one, which is stored on the analysis row) may still read that row and would need to read the activity instead. By the data they truly need, three work for everyone, four need a detailed recording and two need a ring or watch. That is the size of decision D4.
+
+### 10.4 Scope that plan covers and this spec does not
+
+Still needed, planned there, not repeated here:
+
+- **The PUMA partner API** (`/partner/workouts`, `/partner/puma/*`). An external contract: shapes stay the same or change in step with the partner's app release. Any field this spec makes nullable (moving time, average heart rate, splits) must be checked against that contract.
+- **The coach web app**: the Project 3 dashboard and the workout calendar. It should show each run's source and coverage.
+- **Staff tools**: a logged manual challenge award, Re-score week, Recalculate leaderboard, Best 5K editing, participant status.
+- **Old app versions**: a forced update or a proxy from old paths before Yoska is removed.
+- **Ultrahuman**: tokens are encrypted with a server-only key and refresh tokens are single-use, so only one side may refresh at a time.
+- Coaches and assignment, the workout library and blocks, plan assignment and the calendar, missing-activity review, chat and push.
+
+Bugs that plan says not to copy:
+
+| Bug | Fix in the port |
+| --- | --- |
+| Walk and Hike count as Running, so a walk can pair with a planned run | Pair by type properly. More important with Health, where the phone writes far more walks. |
+| Deleting a planned workout leaves its score | Remove the score with the workout |
+| A copied block shares workouts with the original | Decide the copy rule before copying data |
+| Authoring routes have no ownership checks | Add them on every route |
+| A failed challenge evaluation drops out of the re-check | Keep it in the 48-hour late-sync window. Health syncs arrive late more often than Strava, so this matters more now. |
+
+### 10.5 Transition rules, and what this spec changes in that plan
+
+Rules kept from that plan:
+
+- **Cut over at a week boundary**, Monday 00:00 IST, ideally between seasons. Freeze manual re-scores during the switch.
+- **One writer per table at any time.** Record the owner per table and phase.
+- **Shadow run first** (6.8). Cut over only with no unexplained difference.
+- **Rollback.** Keep Yoska read-only for two weeks after each cutover and keep the id mapping.
+- **Keep Yoska's ids** for workouts, activities and scores; re-key users only. Those ids are also stored inside challenge evidence and run-score JSON.
+
+What this spec changes:
+
+| In the 30 Nov plan | Now |
+| --- | --- |
+| Phase 4, Strava: extend peakst8's Strava integration as the source of runs | Strava becomes the legacy fallback behind a rate-limited queue (6.7). A new phase before it brings runs in from Apple Health and Health Connect (6.2 to 6.5). |
+| Strava app decision: take over Yoska's or re-authorise everyone | Proposed: keep Yoska's app for the fallback's life (open question 9) |
+| Phase 4 stores average heart rate and Strava heart-rate zones | Still stored for Strava athletes. Nullable for everyone else; zones come from peakst8's own calculator. |
+| Phase 6: build the run-analysis pipeline from Strava splits and laps | The same analysis, fed by any source with coverage (5.2, 6.5). Each evaluator declares its data need (10.3). |
+| Phase 7: run scoring assumes moving time | Pace is scored only when moving time is known; otherwise provisional (D1) |
+| Phase 8: weekly progress counts only planned, Strava-synced workouts | Counts planned workouts paired from any source |
+| Strava's limit noted as a risk | The main reason for the change of direction (section 1) |
+
+Open decisions from that plan that are still open: one account as both coach and athlete; who builds the coach web app; replicate Yoska's writes or one combined Project 3 cutover; the cutover date; the partner app's release timing; the old-app policy; whether to migrate, rebuild or drop bulk messages, vouchers, run-link repair tools and monitoring alerts; heart-rate judging for easy runs; which zone "Race Pace" maps to; whether the nightly job re-scores past weeks with new zones; the block copy rule.
