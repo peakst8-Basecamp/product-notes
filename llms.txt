@@ -74,3 +74,10 @@
 
 - [Product note](https://peakst8-basecamp.github.io/product-notes/yoska-training-migration/): where it comes from, the problem, the requirement, what athletes get by device, goals, journeys, phases, risks, open decisions
 - [Technical spec](https://github.com/peakst8-Basecamp/product-notes/blob/main/yoska-training-migration/TECH-SPEC.md): what Apple Health and Health Connect hold, limits, new leaderboard and analytics rules, ingest API, schema, adapter rules, tests, work items
+
+## peakst8 Health Sync
+
+> The peakst8 app reads an athlete's workouts from Apple Health (iPhone) or Health Connect (Android), with their permission, and sends them to peakst8. peakst8 turns them into one consistent record per session and stores it: a run saved by two apps counts once, and a workout typed in by hand is flagged. Phase 1 of the Training Module Migration. Built on 10 Dec 2026, not yet released; scoring and the training calendar still read Strava.
+
+- [Product note](https://peakst8-basecamp.github.io/product-notes/health-sync/): where it comes from, the problem, what ships, what is kept for each workout, goals, journeys, phases, risks, open decisions
+- [Technical spec](https://github.com/peakst8-Basecamp/product-notes/blob/main/health-sync/TECH-SPEC.md): what the app reads, the sync flow, the API, the normaliser rules, every database table and field, what is tested, differences from the migration spec

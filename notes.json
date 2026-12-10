@@ -398,6 +398,36 @@
         "Decisions on pace, recovery bonus and challenges",
         "Plans and calendar off Yoska"
       ]
+    },
+    {
+      "id": "health-sync",
+      "title": "peakst8 Health Sync",
+      "folder": "health-sync/",
+      "status": "In build",
+      "next": "Device tests on an Apple Watch, an iPhone alone and an Android phone; apply the database change",
+      "owner": "Jithin",
+      "updated": "2026-12-10",
+      "summary": "The peakst8 app reads an athlete's workouts from Apple Health or Health Connect, with their permission, and sends them to peakst8, which stores one consistent record per session. A run saved by two apps counts once. Phase 1 of the Training Module Migration. Built, not yet released.",
+      "links": {
+        "Product note": "health-sync/",
+        "Technical spec": "https://github.com/peakst8-Basecamp/product-notes/blob/main/health-sync/TECH-SPEC.md"
+      },
+      "milestones": [],
+      "kind": "Product feature",
+      "have": [
+        "Health permission step and watch guide in onboarding",
+        "Automatic sync from Apple Health and Health Connect",
+        "Clean-up rules and storage on the peakst8 backend",
+        "Health tag, Connected apps and a list of stored activities",
+        "Product note and technical spec with every stored field"
+      ],
+      "notYet": [
+        "Released: code is written, not merged",
+        "Tests on Android and on an Apple Watch",
+        "Training calendar and scoring reading stored workouts",
+        "A detail page for one workout",
+        "Heart-rate zones; background sync on Android"
+      ]
     }
   ],
   "_kinds": "kind is \"Product feature\" or \"Design partner\". have / notYet are short plain lists of what exists today and what does not; release.ps8.in shows them."
