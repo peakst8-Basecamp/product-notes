@@ -20,6 +20,24 @@ The two other specs go deeper on single topics:
 
 This still has to be agreed in writing; see [gaps](GAPS.md), item 1.
 
+## One backend, two storefronts
+
+peakst8 and FTW each have their own front end. Everything behind it is one system, configured the same way by both.
+
+| Configured once, shared | Set per storefront |
+| --- | --- |
+| Brands, connections, products, images, stock pool | Whether a product is live in this store |
+| Order flow, returns, payments, settlement | Member price, or reward, for this store's members |
+| Category list (V1: health, wellness, fitness, personal care, performance, active-wear) | Branding, merchandising and drops in this store's app |
+| Brand lifecycle and scorecard | (V2) Personalisation rules, challenges and coin rates for this community |
+
+How to build it:
+
+- **An `Offer` joins a product and a storefront.** It holds whether the product is live there, its member price and any stock set aside. In V1 both storefronts get the same offers by default; either partner can switch a product off or change its price for its own store.
+- **One brand console, scoped by storefront.** Both teams use the same screens. Each change says which storefront it applies to, or "both".
+- **The Storefront API takes the storefront as its first input.** It returns only that store's offers, members and orders.
+- **V2 personalisation sits on top of offers.** A ranking and eligibility layer decides what each member sees, using their community, their activity (coins, challenges, Health Sync) and their history. It never changes the catalogue itself, so both communities keep one source of truth.
+
 ## Six design rules
 
 1. **One brand model, many ways in.** Every brand, whatever it runs, is turned into the same internal shape: products, stock, orders, returns, payouts. Nothing outside the connector layer knows which system a brand uses.
@@ -72,7 +90,7 @@ Every connector does the same eight jobs. The core calls only these.
 
 | Job | What it does |
 | --- | --- |
-| `pullCatalogue` | Products, variants, images, prices, tax codes, all mapped to our product model |
+| `pullCatalogue` | Products, variants, images, prices, tax codes, all mapped to our product model and one of the six V1 categories |
 | `pullStock` | Sellable quantity per SKU, and per warehouse where the brand has several |
 | `checkStock` | Live check for a few SKUs at checkout |
 | `createOrder` | Places our paid order in the brand's system and returns the brand's order number |

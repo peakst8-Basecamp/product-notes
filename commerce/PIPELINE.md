@@ -37,16 +37,21 @@ Goal: 3 brands live by the peakst8 Festival on 30 Jan, and 10 by the end of Marc
 | Boldfit | Other | Fitness gear | 1. Prospect | Brand ships | Ask | Sagar | Find a warm intro | 12 Jan |
 | AS-IT-IS Nutrition | Other | Supplements | 1. Prospect | Brand ships | Ask | Sagar | Find a warm intro | 12 Jan |
 
-## Better suited to FTW
+## Outside the V1 categories
 
-| Brand | Group | Category | Stage | Owner | Next step |
+V1 carries the same products in both stores, within health, wellness, fitness, personal care, performance and active-wear. These brands fall outside that list, so they wait for V2, when each community's store can be personalised.
+
+| Brand | Group | Category | Stage | Owner | When |
 | --- | --- | --- | --- | --- | --- |
-| Two Brothers Organic Farms | Rainmatter | Food | 1. Prospect | FTW | FTW to decide |
-| Upliance | Rainmatter | Kitchen | 1. Prospect | FTW | FTW to decide |
-| P-TAL | Rainmatter | Homeware | 1. Prospect | FTW | FTW to decide |
-| Araku | Other | Coffee | 1. Prospect | FTW | FTW to decide |
-| Blue Tokai | Other | Coffee | 1. Prospect | FTW | FTW to decide |
-| FTW's own three | n/a | n/a | Not named | Sameer, Harsha | Name three |
+| Two Brothers Organic Farms | Rainmatter | Food | 1. Prospect | Not yet | V2 |
+| Upliance | Rainmatter | Kitchen | 1. Prospect | Not yet | V2 |
+| P-TAL | Rainmatter | Homeware | 1. Prospect | Not yet | V2 |
+| Araku | Other | Coffee | 1. Prospect | Not yet | V2 |
+| Blue Tokai | Other | Coffee | 1. Prospect | Not yet | V2 |
+
+## FTW's brands
+
+Sameer and Harsha to name three FTW brands within the V1 categories; they join the same list above.
 
 ## Later
 

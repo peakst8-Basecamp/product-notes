@@ -1,6 +1,6 @@
 # peakst8 Commerce
 
-**A peakst8 product feature.** Members of peakst8 and FTW buy from brands they trust at a member price, and later with coins they earn by moving. A brand connects once, from whatever system it already sells on, and reaches both communities. peakst8 runs the backend; FTW's team helps build it.
+**A peakst8 × FTW product feature.** peakst8 and FTW build one commerce backend together and each puts its own store in front of it. Members of either community buy health, wellness, fitness, personal care, performance and active-wear brands at a member price. Later they also pay with coins they earn by moving. A brand connects once, from whatever system it already sells on, and reaches both communities. peakst8 runs the backend; FTW's team helps build it.
 
 [Product note](https://peakst8-basecamp.github.io/product-notes/commerce/) · [Technical spec](TECH-SPEC.md) · [Go-live plan](GO-LIVE.md) · [Brand pipeline](PIPELINE.md) · Status: Scoping · Owner: Arvind (product), Harsha (build) · updated 18 Dec 2026
 
@@ -10,6 +10,18 @@
 - **16 Dec:** Nikhil and Nitin give the go-ahead to build. A tech spec and a sales spec are written.
 - **17 Dec:** meeting with Agilitas brand heads. One8 offers a **line of credit** on a set of products, so **peakst8 × One8** is the first brand we take live.
 - **18 Dec:** the brand integration spec is written, using SuperYou as the example. Direction set: the backend lives at peakst8, it must work with any D2C stack (not only Shopify), and it must cover the whole brand lifecycle.
+
+## peakst8 × FTW: one backend, two stores
+
+| | Shared by both | Different for each |
+| --- | --- | --- |
+| **Backend** | One backend, one set of brand connections, one order and money flow, one way to configure brands and offers | Nothing. FTW and peakst8 configure the same system. |
+| **Front end** | | Each community has its own app, design and member sign-in |
+| **Products** | **V1:** the same set of products in both stores, within the six categories below | **V2:** what each member sees is personalised to their community and to them |
+| **Availability and price** | One catalogue and one stock pool per brand | Can be set per community: a product can be live in one store only, or carry a different member price in each |
+| **Members and orders** | | Each store sees only its own members, orders and data |
+
+**V1 categories:** health, wellness, fitness, personal care, performance, and active-wear.
 
 The thinking behind it is simple: **we reward good behaviour.** Members who train get better prices. Brands reach people who train, without running a public discount.
 
@@ -27,8 +39,8 @@ The thinking behind it is simple: **we reward good behaviour.** Members who trai
 | --- | --- | --- | --- |
 | **Primary** | Members of peakst8 and FTW | Buy what they already use, for less, in an app they trust | A member price, fast delivery, one place for help |
 | **Primary** | Brands (One8 first, then SuperYou, Ultrahuman, The Whole Truth and other Rainmatter brands) | Reach people who train, without public discounting | Connect once, ship as usual, get paid reliably |
-| **Secondary** | peakst8 and FTW teams | Run one store between them | Each approves what appears in its own app; each sees only its own members |
-| **Not for (yet)** | Cash on delivery, international shipping, marketplaces and quick commerce as sources of stock | | |
+| **Primary** | FTW and peakst8, as partners | Each runs a store for its own community without building commerce twice | One backend to configure; its own front end, availability and prices |
+| **Not for (yet)** | Categories outside the six (food, coffee, kitchen, homeware); cash on delivery; international shipping; stock held by marketplaces or quick commerce | | |
 
 ## 3. Why now
 
@@ -43,11 +55,12 @@ If we wait, FTW builds its own store and brands meet two separate asks from us.
 
 **V1, now: a member price.**
 
-1. A brand connects whatever it sells from: a Shopify or WooCommerce app, its order system, our Brand API for a custom site, or a simple brand console. One8's credit-line stock is held and shipped by us.
+1. A brand in one of the six categories connects whatever it sells from: a Shopify or WooCommerce app, its order system, our Brand API for a custom site, or a simple brand console. One8's credit-line stock is held and shipped by us.
 2. The brand picks products and sets a member price below its market price.
-3. Signed-in members of peakst8 or FTW see the member price and pay upfront.
-4. The order lands in the brand's system, or with our warehouse partner for One8. It's packed and shipped like any website order.
-5. The member tracks delivery, returns and refunds in the app, and asks us first if something goes wrong.
+3. The same products appear in both the peakst8 and FTW stores, each in its own app and design. Either partner can hold a product back or set its own member price for its community.
+4. Signed-in members see their community's member price and pay upfront.
+5. The order lands in the brand's system, or with our warehouse partner for One8. It's packed and shipped like any website order.
+6. The member tracks delivery, returns and refunds in the app, and asks us first if something goes wrong.
 
 **V2, next: move to earn.**
 
@@ -55,6 +68,7 @@ If we wait, FTW builds its own store and brands meet two separate asks from us.
 2. A set rule turns steps into coins, the platform currency. Brands can sponsor bonus rules.
 3. The member spends coins on brand products. Each brand sets its own rate: for example, 100 coins for a SuperYou bar, or 1,00,000 coins for a London Marathon ticket.
 4. Behind every rate is a rupee value, so we always know what a coin costs and who pays for it.
+5. **What each member sees is personalised.** Products, offers, challenges and coin rates are tuned to each community, and within it to the member's activity. That covers every brand on the platform, not only the V1 set.
 
 ```mermaid
 flowchart LR
@@ -77,7 +91,7 @@ flowchart LR
 1. peakst8 × One8 live for members at the Festival on 30 Jan 2027.
 2. Three brands live by 30 Jan, and ten by the end of March.
 3. Any D2C brand can connect without us building something new for its platform.
-4. One backend serves both peakst8 and FTW, with separate members, orders and offers.
+4. One backend serves both peakst8 and FTW. Brands, products, availability and prices are configured once, in one place, with per-community settings where needed.
 
 **Non-goals**
 
@@ -106,7 +120,7 @@ All targets are proposals.
 - **As a brand on Shopify,** I install the app, publish five products and see a test order land in my admin. *Done:* within an hour of the brand's time, products and stock show in our test store, and the test order is shipped, returned and refunded.
 - **As a brand with a custom website,** my developer builds to the Brand API and passes the certification test. *Done:* the brand goes live without us writing code for its site.
 - **As peakst8 ops,** I see a stuck order, re-send it to the brand or refund it, and pause a brand in one click. *Done:* there are no orders we can't see or act on.
-- **As FTW,** I approve which products appear in our app and see only our members' orders. *Done:* there's no data shared across storefronts without consent.
+- **As FTW (or peakst8),** I set a different member price for one product, or hold it back from my store, using the same backend the other partner uses. *Done:* the change shows only in my store, and I see only my own members' orders.
 - **(V2) As a member,** I walk 10,000 steps, see coins land, and spend them on a SuperYou bar. *Done:* the coin balance always explains itself, and the brand is paid the agreed rupee value.
 
 ## 8. Scope and phases
@@ -114,9 +128,9 @@ All targets are proposals.
 | Phase | What ships | Gate to move on |
 | --- | --- | --- |
 | Prerequisite | Written agreement on code and data ownership (peakst8 owns; FTW helps build). Counsel's view on holding One8 stock. A 3PL warehouse partner chosen. | All three signed off by 22 Dec |
-| V1 pilot, January | Core backend, own-stock fulfilment for One8, Shopify connector, Razorpay split, member store in the peakst8 app, ops console | One8 plus two brands pass the [go-live checklist](GO-LIVE.md) by 22 Jan |
+| V1 pilot, January | Core backend with per-community availability and pricing, own-stock fulfilment for One8, Shopify connector, Razorpay split, member store in the peakst8 app, ops console | One8 plus two brands pass the [go-live checklist](GO-LIVE.md) by 22 Jan |
 | V1 scale, February to March | Brand API with certification, brand console, price guard, brand scorecard, first order-system connector, FTW storefront | 10 brands live, and dispatch on time at 95% or better |
-| V2 | Coins from Health Sync steps, earning rules, coin ledger, brand rate cards, pay with coins | Store stable for 6 weeks; coin funding and legal check agreed |
+| V2 | Coins from Health Sync steps, earning rules, coin ledger, brand rate cards, pay with coins, personalised visibility for each community | Store stable for 6 weeks; coin funding and legal check agreed |
 | Later / not planned | Card offers with banks or networks; more storefront partners; ONDC | Decided after V2 |
 
 ## 9. Risks
