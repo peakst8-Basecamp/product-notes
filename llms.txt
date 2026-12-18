@@ -81,3 +81,10 @@
 
 - [Product note](https://peakst8-basecamp.github.io/product-notes/health-sync/): where it comes from, the problem, what ships, what is kept for each workout, goals, journeys, phases, risks, open decisions
 - [Technical spec](https://github.com/peakst8-Basecamp/product-notes/blob/main/health-sync/TECH-SPEC.md): what the app reads, the sync flow, the API, the normaliser rules, every database table and field, what is tested, differences from the migration spec
+
+## peakst8 Photo Uploads
+
+> Hosts add any number of photos to an experience's gallery or a past experience's photo wall and watch each one upload. Photos appear as they land, a failed photo can be retried on its own, and scanning and previews start by themselves. Built and tested locally, not yet released.
+
+- [Product note](https://peakst8-basecamp.github.io/product-notes/photo-uploads/): where it comes from, the problem, what ships, what stays the same, goals, journeys, phases, risks, open decisions
+- [Technical spec](https://github.com/peakst8-Basecamp/product-notes/blob/main/photo-uploads/TECH-SPEC.md): the upload queue, the photo wall and experience form flows, the paged gallery API, background jobs, constants, release order, what is tested

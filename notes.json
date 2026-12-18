@@ -428,6 +428,35 @@
         "A detail page for one workout",
         "Heart-rate zones; background sync on Android"
       ]
+    },
+    {
+      "id": "photo-uploads",
+      "title": "peakst8 Photo Uploads",
+      "folder": "photo-uploads/",
+      "status": "In QA",
+      "next": "Review, test a real publish, then release the website and backend together",
+      "owner": "Jithin",
+      "updated": "2026-12-18",
+      "summary": "Hosts add any number of photos to an experience's gallery or a past experience's photo wall and watch each one upload. Photos appear as they land, a failed photo can be retried on its own, and scanning and previews start by themselves. Built and tested locally, not yet released.",
+      "links": {
+        "Product note": "photo-uploads/",
+        "Technical spec": "https://github.com/peakst8-Basecamp/product-notes/blob/main/photo-uploads/TECH-SPEC.md"
+      },
+      "milestones": [],
+      "kind": "Product feature",
+      "have": [
+        "Unlimited upload with a progress panel, retry and cancel on the photo wall",
+        "Uploads continue across tabs and pages",
+        "Face scanning and previews start on upload",
+        "Photo wall gallery loads a page at a time",
+        "The same upload for the gallery in the create, clone and edit forms"
+      ],
+      "notYet": [
+        "Released: code is written, not committed",
+        "A real publish tested on create and edit",
+        "A decision on limiting gallery photos to web formats",
+        "Upload completion measured in analytics"
+      ]
     }
   ],
   "_kinds": "kind is \"Product feature\" or \"Design partner\". have / notYet are short plain lists of what exists today and what does not; release.ps8.in shows them."
