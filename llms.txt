@@ -88,3 +88,13 @@
 
 - [Product note](https://peakst8-basecamp.github.io/product-notes/photo-uploads/): where it comes from, the problem, what ships, what stays the same, goals, journeys, phases, risks, open decisions
 - [Technical spec](https://github.com/peakst8-Basecamp/product-notes/blob/main/photo-uploads/TECH-SPEC.md): the upload queue, the photo wall and experience form flows, the paged gallery API, background jobs, constants, release order, what is tested
+
+## peakst8 Commerce
+
+> Members of peakst8 and FTW buy from brands at a member price (V1) and later with coins they earn by moving (V2). A brand connects once from any system. First brand: peakst8 × One8, on a line of credit.
+
+- [Product note](https://peakst8-basecamp.github.io/product-notes/commerce/): where it comes from, the problem, V1 and V2, goals, metrics, journeys, phases, risks, open decisions
+- [Technical spec](https://github.com/peakst8-Basecamp/product-notes/blob/main/commerce/TECH-SPEC.md): connector contract for any brand system, Brand API, own-stock mode, brand lifecycle, coin ledger, build sequence
+- [Go-live plan](https://github.com/peakst8-Basecamp/product-notes/blob/main/commerce/GO-LIVE.md): week by week to 30 Jan, go-live checklist, tests
+- [Brand pipeline](https://github.com/peakst8-Basecamp/product-notes/blob/main/commerce/PIPELINE.md): every brand, its stage and next step
+

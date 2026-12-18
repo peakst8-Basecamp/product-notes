@@ -457,6 +457,64 @@
         "A decision on limiting gallery photos to web formats",
         "Upload completion measured in analytics"
       ]
+    },
+    {
+      "id": "commerce",
+      "title": "peakst8 Commerce",
+      "folder": "commerce/",
+      "status": "Scoping",
+      "next": "Decide ownership, One8 credit terms and the stock model by 22 Dec; One8 live at the Festival on 30 Jan",
+      "owner": "Arvind, Harsha",
+      "updated": "2026-12-18",
+      "summary": "Members of peakst8 and FTW buy from brands at a member price (V1) and later with coins they earn by moving (V2). A brand connects once from any system: Shopify, an order system, its own site or a simple console. One backend at peakst8, built with FTW's team. First brand: peakst8 × One8, on a line of credit.",
+      "links": {
+        "Product note": "commerce/",
+        "Technical spec": "https://github.com/peakst8-Basecamp/product-notes/blob/main/commerce/TECH-SPEC.md",
+        "Go-live plan": "https://github.com/peakst8-Basecamp/product-notes/blob/main/commerce/GO-LIVE.md",
+        "Brand pipeline": "https://github.com/peakst8-Basecamp/product-notes/blob/main/commerce/PIPELINE.md"
+      },
+      "milestones": [
+        {
+          "name": "Ownership, One8 terms and stock model decided",
+          "date": "2026-12-22",
+          "status": "todo"
+        },
+        {
+          "name": "Core build and first test order",
+          "date": "2027-01-05",
+          "status": "todo"
+        },
+        {
+          "name": "Go-live checklist passes in test mode",
+          "date": "2027-01-15",
+          "status": "todo"
+        },
+        {
+          "name": "Team pilot: 50 real orders, three brands",
+          "date": "2027-01-22",
+          "status": "todo"
+        },
+        {
+          "name": "peakst8 × One8 live at the Festival",
+          "date": "2027-01-30",
+          "status": "todo"
+        }
+      ],
+      "kind": "Product feature",
+      "have": [
+        "Product note with V1 and V2",
+        "Technical spec: any brand system, brand lifecycle, coin ledger",
+        "Brand integration spec and storefront API",
+        "Go-live plan and checklist for 30 Jan",
+        "Brand pipeline: One8 agreed, four brands in talks"
+      ],
+      "notYet": [
+        "Written agreement on backend ownership",
+        "Counsel's view on holding One8 stock",
+        "Warehouse partner",
+        "Any code",
+        "Commission rate card"
+      ]
     }
   ],
   "_kinds": "kind is \"Product feature\" or \"Design partner\". have / notYet are short plain lists of what exists today and what does not; release.ps8.in shows them."
