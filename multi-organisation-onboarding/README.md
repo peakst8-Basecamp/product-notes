@@ -2,7 +2,7 @@
 
 **A peakst8 product feature.** Any club or organisation can run its own training programme inside the peakst8 app (Athlete OS). Athletes join with an invite, follow the plan week by week, and see only their own programme's coaches, challenges and leaderboard.
 
-[Product note](https://peakst8-basecamp.github.io/product-notes/multi-organisation-onboarding/) · [Technical spec](TECH-SPEC.md) · Status: Pilot · Owner: Jithin · updated 28 Nov 2026
+[Product note](https://peakst8-basecamp.github.io/product-notes/multi-organisation-onboarding/) · [Help doc](https://peakst8-basecamp.github.io/product-notes/multi-organisation-onboarding/help/) · [Technical spec](TECH-SPEC.md) · Status: Pilot · Owner: Jithin · updated 28 Nov 2026
 
 ## What it is
 
@@ -115,7 +115,7 @@ Targets are proposed, not benchmarks.
 | Technical spec | [TECH-SPEC.md](TECH-SPEC.md), written 11 Nov 2026 before go-live |
 | Mobile app | `peakst8-mobile`: invite link and code, onboarding steps, programme-aware screens |
 | Backend | `peakst8-backend`: training programmes, invite codes, the `/training` routes |
-| Help articles | Drafted for the peakst8 Help Center: "Run a training programme in the app" (hosts) and "Join a training programme" (athletes). Not published yet. |
+| Help doc | [help/](https://peakst8-basecamp.github.io/product-notes/multi-organisation-onboarding/help/): "Run a training programme in the app" (clubs), "Join a training programme" (athletes) and fixes for common problems. Written 18 Dec 2026. The same two articles are drafted for the peakst8 Help Center and not published there yet. |
 
 ## Sources
 

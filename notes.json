@@ -295,6 +295,7 @@
       "summary": "Any club can run its own training programme in the peakst8 app: athletes join by invite and see only their programme's plan, coaches and leaderboard. Live since 19 Nov 2026. First customer: Cubbon Classic 10K.",
       "links": {
         "Product note": "multi-organisation-onboarding/",
+        "Help doc": "multi-organisation-onboarding/help/",
         "Technical spec": "https://github.com/peakst8-Basecamp/product-notes/blob/main/multi-organisation-onboarding/TECH-SPEC.md"
       },
       "milestones": [],
