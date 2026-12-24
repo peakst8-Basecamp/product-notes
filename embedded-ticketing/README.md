@@ -12,6 +12,13 @@
 
 \* The screens are a proposal to capture the idea. Rebuild them in our design language.
 
+## Phase 2: the growth engine (draft, 24 Dec 2026)
+
+Phase 1 sells the ticket on the organiser's site. Phase 2 helps people find it, on Google and in AI answers, and shows which bookings came from there.
+
+- [Phase 2 spec](GROWTH-ENGINE.md): action items, the five numbers, what we build, research for Jithin, timeline
+- [Growth playbook](GROWTH-PLAYBOOK.md): the step-by-step we give every organiser we onboard
+
 ## The problem
 
 Organisers list on peakst8 and link out, or drop in a ticketing iframe such as KonfHub. Either way Google and AI answer engines credit someone else, nobody can fire their GA4 or Meta pixel on a booking, and the organiser builds no search presence of their own.
