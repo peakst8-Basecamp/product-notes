@@ -66,6 +66,7 @@ h1{font-size:28px;letter-spacing:-.03em;font-weight:900}.top p{max-width:62ch;ma
 select{padding:9px;border-radius:10px;border:1px solid #cfcabf;background:#fff}
 @media(max-width:860px){body{padding:20px 14px 40px}.cols{display:block}.view{display:flex}.cols>*{display:none}.cols.v0>:nth-child(1),.cols.v1>:nth-child(2){display:block}.pg{max-width:430px;margin:auto}.s{padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+body.solo{padding:0;background:none;overflow:hidden}.solo .top,.solo .pick,.solo .view,.solo .mg{display:none!important}.solo .wrap{max-width:none}.solo .cols{display:block}.solo .pg{display:block;border-radius:0;max-width:none}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Club page V2</h1><p>Three made-up clubs, one product. The page looks like the club, not like peakst8. Fix a link on the club side, or join a session on the page, and watch the other side change.</p></div>
 <div class="pick" id="pick" role="group" aria-label="Sample club"></div>
@@ -125,5 +126,6 @@ if(d.n){c.b.unshift({t:d.n,d:d.y=='form'?'Takes a few seconds':'Opens another si
 document.addEventListener('change',e=>{if(e.target.dataset.s){C[k].l[e.target.dataset.s][2]=e.target.value;club()}});
 document.addEventListener('submit',e=>{e.preventDefault();C[k].l.unshift([$('#fn').value.trim()||'Guest',sheet,'New']);bib=100+C[k].l.length*7;tab='Leads';page();club()});
 setInterval(()=>{const x=$('#cd');if(x)x.textContent=cd(C[k].s[1])},15000);
+const solo=new URLSearchParams(location.search).get('solo');if(C[solo]){k=solo;document.body.classList.add('solo')}
 draw();
 </script></body></html>

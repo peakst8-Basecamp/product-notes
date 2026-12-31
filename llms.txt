@@ -42,7 +42,7 @@
 
 ## peakst8 Club Page
 
-> One link for a club's Instagram bio: buttons, forms, sessions, plans and one list of leads. Replaces Google Forms, payment links and Linktree. V2 of Onboarding Clubs.
+> One link for every bio a club has: buttons, forms, sessions, plans and one list of leads. Replaces Google Forms, payment links and Linktree. V2 of Onboarding Clubs.
 
 - [Product note](https://peakst8-basecamp.github.io/product-notes/club-page/): what clubs use today, rivals, what we build, how clubs switch, the number, phases, blog plan
 

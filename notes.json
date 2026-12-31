@@ -522,10 +522,10 @@
       "title": "peakst8 Club Page",
       "folder": "club-page/",
       "status": "Draft",
-      "next": "Hansel checks the bios of the first 50 clubs with Mahiyar and sets dates",
+      "next": "Design screens (Hansel) and tech spec (Shoumik, Jijin) by Fri 8 Jan, proposed",
       "owner": "Hansel",
       "updated": "2026-12-31",
-      "summary": "One link for a club's Instagram bio: buttons, forms, sessions, plans and one list of leads. Replaces Google Forms, payment links and Linktree. V2 of Onboarding Clubs.",
+      "summary": "One link for every bio a club has: buttons, forms, sessions, plans and one list of leads. Replaces Google Forms, payment links and Linktree. V2 of Onboarding Clubs.",
       "links": {
         "Product note": "club-page/",
         "Prototype": "club-page/prototype/",
