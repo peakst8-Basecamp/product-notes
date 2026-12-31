@@ -26,7 +26,7 @@ Every email an athlete gets while registering for a club's event looks like it c
 
 ## 3. Why now
 
-- Clubs are moving their whole registration onto peakst8 (see [Embedded Ticketing](../embedded-ticketing/) and [Onboarding Clubs](../onboarding-clubs/)). When checkout sits on the club's own website, a peakst8-branded email right after it is the one place the club's brand breaks.
+- Clubs are moving their whole registration onto peakst8 (see [Embedded Ticketing](../embedded-ticketing/) and [Club Onboarding](../onboarding-clubs/)). When checkout sits on the club's own website, a peakst8-branded email right after it is the one place the club's brand breaks.
 - We have already built one-off branded emails for single events by hand. Each new one costs engineering time, and this replaces that with something a host does themselves.
 
 ## 4. What we're building

@@ -1,4 +1,4 @@
-# peakst8 Club Page
+# peakst8 Club Bio
 
 **One link for every bio a club has.** People book, join and pay on it. It replaces Linktree, and the Google Forms behind it.
 
@@ -12,6 +12,12 @@
 | **How we win** | Links that stay fresh, clubs that get paid, new people from Discover |
 | **How we get clubs** | Booths at races: fix a club's bio on the spot. TMM expo 14–16 Jan, HYROX Noida 16–17 Jan, Festival 30 Jan |
 | **Next** | Live by Wed 13 Jan, before HYROX Noida. Tech spec Tue 5 Jan (Shoumik, Jijin), design screens Wed 6 Jan (Hansel). Proposed |
+
+## This is a first pass
+
+Everything here is indicative, based on the research we've done so far: 13 club bios and what rivals show on their own sites. **Hansel to double-check it, dig deeper and fill any gaps.** The list is in [the research file](RESEARCH.md#8-hansels-list).
+
+"Club Bio" is a working name. Hansel can beat it.
 
 ## Read more
 

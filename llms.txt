@@ -32,17 +32,17 @@
 - [Product note](https://peakst8-basecamp.github.io/product-notes/athlete-os-cubbon-classic/): board summary, problem, Road to Cubbon Classic programme and scoring, November plan, release checklist, onboarding the organiser, metrics, what carries over from Yoska, risks, open questions
 - [Product screens](https://peakst8-basecamp.github.io/product-notes/athlete-os-cubbon-classic/prototype/): organiser dashboard (event home, registration and embed, programme builder, missions, leaderboards, rewards, nudges, clubs, insights) and runner app screens
 
-## peakst8 Onboarding Clubs
+## peakst8 Club Onboarding
 
-> We onboard HYROX Training Clubs (HTC), run clubs and other training clubs onto peakst8: their weekly sessions listed as one programme, and monthly memberships. Each session date stays its own event, so booking, checkout, tickets and payouts work as today. Owned end to end by Shoumik, from build to club onboarding.
+> We onboard clubs onto peakst8: gyms, run clubs, tri clubs and social clubs. They get their weekly sessions listed as one programme, and monthly memberships. Each session date stays its own event, so booking, checkout, tickets and payouts work as today. Owned end to end by Shoumik, from build to club onboarding.
 
 - [Product note](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/): sources, the HYROX 365 opportunity in India, parity with what peakst8 runs today, what we build, two-week plan and estimate, owner, checklist, open questions
 
 - [Status of every note](https://peakst8-basecamp.github.io/product-notes/notes.json)
 
-## peakst8 Club Page
+## peakst8 Club Bio
 
-> One link for every bio a club has: buttons, forms, sessions, plans and one list of leads. Replaces Google Forms, payment links and Linktree. V2 of Onboarding Clubs.
+> One link for every bio a club has: buttons, forms, sessions, plans and one list of leads. Replaces Google Forms, payment links and Linktree. V2 of Club Onboarding.
 
 - [Product note](https://peakst8-basecamp.github.io/product-notes/club-page/): what clubs use today, rivals, what we build, how clubs switch, the number, phases, blog plan
 
