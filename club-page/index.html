@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>peakst8 Club Page</title>
+<meta name="description" content="One link for every bio a club has. How it beats Linktree, how clubs come on board, and when it ships.">
+<link rel="canonical" href="https://peakst8-basecamp.github.io/product-notes/club-page/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd21f;--k:#14110b;--r:#ff4a26;--b:#a9cdfb;--g:#d4ff3a;--w:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:500 18px/1.45 'Schibsted Grotesk',system-ui,sans-serif;color:var(--k);background:var(--w);overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid #2b50ff;outline-offset:3px}
+section,header{padding:clamp(64px,9vw,120px) clamp(18px,5vw,72px);position:relative}
+.in{max-width:1180px;margin:auto}
+h1,h2{font-family:'Dela Gothic One',sans-serif;font-weight:400;letter-spacing:-.025em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,84px)}h2{font-size:clamp(34px,5.2vw,68px);max-width:15ch}
+h3{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:900}
+.sub{font-size:clamp(18px,1.7vw,22px);max-width:min(46ch,100%);margin-top:18px}
+.btn{display:inline-block;background:var(--k);color:#fff;border-radius:99px;padding:14px 24px;font-weight:900;text-decoration:none;transition:transform .15s}.btn:hover{transform:translateY(-2px)}.btn.l{background:#fff;color:var(--k)}
+/* hero */
+header{background:var(--y);padding-top:28px;padding-bottom:0;overflow:hidden}
+.nav{display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:16px;margin-bottom:clamp(36px,5vw,64px)}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}.hg>div:first-child{position:relative;z-index:2}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 clamp(40px,7vw,96px)}
+.fan{position:relative;height:600px}
+.ph{position:absolute;bottom:-150px;left:50%;width:290px;height:640px;border-radius:40px;border:9px solid var(--k);background:var(--k);overflow:hidden;transform-origin:50% 100%;box-shadow:0 24px 50px #14110b45}
+.ph iframe{border:0;width:390px;height:860px;transform:scale(.6975);transform-origin:0 0;pointer-events:none}
+.ph:nth-child(1){transform:translateX(-78%) rotate(-9deg) scale(.84)}.ph:nth-child(2){transform:translateX(-22%) rotate(9deg) scale(.84)}.ph:nth-child(3){transform:translateX(-50%)}
+/* bios */
+.flow{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;margin-top:56px;position:relative}
+.flow svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.flow path{fill:none;stroke-width:5;stroke-linecap:round}
+.flow>div{position:relative;z-index:1}
+.col{display:grid;gap:10px}.col span{background:var(--k);color:#fff;border-radius:99px;padding:9px 18px;font-weight:700;white-space:nowrap}
+.f4 span{background:var(--b);color:var(--k)}
+.hub{background:var(--r);border-radius:28px;padding:30px 26px;font-weight:900;font-size:clamp(18px,2.2vw,28px);letter-spacing:-.03em;text-align:center}
+.f1{grid-column:1}.f3{grid-column:3}.f4{grid-column:5}
+.run{stroke-dasharray:14 16;animation:m 1.4s linear infinite}@keyframes m{to{stroke-dashoffset:-60}}
+/* pile */
+.pile{background:var(--b)}
+.pile .bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.pit{margin-top:36px;min-height:360px}
+.pit.mess{display:flex;flex-wrap:wrap;gap:12px;align-content:center}
+.c{display:inline-block;background:#fff;border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px}
+.c.dead{background:var(--k);color:#fff;text-decoration:line-through}
+.mess .c:nth-child(3n){rotate:-5deg}.mess .c:nth-child(3n+1){rotate:4deg}.mess .c:nth-child(4n){translate:0 14px}.mess .c:nth-child(5n){rotate:8deg}
+.pit.tidy{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+.grp{background:#ffffff70;border-radius:22px;padding:18px;display:grid;gap:8px}.grp h3{margin-bottom:4px}.grp.x{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;background:none;border:3px dashed var(--k)}
+/* lanes */
+.race{background:var(--k);color:#fff}
+.lanes{margin-top:44px;display:grid;gap:8px}
+.lane{display:grid;grid-template-columns:150px repeat(7,1fr);gap:6px;align-items:center}
+.lane b{font-size:18px;letter-spacing:-.01em}
+.lane i{height:44px;border-radius:9px;background:#ffffff14;display:block;position:relative;overflow:hidden}
+.lane i.on:after,.lane i.soon:after{content:"";position:absolute;inset:0;border-radius:9px;background:#fff;transform:scaleX(0);transform-origin:0;transition:transform .35s calc(var(--n)*.13s) ease-out}
+.go .lane i.on:after,.go .lane i.soon:after{transform:none}
+.lane.us{margin-top:12px}.lane.us b{color:var(--g);font-size:22px}.lane.us i{height:66px}.lane.us i.on:after{background:var(--g)}
+.lane i.soon:after{background:repeating-linear-gradient(-45deg,var(--g) 0 7px,#14110b 7px 14px)}
+.hd span{font-size:15px;line-height:1.2;font-weight:700;color:#ffffffd0;align-self:end}
+.key{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;font-size:15px;color:#ffffffc8}.key i{display:inline-block;width:26px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}.moves p{color:#ffffffc8;margin-top:8px}
+/* week */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:40px 0 14px}
+.days button{padding:16px 6px;border-radius:14px;background:#f1efe8;font-weight:900;font-size:18px}.days [aria-selected=true]{background:var(--r)}
+.day{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;min-height:250px}
+.day div{padding:32px}.day div:first-child{background:var(--r)}.day div:last-child{background:#f1efe8}
+.day p{font-size:clamp(24px,2.8vw,36px);line-height:1.12;letter-spacing:-.025em;font-weight:900;margin-top:14px;max-width:17ch}.day span{font-weight:700}
+/* onboarding */
+.five{background:var(--g)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:52px;border-top:6px solid var(--k)}
+.steps li{list-style:none;padding:26px 18px 0 0;position:relative}.steps{padding-left:0}
+.steps li:before{content:"";position:absolute;top:-15px;left:0;width:24px;height:24px;border-radius:50%;background:var(--k)}
+.steps time{font-family:'Dela Gothic One';font-size:30px;display:block;margin-bottom:6px}
+/* booth */
+.booth{background:var(--r)}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.how{padding:0;display:grid;gap:0;margin-top:34px}.how li{list-style:none;padding:16px 0;border-top:3px solid var(--k)}
+.scr{background:var(--k);color:#fff;border-radius:30px;padding:28px;rotate:1.5deg}
+.scr input{width:100%;font:700 20px 'Schibsted Grotesk';padding:15px 18px;border-radius:14px;border:0;margin:14px 0 10px;color:var(--k);background:#fff}
+.scr .out{display:grid;gap:8px;margin-top:16px;min-height:236px;align-content:start}.scr .out p{padding:13px 16px;border-radius:12px;background:#ffffff18;font-weight:700;display:flex;justify-content:space-between;gap:10px}.scr .out .bad{background:var(--y);color:var(--k)}.scr small{font-size:14px;color:#ffffffb8}
+.ev{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:56px}
+.tk{background:#fff;border-radius:20px;padding:20px}.tk time{font-family:'Dela Gothic One';font-size:28px;line-height:1;display:block;margin-bottom:12px}.tk p{font-size:16px;margin-top:8px}
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}.more p{margin-top:6px;font-size:17px}
+/* plan */
+.plan{display:grid;margin-top:44px}
+.plan div{display:grid;grid-template-columns:150px 1fr 230px;gap:20px;padding:18px 0;border-top:2px solid #14110b22;align-items:baseline}
+.plan time{font-family:'Dela Gothic One';font-size:22px}.plan .who{color:#5c574b}.plan .big{background:var(--y);border-radius:16px;padding:18px;margin:0 -18px;border:0}
+.end{background:var(--y)}.num{display:flex;gap:40px;flex-wrap:wrap;margin:36px 0}.num b{font-family:'Dela Gothic One';font-weight:400;font-size:clamp(54px,8vw,104px);line-height:1;display:block}
+.lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:900px){
+.hg,.bg,.day{grid-template-columns:1fr}.fan{height:470px}.ph{width:236px;height:560px}.ph iframe{transform:scale(.559)}
+.pit.tidy,.moves,.ev,.more{grid-template-columns:1fr 1fr}
+.flow{grid-template-columns:1fr;gap:56px;justify-items:center}.flow>div{grid-column:1}.col{display:flex;flex-wrap:wrap;justify-content:center}.col span{font-size:15px;padding:8px 14px}
+.steps{grid-template-columns:1fr;border-top:0;border-left:6px solid var(--k)}.steps li{padding:0 0 28px 28px}.steps li:before{left:-15px;top:6px}
+.plan div{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:620px){body{font-size:17px}.pit.tidy,.moves,.ev,.more{grid-template-columns:1fr}
+.lane{grid-template-columns:92px repeat(7,1fr);gap:4px}.lane b{font-size:14px}.lane.us b{font-size:17px}.lane i{height:34px;border-radius:6px}.lane.us i{height:48px}
+.hd{display:block}.hd b{display:none}.hd span{display:block;font-size:16px;padding:3px 0}
+.hd span:before{content:attr(data-n) ". "}.day div{padding:24px}.days button{padding:14px 0;font-size:15px}.nav span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="in"><div class="nav"><a href="../" style="text-decoration:none">peakst8 product notes</a><span>Owner: Hansel. Draft, 31 Dec 2026</span></div>
+<div class="hg"><div><h1>One link.<br>The whole club.</h1><p class="sub">A page every club puts in every bio. People book, join and pay on it. It replaces Linktree, and the Google Forms behind it.</p><div class="cta"><a class="btn" href="prototype/">Try the prototype</a><a class="btn l" href="#win">See how we win</a></div></div>
+<div class="fan" aria-hidden="true"><div class="ph"><iframe src="prototype/?solo=gym" tabindex="-1" title="Sample gym page"></iframe></div><div class="ph"><iframe src="prototype/?solo=ten" tabindex="-1" title="Sample social club page"></iframe></div><div class="ph"><iframe src="prototype/?solo=run" tabindex="-1" title="Sample run club page"></iframe></div></div></div></div></header>
+
+<section><div class="in"><h2>Every bio, not just Instagram</h2><p class="sub">Same page everywhere a club shows up. Each place gets its own version of the link, so the club knows which one works.</p>
+<div class="flow" id="flow"><svg aria-hidden="true"></svg><div class="col f1"><span>Instagram</span><span>YouTube</span><span>WhatsApp</span><span>Strava</span><span>X</span><span>Facebook</span><span>LinkedIn</span><span>Google Maps</span><span>QR on a poster</span></div><div class="hub f3">ps8.club/<br>yourclub</div><div class="col f4"><span>Booked Sunday's run</span><span>Bought a membership</span><span>Asked for a call</span><span>Used a partner code</span><span>Came back next week</span></div></div></div></section>
+
+<section class="pile"><div class="in"><h2>What's in club bios today</h2><p class="sub">Real links from 13 Indian clubs. Forms, payment pages, a Luma event, and links that died months ago.</p><div class="bar"><button class="btn" id="tidy" aria-pressed="false">Put it all on one page</button></div><div class="pit mess" id="pit" aria-live="polite"></div></div></section>
+
+<section class="race" id="win"><div class="in"><h2>They stop at the link. We go all the way.</h2><p class="sub">What a club can get done with each one, from the first tap to coming back.</p><div class="lanes" id="lanes"></div>
+<div class="key"><span><i style="background:#fff"></i>We saw it on their site or help pages, 31 Dec</span><span><i style="background:var(--g)"></i>peakst8, live for events</span><span><i style="background:repeating-linear-gradient(-45deg,var(--g) 0 4px,#14110b 4px 8px)"></i>peakst8, on staging or in this plan</span><span><i style="background:#ffffff24"></i>We didn't see it</span></div>
+<div class="moves"><div><h3>It keeps itself fresh</h3><p>Sessions add themselves and leave when they're over. Dead links get flagged. Two of CrossFit 9one's four links are dead today, and one was our event.</p></div><div><h3>It gets clubs paid</h3><p>Luma can't pay a host with an Indian Stripe account. A form can't take money. We take UPI and hand over a guest list.</p></div><div><h3>It brings new people</h3><p>Linktree waits for the club's own followers. Our page also shows up in Discover, next to the races people train for.</p></div></div></div></section>
+
+<section><div class="in"><h2>A week at one club</h2><p class="sub">Pick a day.</p><div class="days" role="tablist" aria-label="Day" id="days"></div><div class="day" id="day" role="tabpanel"></div></div></section>
+
+<section class="five"><div class="in"><h2>On board in five minutes</h2><p class="sub">We do the work. The club checks it and pastes one link.</p><ol class="steps"><li><time>0:00</time><h3>Share a handle</h3><p>We pull in the logo, colours and current links.</p></li><li><time>1:00</time><h3>See the page</h3><p>In their style, already filled in.</p></li><li><time>2:00</time><h3>Add Sunday</h3><p>One session, from a template or a Luma link.</p></li><li><time>4:00</time><h3>Paste the link</h3><p>In every bio. Old links still work.</p></li><li><time>5:00</time><h3>Live</h3><p>In week two, we swap their busiest Google Form.</p></li></ol></div></section>
+
+<section class="booth" id="gtm"><div class="in"><div class="bg"><div><h2>Win them at the race</h2><p class="sub">Every club we want is at the same few events. We set up a booth and fix their bio on the spot.</p><ol class="how"><li><h3>Bio check on the big screen</h3>Type a handle. See what's dead and what's missing.</li><li><h3>Their page, built while they watch</h3>Their colours, their next session.</li><li><h3>They paste the link before they leave</h3>That's the only thing that counts as a win.</li><li><h3>They take home a QR stand</h3>For the gym desk or the start line. Athletes get a bib with their club's name to share.</li></ol></div>
+<div class="scr"><h3>Bio check</h3><form id="bc"><input id="h" aria-label="Club handle" value="@yourclub" maxlength="30"><button class="btn l">Check my bio</button></form><div class="out" id="out" aria-live="polite"></div><small>A sample of what the booth screen would show.</small></div></div>
+<div class="ev"><div class="tk"><time>14–16 Jan</time><h3>Tata Mumbai Marathon expo</h3><p>The first booth with the real product.</p></div><div class="tk"><time>16–17 Jan</time><h3>HYROX Noida</h3><p>Gyms and training clubs. They go live at the booth.</p></div><div class="tk"><time>30 Jan</time><h3>peakst8 Festival</h3><p>Forms and leads are in. Clubs drop their Google Forms.</p></div><div class="tk"><time>12–16 May</time><h3>HYROX Bengaluru</h3><p>Clubs already on board bring the next ones.</p></div></div>
+<div class="more"><div><h3>Message with proof</h3><p>"Two of your four links are dead. Here's your new page."</p></div><div><h3>Start with loud clubs</h3><p>EST Club, 56 Run Club and CrossFit 9one first. Others copy them.</p></div><div><h3>Every page sells the next</h3><p>"Get your club page" at the bottom of each one.</p></div><div><h3>Own the search</h3><p>Twelve articles, starting with what's in Indian clubs' bios.</p></div></div></div></section>
+
+<section><div class="in"><h2>Live before HYROX Noida</h2><p class="sub">Proposed dates, confirmed at kick-off on 4 Jan. Check-in every day in Team Platform until it ships. In the first release: the page, its look, buttons, the next session, short links and over-event alerts.</p><div class="plan">
+<div><time>Mon 4 Jan</time><b>Kick-off. Scope locked, owners agreed, booth space requested</b><span class="who">Hansel, Arvind</span></div>
+<div class="big"><time>Tue 5 Jan</time><b>Tech spec ready: the page, short links, buttons, taps, over-event alerts</b><span class="who">Shoumik, Jijin. Jithin reviews</span></div>
+<div class="big"><time>Wed 6 Jan</time><b>Design screens ready: the page in 3 styles, sign-up, the club's side</b><span class="who">Hansel</span></div>
+<div><time>6–11 Jan</time><b>Build. The page starts while the last screens are finished</b><span class="who">Shoumik, Jijin</span></div>
+<div><time>Mon 11 Jan</time><b>On staging. EST Club and 56 Run Club try it</b><span class="who">Hansel, Mahiyar</span></div>
+<div class="big"><time>Wed 13 Jan</time><b>Live with the first clubs, ready for the booths</b><span class="who">Everyone</span></div>
+<div><time>14–17 Jan</time><b>Booths: Mumbai expo, then HYROX Noida</b><span class="who">Mahiyar</span></div>
+<div><time>18–29 Jan</time><b>Forms and leads, so clubs can drop Google Forms</b><span class="who">Shoumik, Hansel</span></div>
+<div><time>Sat 30 Jan</time><b>Festival booth</b><span class="who">Everyone</span></div></div></div></section>
+
+<section class="end"><div class="in"><h2>One number</h2><p class="sub">Clubs with a working peakst8 page in any of their bios. Of the 13 we checked, none has one yet.</p><div class="num"><div><b>10</b>by 31 Jan</div><div><b>30</b>by 28 Feb</div><div><b>75</b>by 31 Mar</div></div><p>Proposed targets.</p>
+<div class="lk"><a class="btn" href="prototype/">Prototype</a><a class="btn l" href="https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/RESEARCH.md">Research and full scope</a><a class="btn l" href="https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/EASY-LISTING.md">Get clubs off Luma</a><a class="btn l" href="https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/CLUB-WEBSITES.md">Club websites</a><a class="btn l" href="https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/STRAVA-CLUBS.md">Beating Strava</a><a class="btn l" href="https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/BLOG-PLAN.md">Blog plan</a></div></div></section>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// bios to page to results
+function wire(){const f=$('#flow'),R=f.getBoundingClientRect(),svg=f.querySelector('svg'),h=$('.hub').getBoundingClientRect(),v=innerWidth<=900;let o='';
+const cur=(x1,y1,x2,y2,c)=>{const d=v?`M${x1} ${y1}C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2} ${x2} ${y2}`:`M${x1} ${y1}C${(x1+x2)/2} ${y1} ${(x1+x2)/2} ${y2} ${x2} ${y2}`;o+=`<path d="${d}" stroke="${c}" class="run"/>`};
+const side=(sel,out)=>{const e=[...f.querySelectorAll(sel)].map(x=>x.getBoundingClientRect());if(v){const y=out?Math.min(...e.map(r=>r.top)):Math.max(...e.map(r=>r.bottom));[-90,-30,30,90].forEach(dx=>{const x=h.left+h.width/2-R.left;out?cur(x+dx/3,h.bottom-R.top,x+dx,y-R.top,'#a9cdfb'):cur(x+dx,y-R.top,x+dx/3,h.top-R.top,'#14110b')})}
+else e.forEach((r,i)=>{const hy=h.top-R.top+h.height*(i+1)/(e.length+1);out?cur(h.right-R.left,hy,r.left-R.left,r.top-R.top+r.height/2,'#a9cdfb'):cur(r.right-R.left,r.top-R.top+r.height/2,h.left-R.left,hy,'#14110b')})};
+side('.f1 span',0);side('.f4 span',1);svg.innerHTML=o}
+document.fonts.ready.then(wire);addEventListener('resize',wire);
+// pile
+const G=['Sessions','Leads and plans','Community','Perks and shop','Taken down for you'],L=[['Google Form: yearly plan',1],['Luma: Sunday mall run',0],['Razorpay: first run of 2027',0],['CHAD event, ended Nov 2025',4],['Tally: creative producer',1],['WhatsApp channel',2],['District: Bhag Prix',0],['Google Form: call back',1],['Strava club',2],['Partner discount code',3],['Murph form, closed',4],['Linktree: all links',2],['Google Form: lucky draw',1],['Merch shop',3],['Mumbai run, 3 January',0],['Razorpay: Christmas brunch, over',4],['Google Form: hiring this Sunday',1],['Ring offer',3]];
+const pit=$('#pit'),el=L.map(([t,g])=>{const s=document.createElement('span');s.className='c'+(g==4?' dead':'');s.textContent=t;pit.append(s);return s});let tidy=false;
+$('#tidy').onclick=e=>{const a=el.map(x=>x.getBoundingClientRect());tidy=!tidy;pit.replaceChildren();pit.className='pit '+(tidy?'tidy':'mess');
+if(tidy)G.forEach((n,g)=>{const d=document.createElement('div');d.className='grp'+(g==4?' x':'');d.innerHTML=`<h3>${n}</h3>`;el.forEach((x,i)=>L[i][1]==g&&d.append(x));pit.append(d)});else pit.append(...el);
+e.target.textContent=tidy?'Back to the mess':'Put it all on one page';e.target.setAttribute('aria-pressed',tidy);
+if(!still)el.forEach((x,i)=>{const b=x.getBoundingClientRect();x.animate([{transform:`translate(${a[i].left-b.left}px,${a[i].top-b.top}px)`},{transform:'none'}],{duration:650,delay:i*14,easing:'cubic-bezier(.2,.9,.2,1)',fill:'backwards'})})};
+// lanes: 1 live or seen, 2 coming, 0 not seen
+const S=["Shows what's next",'Takes sign-ups','Gets an Indian club paid','Checks people in','Sells memberships','Leaderboard, photos','Brings new people'],W=[['Google Forms','0100000'],['Linktree','0100000'],['Strava','0000011'],['clik.club','0110100'],['Sceene','1111000'],['Luma','1101101'],['peakst8','2111212']];
+$('#lanes').innerHTML=`<div class="lane hd"><b></b>${S.map((s,i)=>`<span data-n="${i+1}">${s}</span>`).join('')}</div>`+W.map(([n,m])=>`<div class="lane${n=='peakst8'?' us':''}"><b>${n}</b>${[...m].map((x,i)=>`<i style="--n:${i}" class="${['','on','soon'][x]}" role="img" aria-label="${S[i]}: ${['not seen','yes','coming'][x]}"></i>`).join('')}</div>`).join('');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#lanes').classList.add('go');o.disconnect()}},{threshold:.25}).observe($('#lanes'));
+// week
+const D=[['Mon',"Sunday's run goes up by itself","Sees Sunday's run in the bio"],['Tue','Gets a new lead and replies on WhatsApp','Taps "Get a call back" from YouTube'],['Wed','Sells a membership while coaching','Joins the club and pays by UPI'],['Thu','Shows a partner how many people used its code','Copies the code'],['Fri','Gets told one link is dead, and swaps it','Never lands on a dead page'],['Sat','Sees 46 people are in for tomorrow','Shares a bib with the club\'s name'],['Sun','Checks people in at the start','Runs, gets photos, and run number 5']];let dd=6;
+function day(){$('#days').innerHTML=D.map((d,i)=>`<button role="tab" aria-selected="${i==dd}" data-i="${i}">${d[0]}</button>`).join('');$('#day').innerHTML=`<div><span>The club</span><p>${D[dd][1]}</p></div><div><span>The athlete</span><p>${D[dd][2]}</p></div>`}
+$('#days').onclick=e=>{const b=e.target.closest('button');if(b){dd=+b.dataset.i;day();$(`#days [data-i="${dd}"]`).focus()}};day();
+// booth
+const O=[['Christmas event','Over',1],['Sign-up form','Closed',1],['WhatsApp','Works',0]];
+function check(){const o=$('#out');o.innerHTML='';[...O.map(([a,b,x])=>`<p class="${x?'bad':''}"><span>${a}</span><span>${b}</span></p>`),`<p style="background:var(--g);color:var(--k)"><span>${esc($('#h').value.trim()||'@yourclub')}, your new page is ready</span><span>→</span></p>`].forEach((h,i)=>setTimeout(()=>o.insertAdjacentHTML('beforeend',h),still?0:i*380))}
+$('#bc').onsubmit=e=>{e.preventDefault();check()};check();
+</script></body></html>

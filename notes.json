@@ -516,6 +516,39 @@
         "Any code",
         "Commission rate card"
       ]
+    },
+    {
+      "id": "club-page",
+      "title": "peakst8 Club Page",
+      "folder": "club-page/",
+      "status": "Draft",
+      "next": "Live by Wed 13 Jan, before HYROX Noida, proposed",
+      "owner": "Hansel",
+      "updated": "2026-12-31",
+      "summary": "One link for every bio a club has: buttons, forms, sessions, plans and one list of leads. Replaces Google Forms, payment links and Linktree. V2 of Onboarding Clubs.",
+      "links": {
+        "Product note": "club-page/",
+        "Prototype": "club-page/prototype/",
+        "Blog plan": "https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/BLOG-PLAN.md",
+        "Easy listing (move from Luma)": "https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/EASY-LISTING.md",
+        "Club websites": "https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/CLUB-WEBSITES.md",
+        "Strava on the club page": "https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/STRAVA-CLUBS.md"
+      },
+      "milestones": [],
+      "kind": "Product feature",
+      "have": [
+        "Club page and onboarding on staging",
+        "Short links with click counts, live for events",
+        "Memberships, perks and join questions on staging",
+        "Note, prototype and blog plan"
+      ],
+      "notYet": [
+        "New look and buttons on the club page",
+        "Link check that flags dead links",
+        "Forms not tied to an event",
+        "Leads list, alerts and page numbers",
+        "Build owners and dates"
+      ]
     }
   ],
   "_kinds": "kind is \"Product feature\" or \"Design partner\". have / notYet are short plain lists of what exists today and what does not; release.ps8.in shows them."

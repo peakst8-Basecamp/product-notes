@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Club page V2 prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Dela+Gothic+One&family=Gloock&family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:500 15px/1.4 'Schibsted Grotesk',system-ui,sans-serif;background:#e9e7e2;color:#15130f;padding:28px 20px 60px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #2b50ff;outline-offset:2px}
+.wrap{max-width:1040px;margin:auto}
+h1{font-size:28px;letter-spacing:-.03em;font-weight:900}.top p{max-width:62ch;margin:6px 0 18px;color:#5b564c}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.pick button,.view button{padding:10px 16px;border-radius:99px;background:#fff;font-weight:700}
+.pick [aria-pressed=true],.view [aria-pressed=true]{background:#15130f;color:#fff}
+.view{display:none;gap:8px;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:390px 1fr;gap:36px;align-items:start}
+/* visitor */
+.pg{--bg:#ff4a26;--ink:#1c0903;--pop:#fff0d6;--on:#1c0903;--disp:'Dela Gothic One';background:var(--bg);color:var(--ink);border-radius:38px;overflow:hidden;position:relative;min-height:760px;transition:background .5s}
+.pg.gym{--bg:#11150d;--ink:#f1f5e6;--pop:#d4ff3a;--on:#11150d;--disp:'Big Shoulders Display'}
+.pg.ten{--bg:#a9cdfb;--ink:#0b1f4d;--pop:#0b1f4d;--on:#eaf3ff;--disp:'Gloock'}
+.hero{position:relative;height:330px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.nm{position:relative;font-family:var(--disp);font-size:66px;line-height:.92;letter-spacing:-.02em}
+.gym .nm{font-size:112px;line-height:.76;text-transform:uppercase;letter-spacing:-.01em}.ten .nm{font-size:82px;line-height:.86}
+.ln{position:relative;margin-top:12px;font-weight:700}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:d 2.6s .2s ease-out forwards}@keyframes d{to{stroke-dashoffset:0}}
+.dot{offset-path:path('M-10 70C70 20 120 150 200 95S330 40 300 160 150 190 420 235');animation:go 7s linear infinite}@keyframes go{to{offset-distance:100%}}
+.spin{transform-origin:290px 105px;animation:s 26s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.ball{animation:b 1.5s cubic-bezier(.45,0,.55,1) infinite alternate}@keyframes b{from{transform:translate(0,0)}to{transform:translate(190px,70px)}}
+.in{padding:0 14px 18px}
+.tk{background:var(--pop);color:var(--on);border-radius:22px;position:relative}
+.tk .a{padding:18px 18px 14px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.dy{font-family:var(--disp);font-size:58px;line-height:.85}.gym .dy{font-size:80px}
+.tk b{display:block;font-size:20px;line-height:1.12;letter-spacing:-.02em;font-weight:900}
+.tk .b{border-top:2px dashed color-mix(in srgb,var(--on) 35%,transparent);padding:14px 18px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tk:before,.tk:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--bg);bottom:69px}.tk:before{left:-11px}.tk:after{right:-11px}
+.cd{font-variant-numeric:tabular-nums;font-weight:700}
+.go{background:var(--on);color:var(--pop);border-radius:99px;padding:13px 22px;font-weight:900;font-size:16px;transition:transform .15s}.go:active{transform:scale(.95)}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;margin:0 -14px;scrollbar-width:none}
+.rail div{flex:0 0 auto;border:2px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:16px;padding:9px 14px;font-size:14px;line-height:1.3}
+.rail b,.blk b{display:block;font-weight:900}
+.blk{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:17px 4px;border-top:2px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.blk b{font-size:20px;letter-spacing:-.02em;line-height:1.15}.blk span{font-size:14px}
+.blk i{font-style:normal;font-weight:900;font-size:22px;transition:transform .2s}.blk:hover i{transform:translateX(5px)}
+.code{border:2px dashed;border-radius:10px;padding:6px 10px;font-size:15px!important;white-space:nowrap}
+.ft{display:block;text-align:center;padding:16px 0 4px;font-size:13px;font-weight:700}
+.sheet{position:absolute;inset:300px 0 auto;box-shadow:0 0 0 600px #0008;background:var(--pop);color:var(--on);border-radius:28px;padding:24px 20px 26px;animation:up .35s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(100%)}}
+.sheet h2{font-size:26px;line-height:1.05;letter-spacing:-.03em;font-weight:900;margin-bottom:14px;padding-right:40px}
+.sheet label{display:block;font-size:13px;font-weight:700;margin-bottom:12px}
+.sheet input{display:block;width:100%;margin-top:4px;padding:13px;border-radius:12px;border:2px solid currentColor;background:transparent;font-size:16px}
+.sheet .go{width:100%}.sheet small{display:block;margin-top:10px;font-size:12px}
+.x{position:absolute;right:14px;top:16px;width:44px;height:44px;font-size:24px;font-weight:900}
+.bib{background:#fff;color:#15130f;border-radius:14px;padding:16px;text-align:center;transform:rotate(-2.5deg);animation:pop .5s cubic-bezier(.2,1.6,.4,1);margin:4px 6px 18px}@keyframes pop{from{transform:scale(.6) rotate(8deg)}}
+.bib div{font-family:var(--disp);font-size:84px;line-height:1}.bib p{font-weight:900;font-size:20px;overflow-wrap:anywhere}
+/* club side */
+.mg{background:#fff;border-radius:28px;padding:20px}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}.tabs button{padding:10px 14px;border-radius:12px;font-weight:700}.tabs [aria-selected=true]{background:#15130f;color:#fff}
+.warn{background:#ffe066;border-radius:18px;padding:16px;margin-bottom:14px}.warn h3{font-size:18px;font-weight:900;letter-spacing:-.02em}
+.warn li{list-style:none;padding:12px 0 0;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.warn ul{padding:0}
+.warn b{display:block}.s{padding:9px 13px;border-radius:10px;background:#15130f;color:#fff;font-weight:700;font-size:14px}.g{background:#efede8;color:#15130f}
+.ok{background:#d9f5df;border-radius:18px;padding:14px 16px;font-weight:700;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid #e6e3dc;flex-wrap:wrap}.row>div{flex:1;min-width:150px}.row b{display:block}.row small{color:#6b665b;font-size:13px}.off{opacity:.45}
+.add{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.num{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.num div{background:#f4f2ed;border-radius:16px;padding:14px}.num b{display:block;font-size:30px;font-weight:900;letter-spacing:-.03em}
+select{padding:9px;border-radius:10px;border:1px solid #cfcabf;background:#fff}
+@media(max-width:860px){body{padding:20px 14px 40px}.cols{display:block}.view{display:flex}.cols>*{display:none}.cols.v0>:nth-child(1),.cols.v1>:nth-child(2){display:block}.pg{max-width:430px;margin:auto}.s{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+body.solo{padding:0;background:none;overflow:hidden}.solo .top,.solo .pick,.solo .view,.solo .mg{display:none!important}.solo .wrap{max-width:none}.solo .cols{display:block}.solo .pg{display:block;border-radius:0;max-width:none}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Club page V2</h1><p>Three made-up clubs, one product. The page looks like the club, not like peakst8. Fix a link on the club side, or join a session on the page, and watch the other side change.</p></div>
+<div class="pick" id="pick" role="group" aria-label="Sample club"></div>
+<div class="view" id="view" role="group" aria-label="Side"><button data-v="0" aria-pressed="true">The page</button><button data-v="1" aria-pressed="false">The club's side</button></div>
+<div class="cols v0" id="cols"><main class="pg" id="pg"></main><section class="mg" id="mg" aria-label="The club's side"></section></div>
+</div><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const next=(dow,h)=>{const d=new Date();d.setHours(h,0,0,0);d.setDate(d.getDate()+((dow-d.getDay()+7)%7||7));return d};
+const art={
+run:`<svg viewBox="0 0 390 330" preserveAspectRatio="none" aria-hidden="true"><circle cx="300" cy="80" r="120" fill="#ffb21f"/><path class="draw" d="M-10 70C70 20 120 150 200 95S330 40 300 160 150 190 420 235" fill="none" stroke="#fff0d6" stroke-width="13" stroke-linecap="round"/><circle class="dot" r="13" fill="#1c0903"/></svg>`,
+gym:`<svg viewBox="0 0 390 330" aria-hidden="true"><g class="spin" fill="none" stroke="#d4ff3a"><circle cx="290" cy="105" r="140" stroke-width="34"/><circle cx="290" cy="105" r="88" stroke-width="5" stroke-dasharray="44 18"/><circle cx="290" cy="105" r="34" stroke-width="16"/></g></svg>`,
+ten:`<svg viewBox="0 0 390 330" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="6"><path class="draw" d="M40-10 150 215H420M150 215 390 60M95 102 300-10"/></g><circle class="ball" cx="110" cy="55" r="24" fill="#e9ff4f"/></svg>`};
+const C={
+run:{tab:'Run club',n:'Dawn Patrol',ln:'Mumbai runs before the city wakes up',slug:'dawnpatrol',s:['12K long run',next(0,6),'Marine Drive','Free','46 going'],w:[['Wed','Hill repeats'],['Fri','Easy 5K'],['Sat','Coffee run']],code:['DAWN15','15% off at our nutrition partner'],
+ b:[['Join the WhatsApp community','Route drops every Friday','link'],['Shoot with us this Sunday','We need two photographers','form'],['Winter race sign-up','Race day was 9 weeks ago','event','ended']]},
+gym:{tab:'Gym',n:'Iron Yard',ln:'Hybrid training, Indiranagar',slug:'ironyard',s:['Full race sim',next(6,7),'Main floor','₹799','12 spots left'],w:[['Mon','Engine'],['Wed','Sleds'],['Thu','Open gym']],code:['YARD10','10% off recovery next door'],
+ b:[['One year, plus a free jacket','Offer ends 8 Jan','form'],['Get a call back','We reply the same day','form'],['Annual throwdown','Sign-ups for last year','event','ended'],['June challenge form','Google Form','link','closed']]},
+ten:{tab:'Social club',n:'Court Nine',ln:'Tennis for people who just started',slug:'courtnine',s:['Beginner rally',next(6,17),'Court 9, Ulsoor','₹350','6 spots left'],w:[['Tue','Ladder night'],['Thu','Serve clinic'],['Sun','Mixed doubles']],code:['NINE20','20% off racquets'],
+ b:[['Apply: creative producer','Portfolio first, CV second','form'],['Watch the season film','YouTube','link'],['Court Nine shop','Caps are back','link']]}};
+const seed={run:[['Meher S','12K long run','New']],gym:[['Asha R','One year, plus a free jacket','Called']],ten:[['Kabir D','Beginner rally','New']]};
+let k='run',tab='Links',v=0,sheet=null,bib=0;
+for(const x in C){C[x].b=C[x].b.map(([t,d,y,bad])=>({t,d,y,bad,off:false}));C[x].l=seed[x]}
+const cd=d=>{let m=Math.max(0,Math.floor((d-Date.now())/6e4));return `${Math.floor(m/1440)}d ${Math.floor(m%1440/60)}h ${m%60}m`};
+const why={ended:'This event is over',closed:'This form no longer takes answers'};
+function page(){const c=C[k],[t,d,p,pr,sp]=c.s,g=$('#pg');g.className='pg '+(k=='run'?'':k);
+g.innerHTML=`<div class="hero">${art[k]}<div class="nm">${c.n.replace(' ','<br>')}</div><div class="ln">${c.ln}</div></div><div class="in">
+<div class="tk"><div class="a"><div class="dy">${d.getDate()}</div><div><b>${t}</b>${d.toLocaleDateString('en-IN',{weekday:'long'})}, ${d.toLocaleDateString('en-IN',{month:'short'})} ${d.getDate()}, ${d.getHours()%12||12} ${d.getHours()<12?'am':'pm'}<br>${p}. ${sp}</div></div><div class="b"><span class="cd" id="cd">${cd(d)}</span><button class="go" data-j="s">${pr=='Free'?"I'm in":'Book '+pr}</button></div></div>
+<div class="rail" tabindex="0" aria-label="Also this week">${c.w.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
+${c.b.map((b,i)=>b.off?'':`<button class="blk" data-b="${i}"><span><b>${esc(b.t)}</b>${esc(b.d)}</span><i>${b.y=='form'?'→':'↗'}</i></button>`).join('')}
+<button class="blk" data-c><span><b>${c.code[1]}</b><span id="cp">Tap to copy the code</span></span><span class="code">${c.code[0]}</span></button>
+<span class="ft">Get your club page on peakst8</span></div>`;
+if(sheet){const e=document.createElement('div');e.className='sheet';e.setAttribute('role','dialog');e.setAttribute('aria-label',sheet);
+e.innerHTML=bib?`<button class="x" data-x aria-label="Close">×</button><h2>You're in.</h2><div class="bib"><p>${c.n}</p><div>${bib}</div><p>${esc(c.l[0][0])}</p></div><button class="go" data-x>Share to your story</button>`
+:`<button class="x" data-x aria-label="Close">×</button><h2>${esc(sheet)}</h2><form id="f"><label>Name<input id="fn" required maxlength="40" autocomplete="off"></label><label>WhatsApp number<input id="fp" required inputmode="tel" minlength="8" maxlength="16" autocomplete="off"></label><button class="go">Send</button><small>Goes to ${c.n} only, so they can message you about this. Nothing you type in this prototype is saved.</small></form>`;g.append(e);e.scrollIntoView({block:'nearest'})}}
+function club(){const c=C[k],bad=c.b.map((b,i)=>[b,i]).filter(([b])=>b.bad&&!b.off),live=c.b.filter(b=>!b.off).length;
+let h=`<div class="tabs" role="tablist">${['Links','Leads','Numbers'].map(t=>`<button role="tab" aria-selected="${t==tab}" data-t="${t}">${t}${t=='Leads'?' '+c.l.length:''}</button>`).join('')}</div>`;
+if(tab=='Links')h+=(bad.length?`<div class="warn"><h3>${bad.length==1?'1 link is':bad.length+' links are'} wasting space</h3><ul>${bad.map(([b,i])=>`<li><span><b>${esc(b.t)}</b>${why[b.bad]}</span><span><button class="s" data-r="${i}">Replace</button> <button class="s g" data-h="${i}">Hide</button></span></li>`).join('')}</ul></div>`:`<div class="ok">Every link on your page works.</div>`)
++`<p><b>ps8.club/${c.slug}</b></p><p style="color:#6b665b;margin:2px 0 12px">Sessions and plans add themselves, and leave when they're over.</p>`
++c.b.map((b,i)=>`<div class="row ${b.off?'off':''}"><div><b>${esc(b.t)}</b><small>${b.bad?why[b.bad]:b.y=='form'?'Form, answers go to Leads':'Link, working'}</small></div><button class="s g" data-u="${i}" aria-label="Move ${esc(b.t)} up">↑</button><button class="s g" data-h="${i}">${b.off?'Show':'Hide'}</button></div>`).join('')
++`<div class="add">${[['Call back','form'],['Offer','form'],['Giveaway','form'],['Apply','form'],['Any link','link']].map(a=>`<button class="s g" data-n="${a[0]}" data-y="${a[1]}">+ ${a[0]}</button>`).join('')}</div>`;
+if(tab=='Leads')h+=c.l.map((l,i)=>`<div class="row"><div><b>${esc(l[0])}</b><small>${esc(l[1])}</small></div><select data-s="${i}" aria-label="Status of ${esc(l[0])}">${['New','Called','Joined','Not now'].map(o=>`<option ${o==l[2]?'selected':''}>${o}</option>`).join('')}</select></div>`).join('')+`<p style="margin-top:14px;color:#6b665b">New ones land here as they come in, from every form and session.</p>`;
+if(tab=='Numbers')h+=`<div class="num"><div><b>1,240</b>visits</div><div><b>${c.l.length}</b>leads</div><div><b>${c.l.filter(l=>l[2]=='Joined').length}</b>joined</div></div><div class="row"><div><b>${c.s[0]}</b><small>318 taps</small></div></div><div class="row"><div><b>Code ${c.code[0]}</b><small>94 copies, to show the brand</small></div></div><p style="margin-top:14px;color:#6b665b">Sample visits and taps. ${live} links live.</p>`;
+$('#mg').innerHTML=h}
+function draw(){$('#pick').innerHTML=Object.keys(C).map(x=>`<button data-k="${x}" aria-pressed="${x==k}">${C[x].tab}</button>`).join('');page();club()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=C[k];
+if(d.k){k=d.k;sheet=null;bib=0;return draw()}
+if(d.v){v=+d.v;$('#cols').className='cols v'+v;document.querySelectorAll('#view button').forEach((x,i)=>x.setAttribute('aria-pressed',i==v));return}
+if(d.t){tab=d.t;return club()}
+if(d.j){sheet=c.s[0];bib=0;page();$('#fn').focus({preventScroll:true});return}
+if(d.b){const x=c.b[d.b];if(x.y=='form'){sheet=x.t;bib=0;page();$('#fn').focus({preventScroll:true})}return}
+if('x' in d){sheet=null;bib=0;return page()}
+if('c' in d){navigator.clipboard?.writeText(c.code[0]).catch(()=>{});$('#cp').textContent='Copied';return}
+if(d.h){c.b[d.h].off=!c.b[d.h].off;return draw()}
+if(d.r){c.b[d.r]={t:'Get a call back',d:'We reply the same day',y:'form',off:false};return draw()}
+if(d.u){const i=+d.u;if(i){[c.b[i-1],c.b[i]]=[c.b[i],c.b[i-1]];draw()}return}
+if(d.n){c.b.unshift({t:d.n,d:d.y=='form'?'Takes a few seconds':'Opens another site',y:d.y,off:false});draw()}});
+document.addEventListener('change',e=>{if(e.target.dataset.s){C[k].l[e.target.dataset.s][2]=e.target.value;club()}});
+document.addEventListener('submit',e=>{e.preventDefault();C[k].l.unshift([$('#fn').value.trim()||'Guest',sheet,'New']);bib=100+C[k].l.length*7;tab='Leads';page();club()});
+setInterval(()=>{const x=$('#cd');if(x)x.textContent=cd(C[k].s[1])},15000);
+const solo=new URLSearchParams(location.search).get('solo');if(C[solo]){k=solo;document.body.classList.add('solo')}
+draw();
+</script></body></html>
