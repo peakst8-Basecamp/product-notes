@@ -219,6 +219,8 @@ These targets are a starting guess. Hansel and Mahiyar set the real ones after c
 
 ## 7. Phases
 
+**First release: Wed 13 Jan, before HYROX Noida (proposed).** It covers V1, "Stop the leak" and V2.0. V2.1 follows by 29 Jan.
+
 | Phase | What ships | Move on when |
 | --- | --- | --- |
 | **Side project · Easy listing** | One screen, themes, templates, move from Luma | A new host lists a run in under a minute |

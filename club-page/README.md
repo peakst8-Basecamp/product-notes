@@ -11,7 +11,7 @@
 | **The number** | Clubs with a working peakst8 page in any of their bios |
 | **How we win** | Links that stay fresh, clubs that get paid, new people from Discover |
 | **How we get clubs** | Booths at races: fix a club's bio on the spot. TMM expo 14–16 Jan, HYROX Noida 16–17 Jan, Festival 30 Jan |
-| **Next** | Design screens (Hansel) and tech spec (Shoumik, Jijin), both by Fri 8 Jan, proposed |
+| **Next** | Live by Wed 13 Jan, before HYROX Noida. Tech spec Tue 5 Jan (Shoumik, Jijin), design screens Wed 6 Jan (Hansel). Proposed |
 
 ## Read more
 
