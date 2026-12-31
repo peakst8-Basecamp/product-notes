@@ -2,6 +2,8 @@
 
 Every peakst8 product note lives here, one folder per note. Each folder has its own README with the full note. Site: [peakst8-basecamp.github.io/product-notes](https://peakst8-basecamp.github.io/product-notes/)
 
+**[Open tasks](OPEN-TASKS.md)**: what's in progress, who owns it and what's next.
+
 ## Notes
 
 Every note has three layers: the **README** for anyone, the **product note** for engineers and designers, and the **product screens*** for designers to rebuild in our design language.
