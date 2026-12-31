@@ -204,13 +204,13 @@
     },
     {
       "id": "onboarding-clubs",
-      "title": "peakst8 Onboarding Clubs",
+      "title": "peakst8 Club Onboarding",
       "folder": "onboarding-clubs/",
       "status": "In build",
       "next": "Research on Wed 2 Dec; Get race ready live before Tue 8 Dec",
       "owner": "Shoumik",
       "updated": "2026-12-01",
-      "summary": "One screen first: athletes find HYROX gyms and IRONMAN race venues near them, linked both ways (a gym shows the races it trains for; a venue shows nearby gyms that train for it). All 153 Indian HTCs listed. Sessions, sims and memberships come after.",
+      "summary": "One screen first: athletes find HYROX gyms and IRONMAN race venues near them, linked both ways (a gym shows the races it trains for; a venue shows nearby gyms that train for it). All 153 HYROX gyms in India listed. Sessions, sims and memberships come after.",
       "links": {
         "Product note": "onboarding-clubs/",
         "Every screen": "onboarding-clubs/prototype/",
@@ -221,7 +221,7 @@
       },
       "milestones": [
         {
-          "name": "Research and 153-HTC sheet",
+          "name": "Research and sheet of 153 HYROX gyms",
           "date": "2026-12-02",
           "status": "todo"
         },
@@ -519,13 +519,13 @@
     },
     {
       "id": "club-page",
-      "title": "peakst8 Club Page",
+      "title": "peakst8 Club Bio",
       "folder": "club-page/",
       "status": "Draft",
       "next": "Live by Wed 13 Jan, before HYROX Noida, proposed",
       "owner": "Hansel",
       "updated": "2026-12-31",
-      "summary": "One link for every bio a club has: buttons, forms, sessions, plans and one list of leads. Replaces Google Forms, payment links and Linktree. V2 of Onboarding Clubs.",
+      "summary": "One link for every bio a club has: buttons, forms, sessions, plans and one list of leads. Replaces Google Forms, payment links and Linktree. V2 of Club Onboarding.",
       "links": {
         "Product note": "club-page/",
         "Prototype": "club-page/prototype/",

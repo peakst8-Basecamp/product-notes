@@ -56,7 +56,7 @@ The perks and run counts above are examples to test, not agreed offers.
 
 - Strava became HYROX's Global Community Platform on 19 Nov 2026, and hybrid racing is now a sport on Strava ([press release](https://press.strava.com/articles/strava-partners-with-hyrox-as-global-community-platform-launches-hybrid-racing-as-newest-sport-type)).
 - **A new club type for gyms is due in early 2027.** Expect many HYROX gyms to have a Strava club soon, and to want it in their bio.
-- This is the community half of [Onboarding Clubs](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/), where Strava is one of the two benchmarks.
+- This is the community half of [Club Onboarding](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/), where Strava is one of the two benchmarks.
 
 ## What we can show from Strava
 

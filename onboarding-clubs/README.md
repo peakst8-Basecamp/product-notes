@@ -1,4 +1,4 @@
-# peakst8 Onboarding Clubs
+# peakst8 Club Onboarding
 
 ## 1. Objective
 
@@ -182,7 +182,7 @@ Scope is decided together, as a team.
 - [ ] All 153 HYROX gyms and the IRONMAN venues listed, with location
 - [ ] Invite codes ready to send
 - [ ] Pitch and invite list ready (Mahiyar, Raghav, Megha)
-- [ ] List of clubs and communities beyond HTCs and IRONMAN clubs (Mahiyar, Shoumik)
+- [ ] List of clubs and communities beyond HYROX gyms and IRONMAN clubs (Mahiyar, Shoumik)
 - [ ] A gym, club or third space can onboard with a code and get its page, with no call
 - [ ] They can enrich their page and see their members
 - [ ] We can see every new partner as it joins

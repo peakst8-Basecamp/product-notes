@@ -1,6 +1,8 @@
-# Club Page: research and full scope
+# Club Bio: research and full scope
 
-**One link a club puts in its bios (Instagram first, but any social profile), where people can book, join, sign up or ask for a call.** It replaces the club's Google Forms, payment links and Linktree. This is V2 of [Onboarding Clubs](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/): V1 gets a club its page, V2 gives it a reason to use that page every week.
+> **This is indicative.** It's based on the research we've done so far: 13 club bios and what rivals show on their own sites and help pages. Hansel to double-check it, dig deeper and fill any gaps. "Club Bio" is a working name.
+
+**One link a club puts in its bios (Instagram first, but any social profile), where people can book, join, sign up or ask for a call.** It replaces the club's Google Forms, payment links and Linktree. This is V2 of [Club Onboarding](https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/): V1 gets a club its page, V2 gives it a reason to use that page every week.
 
 **Owner:** Hansel, end to end · **Status:** Draft · **Updated:** 31 Dec 2026 · [Prototype](https://peakst8-basecamp.github.io/product-notes/club-page/prototype/)
 
@@ -205,7 +207,7 @@ It has to take five minutes, or they'll stay where they are.
 
 | By | Clubs with the page in their bio (proposed) |
 | --- | --- |
-| 31 Jan | 10, starting with EST Club, 56 Run Club, CrossFit 9one and the HTCs already in talks |
+| 31 Jan | 10, starting with EST Club, 56 Run Club, CrossFit 9one and the gyms already in talks |
 | 28 Feb | 30 |
 | 31 Mar | 75 |
 
@@ -235,6 +237,16 @@ These targets are a starting guess. Hansel and Mahiyar set the real ones after c
 
 ## 8. Hansel's list
 
+**Check the research first (by Wed 6 Jan)**
+
+- [ ] Open the 13 bios again. Links change every week
+- [ ] Sign up to clik.club, Linktree, Sceene and Luma as a club. We've only read their public pages
+- [ ] Check bios beyond Instagram: YouTube, Strava, WhatsApp and Google Maps
+- [ ] Talk to 5 clubs. What would make them change their link? We haven't asked anyone yet
+- [ ] Add what's missing, and correct what's wrong, in this file
+
+**Then design and ship**
+
 - [ ] Check the bios of the first 50 clubs with Mahiyar. Note what they use, what each link is for and which are dead
 - [ ] Design the V1 club page with room for buttons at the top, so V2 doesn't mean a redesign. **V1 goes live without waiting for V2**
 - [ ] Create the new look: three styles to start (run club, gym, social club), outside the current design system
@@ -256,6 +268,7 @@ The page is marketing too. Each one carries a small "Get your club page" link at
 
 | Question | Suggestion | Who |
 | --- | --- | --- |
+| What do we call it? | **Club Bio** for now: it says what it is. clik.club works because it's one short word plus .club, and we already have that with `ps8.club/yourclub`. Others to try: **Front Door**, **Tap In**, **Homebase**. Check nobody else uses it first | Hansel |
 | Can someone send a form without an account? | Yes. Asking for a login loses the lead | Hansel, Shoumik |
 | Who can get a page? | Keep invite codes until the first 30 are live, then open it up | Arvind |
 | What does it cost a club? | Not decided. Don't quote anything to clubs yet | Arvind |
