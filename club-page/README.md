@@ -14,7 +14,7 @@
 
 ## 2. What clubs do today
 
-We looked at eleven bios on 31 Dec.
+We looked at thirteen bios on 31 Dec.
 
 | Club | What's in the bio | What we found behind it |
 | --- | --- | --- |
@@ -26,6 +26,8 @@ We looked at eleven bios on 31 Dec.
 | **Brews & Shoes** (run club, 38.9k followers) | One link | Its Strava club (4,216 members). Nothing else |
 | **Main Mission** (run club) | Instagram's link list | Own website with events, a Google Form and a Tally form for hiring, a brand discount code |
 | **Bhag** (run club, 101k followers) | Instagram's link list **and** Linktree | Own website for runs, District for the big event, a store, YouTube, WhatsApp, two brand codes |
+| **TheGymCollective** (lifting club) | Instagram's link list | WhatsApp channel, a merch shop, **a Sunday run on Luma** |
+| **KnoxFit** (gym) | Instagram's link list | A good website, and a Razorpay page for a Christmas workout that was over 5 days ago |
 | **56 Run Club** (run club) | clik.club | 2 Google Forms, an Offlyn event, an Ultrahuman offer. **Nothing on peakst8, though they host with us** |
 | **Ergman** (race) | Linktree | Own website, rule book, 2 WhatsApp links |
 | **Pin High Society** (golf) | brand.page | Instagram and SweatPals |
@@ -38,7 +40,7 @@ We looked at eleven bios on 31 Dec.
 
 ![5AM Social: a payment page used as an event ticket](img/bio-5am.png)
 
-**2. Own website, and still using forms** (Main Mission, Bhag). Taking payments online is easy to set up now, so they built their own event pages. The rest still spills over into Tally, Google Forms, District and Linktree.
+**2. Own website, and still using forms** (Main Mission, Bhag, KnoxFit). Taking payments online is easy to set up now, so they built their own event pages. The rest still spills over into Tally, Google Forms, District and Linktree.
 
 ![Main Mission: own website, Google Form, Tally and a discount code](img/bio-mainmission.png)
 
@@ -66,7 +68,7 @@ We don't ask these clubs to drop their website. Our page sits in the bio, shows 
 
 ### What this tells us
 
-1. **What we replace is behind the links.** Only two of the eleven use Linktree. Instagram already gives everyone a list of links.
+1. **What we replace is behind the links.** Only two of the thirteen use Linktree. Instagram already gives everyone a list of links.
 2. **Being onboarded isn't the same as being used.** 56 Run Club hosts with us and its bio sends people elsewhere.
 3. **Links go stale and nobody notices.** Instagram doesn't warn a club that a link is dead. We can.
 4. **Brands are already in the bio.** Main Mission, Bhag and 56 Run Club all give space to a partner offer. None of them can easily show the brand what it did.
@@ -77,6 +79,7 @@ We don't ask these clubs to drop their website. Our page sits in the bio, shows 
 | | What they do well | Where we win |
 | --- | --- | --- |
 | **Google Forms** | Free, familiar, two minutes to make | Leads in one list, a status for each, one tap to WhatsApp |
+| **Luma** | One-screen listing, 40+ themes, looks great | Paid events in India. Luma can't pay a host with an Indian Stripe account |
 | **Linktree** | Known everywhere, quick, has forms | Real sessions, plans and spots left, for a club and not a creator |
 | **clik.club** | Built for India, UPI, already used by a run club | It's a creator store. No venues, training or leaderboards on its site |
 | **Sceene** | Closest rival: one link, UPI, QR check-in, 25+ guides for organisers | Memberships, leaderboards, training, and athletes who find you in Discover |
@@ -95,6 +98,12 @@ We don't ask these clubs to drop their website. Our page sits in the bio, shows 
 - **What it means for us:** a page of links is hard to charge for. Bookings and memberships are where the money moves, and we already run those.
 
 ## 4. What we're building
+
+### Two side projects that go with this
+
+**1. [Easy listing: get clubs off Luma](https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/EASY-LISTING.md). Ship this first, by 8 Jan.** Clubs list on Luma because it takes a minute and looks good. We have themes, copying and payments already, but they sit behind a long form. One screen, themes up front, templates, and paste a Luma link to move. It doesn't wait for the club page.
+
+**2. [Club websites](https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/CLUB-WEBSITES.md). A way to win clubs.** We build five clubs a brilliant website that runs on peakst8 bookings, and get them paid from day one.
 
 ![Today the link sends people away; in V2 the page does the work](club-page.svg)
 
@@ -192,7 +201,7 @@ It has to take five minutes, or they'll stay where they are.
 
 - **Counts:** a live `ps8.club` or `app.peakst8.club` link in the bio, checked on the 1st and 15th. A link to an event that's over doesn't count
 - **Two levels:** *any peakst8 link*, and *the club page as the main link*. The second is the goal
-- **Today, of the eleven we checked:** 2 have a peakst8 link (EST Club and CrossFit 9one). 9one's is dead. None have a peakst8 page
+- **Today, of the thirteen we checked:** 2 have a peakst8 link (EST Club and CrossFit 9one). 9one's is dead. None have a peakst8 page
 
 | By | Clubs with the page in their bio (proposed) |
 | --- | --- |
@@ -212,6 +221,7 @@ These targets are a starting guess. Hansel and Mahiyar set the real ones after c
 
 | Phase | What ships | Move on when |
 | --- | --- | --- |
+| **Side project · Easy listing** | One screen, themes, templates, move from Luma | A new host lists a run in under a minute |
 | **V1 · Get a page** | Club page live for clubs, not only venues | A club can onboard without a call |
 | **Now · Stop the leak** | Ended events point to the club's next session | No ended event is a dead end |
 | **V2.0 · Get in the bio** | The new look, short address, buttons, brand codes, link check for peakst8 events, visits and taps | 10 clubs have it in their bio |
@@ -236,7 +246,7 @@ These targets are a starting guess. Hansel and Mahiyar set the real ones after c
 
 ## 9. Getting found
 
-Clubs search for this, and Sceene already has 25+ guides answering them. Our edge is real examples from Indian clubs. The full plan, with ten articles in order, is in [BLOG-PLAN.md](https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/BLOG-PLAN.md).
+Clubs search for this, and Sceene already has 25+ guides answering them. Our edge is real examples from Indian clubs. The full plan, with twelve articles in order, is in [BLOG-PLAN.md](https://github.com/peakst8-Basecamp/product-notes/blob/main/club-page/BLOG-PLAN.md).
 
 The page is marketing too. Each one carries a small "Get your club page" link at the bottom, which is how Linktree and clik spread.
 

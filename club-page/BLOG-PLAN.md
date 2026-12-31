@@ -4,25 +4,26 @@
 
 **How we win:** Sceene has 25+ guides, and Linktree and its rivals publish hundreds. More of the same won't beat them. We write what only we can: real Indian clubs, real numbers, real pages.
 
-## Eleven articles, in order
+## Twelve articles, in order
 
 | # | Article | Who searches for it |
 | --- | --- | --- |
 | 1 | What 50 Indian fitness clubs put in their Instagram bio | Clubs, press, everyone who'll link to it |
 | 2 | Is your Instagram bio link dead? How to check, and what to put there | Clubs, and it leads into the bio check |
-| 3 | Linktree alternatives for gyms and run clubs in India | Clubs comparing tools |
-| 4 | Google Forms for run club sign-ups: when it works, when to move on | Clubs using forms today |
-| 5 | Link in bio for gyms: what to put first, with examples | Gym owners |
-| 6 | Razorpay payment page or event ticket: which should a run club use? | Clubs taking payments |
-| 7 | How a club moved from three Google Forms to one link | Clubs on the fence |
-| 8 | How to run a HYROX sim at your gym: format, pricing, sign-ups | HYROX gyms |
-| 9 | How to follow up on gym leads on WhatsApp, with messages to copy | Gyms running offers |
-| 10 | How to start a gym membership for your run club | Run clubs with regulars |
-| 11 | Best run clubs in Bengaluru, Mumbai and Delhi | Athletes, who then find club pages |
+| 3 | Luma for run clubs in India: what works, and how to take payments | Clubs on Luma that want to charge |
+| 4 | Linktree alternatives for gyms and run clubs in India | Clubs comparing tools |
+| 5 | Google Forms for run club sign-ups: when it works, when to move on | Clubs using forms today |
+| 6 | Link in bio for gyms: what to put first, with examples | Gym owners |
+| 7 | Razorpay payment page or event ticket: which should a run club use? | Clubs taking payments |
+| 8 | How a club moved from three Google Forms to one link | Clubs on the fence |
+| 9 | How to run a HYROX sim at your gym: format, pricing, sign-ups | HYROX gyms |
+| 10 | How to follow up on gym leads on WhatsApp, with messages to copy | Gyms running offers |
+| 11 | How to start a gym membership for your run club | Run clubs with regulars |
+| 12 | Best run clubs in Bengaluru, Mumbai and Delhi | Athletes, who then find club pages |
 
 - **Start with 1.** It comes straight from Hansel and Mahiyar's bio check, nobody else has it, and it gives other sites a reason to link to us.
-- **7 waits** for a real club that has switched and agreed to be named.
-- **3 stays fair.** Say what Linktree, clik.club and Sceene do well, and check their prices on the day.
+- **8 waits** for a real club that has switched and agreed to be named.
+- **3 and 4 stay fair.** Say what Luma, Linktree, clik.club and Sceene do well, and check their prices on the day.
 
 ## Rules
 
