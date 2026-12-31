@@ -40,6 +40,12 @@
 
 - [Status of every note](https://peakst8-basecamp.github.io/product-notes/notes.json)
 
+## peakst8 Club Page
+
+> One link for a club's Instagram bio: buttons, forms, sessions, plans and one list of leads. Replaces Google Forms, payment links and Linktree. V2 of Onboarding Clubs.
+
+- [Product note](https://peakst8-basecamp.github.io/product-notes/club-page/): what clubs use today, rivals, what we build, how clubs switch, the number, phases, blog plan
+
 ## peakst8 Passport
 
 > An experience built around an event. Athletes book the event ticket, stay, food, local transport, recovery and optional paid add-ons in one booking, in three groups: Race Week Curation, Into the Wild and Training Camps. First live: HYROX Noida. Paying in the athlete's own currency through Razorpay is in build.
